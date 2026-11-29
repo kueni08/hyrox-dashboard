@@ -1,6 +1,14 @@
 {
  "entries": [
   {
+   "id": "2026-11-29-bike-z2",
+   "date": "2026-11-29",
+   "type": "easy",
+   "title": "Bike Z2 zu Hause · 60 min nüchtern",
+   "body": "Erste Einheit auf dem neuen Bike-Ergometer. 60 min @ Ø 147 W, HF ~120, max 127 — unteres Ende der Bike-Z2 (HF 115–135). Nüchtern. Knie gut. Referenz für dieses Gerät: 147 W ≈ HF 120; Z2 vermutlich bis ~170–180 W bei HF ≤135 (noch zu prüfen). Watt nur mit diesem Gerät vergleichbar.",
+   "metrics": {}
+  },
+  {
    "id": "2026-11-24-bike-int",
    "date": "2026-11-24",
    "type": "run",
