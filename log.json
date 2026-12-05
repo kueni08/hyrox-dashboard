@@ -1,6 +1,16 @@
 {
  "entries": [
   {
+   "id": "2026-12-05-milano",
+   "date": "2026-12-05",
+   "type": "bench",
+   "title": "★ HYROX Mailand · PRO · AG 40–44 · ~71:2x",
+   "body": "Splits aus ROXFIT-Screenshot (alle Stationen PB ausser Farmers/Roxzone). Running Ø 4:24/km (8 km ≈ 35:12, aus Ø-Pace gerechnet). Ski 4:17 · Sled Push 3:06 · Sled Pull 4:31 · BBJ 3:45 · Row 4:31 · Farmers 1:48 · Sandbag Lunges 4:14 · Wall Balls 5:11 · Roxzone 4:46. Stationen gesamt 31:23. Gesamtzeit rechnerisch ≈ 71:21 (offizielle Zeit nachtragen). Vergleich Genf PRO 09.10. (82:25): Push −2:18, WB −3:07, BBJ −1:50, Lunges −1:26, Roxzone −1:05, Pull −0:20, Row −0:12, Ski −0:10, Run Ø −7 s/km, Farmers +0:14. Gate Mailand (≤76) klar erfüllt. Rest-Gap zu Sub-70 (Budget): Pull +0:56, Roxzone +1:01, Run +5 s/km (~0:40), Farmers +0:28, Ski +0:12, Row +0:11. VORBEHALT: Sled-Zeiten stark venue-abhängig (Genf-Sled subjektiv deutlich schwerer). Knie: Jumper's-Knee-Ansatz, Physio-Freigabe 26.11.",
+   "metrics": {
+    "simtotal": "71:21"
+   }
+  },
+  {
    "id": "2026-11-29-bike-z2",
    "date": "2026-11-29",
    "type": "easy",
