@@ -1,6 +1,17 @@
 {
  "entries": [
   {
+   "id": "2026-12-05-milano",
+   "date": "2026-12-05",
+   "type": "bench",
+   "title": "★ HYROX Mailand · PRO · AG 40–44 · 1:23:08",
+   "body": "Offiziell (ROXFIT/Strava): 1:23:08 · Overall 392 · AG 34. Running 37:09 · Stationen 40:26 · Roxzone 5:41. Runs 5:39 / 4:10 / 4:26 / 4:35 / 4:42 / 4:27 / 4:27 / 4:43. Ski 4:33 · Push 4:32 · Pull 5:34 · BBJ 4:48 · Row 5:11 · Farmers 1:32 · Lunges 5:04 · Wall Balls 9:12 («Absturz»). Vs. Genf (1:22:25): Push −0:52, BBJ −0:47, Lunges −0:36, Roxzone −0:10, Farmers −0:02 | WB +0:54, Pull +0:43, Row +0:28, Ski +0:06, Running +~1:00 (v. a. Run 1 5:39). Stationen gesamt praktisch identisch (40:26 vs 40:29). Vs. Pacing-Plan 78:00: WB +2:02, Pull +1:14, Row +0:41, Run 1 +1:14. HF (Garmin) Ø 148, max 168 (HFmax Labor 174) → nicht kardial limitiert; Einbruch lokal-muskulär. Muster: Bein-Druckstationen besser, alle Zugstationen (Ski/Pull/Row) schlechter. Gate ≤76 verfehlt.",
+   "metrics": {
+    "simtotal": "83:08",
+    "comprun": "4:30"
+   }
+  },
+  {
    "id": "2026-11-29-bike-z2",
    "date": "2026-11-29",
    "type": "easy",
