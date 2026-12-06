@@ -20,7 +20,7 @@
     "l": "Mailand PRO · fix"
    }
   ],
-  "stand": "26.11.2026"
+  "stand": "06.12.2026"
  },
  "rhythm": [
   {
@@ -46,7 +46,7 @@
    "t": "ISO<br>Patellasehne"
   }
  ],
- "rhythmNote": "Ab 07.12.: <b>Mo Kraft A + HYROX</b> (Kraft zuerst, Sehne frisch) · <b>Di/Do Bike Z2 zu Hause</b> (40–60 min, HF 115–135, auch wenn die Kids da sind) · <b>Mi Longrun Z2</b> (HF ≤145) · <b>Fr Laufqualität + Kraft B</b> (Lauf zuerst). Weiter <b>zwei harte Tage pro Woche</b> — die Kraft liegt auf denselben Tagen wie die harten Reize, damit Di, Mi, Do und das Wochenende locker bleiben. Die Bike-Einheiten sind reines Zusatzvolumen: nie als Intervalle, nie als Ersatz für einen ausgefallenen harten Tag. <b>ISO Patellasehne</b> (5×45 s) täglich bzw. 3×45 s im Warm-up. Knie-Regel: Schmerz ≤3/10, am Morgen danach nicht schlechter. Wochenende nur wenn kinderfrei (TimeTree: frei 12./13.12., 26./27.12.; teilweise 9./10.01., 23./24.01.). Fällt Fr aus: am kinderfreien Wochenende nachholen, sonst Kraft B streichen — nie auf Mi schieben.",
+ "rhythmNote": "Ab 07.12.: <b>Mo Kraft A + HYROX</b> (Kraft zuerst, Sehne frisch) · <b>Di/Do Bike Z2 zu Hause</b> (40–60 min, HF 115–135, ca. 130–150 W; zusätzlich am Wochenende möglich, auch wenn die Kids da sind) · <b>Mi Longrun Z2</b> (HF ≤145) · <b>Fr Laufqualität + Kraft B</b> (Lauf zuerst). Weiter <b>zwei harte Tage pro Woche</b> — die Kraft liegt auf denselben Tagen wie die harten Reize, damit Di, Mi, Do und das Wochenende locker bleiben. Die Bike-Einheiten sind reines Zusatzvolumen: nie als Intervalle, nie als Ersatz für einen ausgefallenen harten Tag. <b>ISO Patellasehne</b> (5×45 s) täglich bzw. 3×45 s im Warm-up. Knie-Regel: Schmerz ≤3/10, am Morgen danach nicht schlechter. Wochenende nur wenn kinderfrei (TimeTree: frei 12./13.12., 26./27.12.; teilweise 9./10.01., 23./24.01.). Fällt Fr aus: am kinderfreien Wochenende nachholen, sonst Kraft B streichen — nie auf Mi schieben. <b>Wall Balls 2×/Woche</b> (Mo nach Kraft/HYROX, Fr direkt nach dem Lauf) — Hauptbaustelle nach Mailand (9:12).",
  "phases": [
   {
    "h": "Block 1 · Fundament ✓",
@@ -78,13 +78,12 @@
   {
    "h": "Block 3 · Renntempo",
    "wk": "12.10–20.12 · 10 Wo",
-   "f": "Aktueller Mailand-Build. Genf zeigte die grössten Hebel bei Sled Push/Pull, Wall Balls und Late-Race-Robustheit. Fokus: echte PRO-Lasten technisch stabil, 9-kg-Wall-Balls unter Vorermüdung, Lunges/BBJ regelmässig rotieren und compromised Running bei kontrollierter Race-Pace. Ab W5 Rhythmus Mo HYROX · Mi Longrun · Fr Laufqualität. Knie (Physio 26.11.): beginnendes Jumper's Knee, Mailand freigegeben — ISO täglich, ab 07.12. schweres Krafttraining.",
+   "f": "Aktueller Mailand-Build. Genf zeigte die grössten Hebel bei Sled Push/Pull, Wall Balls und Late-Race-Robustheit. Fokus: echte PRO-Lasten technisch stabil, 9-kg-Wall-Balls unter Vorermüdung, Lunges/BBJ regelmässig rotieren und compromised Running bei kontrollierter Race-Pace. Ab W5 Rhythmus Mo HYROX · Mi Longrun · Fr Laufqualität. Knie (Physio 26.11.): beginnendes Jumper's Knee, Mailand freigegeben — ISO täglich, ab 07.12. schweres Krafttraining. ERGEBNIS Mailand 05.12.: 1:23:08 (AG 34). Beinstationen besser als Genf (Push, BBJ, Lunges), Zugstationen (Ski, Pull, Row) und Wall Balls (9:12) schlechter.",
    "tags": [
-    "▶ aktuell",
-    "Mailand 5.–6.12 · fix",
-    "max. 2 harte Reize/Woche"
+    "✓ abgeschlossen",
+    "Mailand 1:23:08"
    ],
-   "now": 1
+   "now": 0
   },
   {
    "h": "Ferien · Weihnachten/Silvester",
@@ -98,12 +97,13 @@
   {
    "h": "Block 4 · Basel-Spezifik",
    "wk": "4.1–31.1 · 4 Wo",
-   "f": "NEU ab 07.12.: Di/Do Bike Z2 zu Hause (Zusatzvolumen, 40–60 min) und 2× pro Woche schweres Krafttraining (Heavy Slow Resistance, Tempo 3 s/3 s) — Mo Kraft A vor dem HYROX-Teil, Fr Kraft B nach der Laufqualität. Progression 15 → 12 → 10 → 8 → 6 Wdh. ISO (5×45 s) vor jeder Einheit bzw. an freien Tagen. W13–W14: die zwei teuersten Mailand-Stationen. W15: ★ Benchmark 4 (nur 1× Kraft). W16: Peak, Kraft auf Erhalt.",
+   "f": "NEU ab 07.12.: Di/Do Bike Z2 zu Hause (Zusatzvolumen, 40–60 min) und 2× pro Woche schweres Krafttraining (Heavy Slow Resistance, Tempo 3 s/3 s) — Mo Kraft A vor dem HYROX-Teil, Fr Kraft B nach der Laufqualität. Progression 15 → 12 → 10 → 8 → 6 Wdh. ISO (5×45 s) vor jeder Einheit bzw. an freien Tagen. W13 Station A = Wall Balls, W14 Station B = Sled Pull (teuerste Mailand-Stationen). Wall Balls 2×/Woche mit Progression EMOM → Serien unter Laufermüdung → ★ WB-100-Test 15.01. W15: ★ Benchmark 4 (nur 1× Kraft). W16: Peak, Kraft auf Erhalt.",
    "tags": [
     "Kraft 2×/Woche",
     "Benchmark 4 · 18.01.",
     "Ziel Sub-70"
-   ]
+   ],
+   "now": 1
   },
   {
    "h": "Taper Basel",
@@ -1241,7 +1241,7 @@
        "ti": "12.–13.12. · kinderfrei · Kraft B Einstieg",
        "dur": "60–90 min",
        "p": "Zweite Krafteinheit der Woche plus lockeres Volumen. Kraft B mindestens 48 h nach Kraft A.",
-       "prompt": "ROXFIT · WOCHENENDE KINDERFREI\nSA oder SO · KRAFT B EINSTIEG · 35 min:\nKRAFT B · SCHWER (HSR) · ~30–35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Beinpresse · 3×15 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Kreuzheben (Trap Bar oder Langhantel) · 3×5 · RPE 7 · Pause 2:30\n3. Step-up auf Kasten (Kniehöhe) · 3×8 pro Bein · Pause 90 s\n4. Latzug oder Rudern · 3×8 (Sled Pull) · Wadenheben 3×12\nLAST · 15RM-Bereich, 1–2 Wdh in Reserve.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\nRPE-DECKEL · 6/10.\nDANACH oder anderer Tag · 45–60 min Z2 Bike/Easy Run, HF <139.\nNIE · keine dritte harte Einheit."
+       "prompt": "ROXFIT · WOCHENENDE KINDERFREI\nSA oder SO · KRAFT B EINSTIEG · 35 min:\nKRAFT B · SCHWER (HSR) · ~30–35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Beinpresse · 3×15 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Kreuzheben (Trap Bar oder Langhantel) · 3×5 · RPE 7 · Pause 2:30\n3. Step-up auf Kasten (Kniehöhe) · 3×8 pro Bein · Pause 90 s\n4. Latzug oder Rudern · 3×8 (Sled Pull) · Wadenheben 3×12\nLAST · 15RM-Bereich, 1–2 Wdh in Reserve.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\nRPE-DECKEL · 6/10.\nWB-TECHNIK · 3×15 @ 9 kg · 60 s Pause · nur Technik, Tiefe, Rhythmus.\nDANACH oder anderer Tag · 45–60 min Z2 Bike/Easy Run, HF <139.\nNIE · keine dritte harte Einheit."
       }
      ]
     },
@@ -1262,9 +1262,9 @@
        "tag": "Mo",
        "cls": "d-sim",
        "ti": "Kraft A + HYROX · Schlussreiz",
-       "dur": "75–80 min",
-       "p": "Kraft zuerst (Sehne frisch), danach kompakter HYROX-Teil. Lunges noch weglassen — Split-Belastung kommt in der Kraft über Step-ups.",
-       "prompt": "ROXFIT · BLOCK 3 W10 · KRAFT A + HYROX\nWARM-UP · 10:00 locker.\nKRAFT A · SCHWER (HSR) · ~35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Hack Squat oder Kniebeuge · 3×12 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Rumänisches Kreuzheben · 3×10 · Pause 2:00\n3. Step-up auf Kasten (Kniehöhe) · 3×8 pro Bein · Pause 90 s\n4. Hip Thrust · 3×10 · Pause 90 s\nLAST · 12RM-Bereich, 1–2 Wdh in Reserve, saubere Technik vor Gewicht.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\n\nHYROX-TEIL · Genau 2 Runden:\n1. Run 1000 m @ 4:30/km\n2. Sled Push 12,5 m @ 195 kg gesamt\n3. Wall Balls 25 @ 9 kg\nRUNDENPAUSE · 2:00.\nLOG · Kraft-Lasten, HYROX-Splits, Knie 0–10.",
+       "dur": "85 min",
+       "p": "Kraft zuerst (Sehne frisch), danach kompakter HYROX-Teil. Lunges noch weglassen — Split-Belastung kommt in der Kraft über Step-ups. Wall Balls ab jetzt 2× pro Woche als Hauptbaustelle (Mailand 9:12).",
+       "prompt": "ROXFIT · BLOCK 3 W10 · KRAFT A + HYROX\nWARM-UP · 10:00 locker.\nKRAFT A · SCHWER (HSR) · ~35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Hack Squat oder Kniebeuge · 3×12 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Rumänisches Kreuzheben · 3×10 · Pause 2:00\n3. Step-up auf Kasten (Kniehöhe) · 3×8 pro Bein · Pause 90 s\n4. Hip Thrust · 3×10 · Pause 90 s\nLAST · 12RM-Bereich, 1–2 Wdh in Reserve, saubere Technik vor Gewicht.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\n\nHYROX-TEIL · Genau 2 Runden:\n1. Run 1000 m @ 4:30/km\n2. Sled Push 12,5 m @ 195 kg gesamt\n3. Wall Balls 25 @ 9 kg\nRUNDENPAUSE · 2:00.\nWB-BLOCK · EMOM 8 min: jede Minute 10 Wall Balls @ 9 kg, Rest der Minute Pause.\nWB-REGELN · volle Hocktiefe, Ball an die 3-m-Marke. Pausen kurz (3 Atemzüge). Satzplan vorher festlegen und halten — nicht bis zum Versagen am Anfang.\nLOG · Kraft-Lasten, HYROX-Splits, Knie 0–10.",
        "date": "2026-12-14"
       },
       {
@@ -1298,9 +1298,9 @@
        "tag": "Fr",
        "cls": "d-run",
        "ti": "Schwelle 2×3 km + Kraft B",
-       "dur": "80 min",
+       "dur": "90 min",
        "p": "Laufqualität zuerst, danach Kraft B. Schwelle von 2×4 auf 2×3 km gekürzt, damit die Einheit in den Freitag passt. Fällt der Freitag aus: am Wochenende nachholen, sonst Kraft B streichen — nicht auf Mittwoch legen.",
-       "prompt": "ROXFIT · BLOCK 3 W10 · SCHWELLE + KRAFT B\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\nWARM-UP · 15:00 locker + 4 Strides.\nLAUF · Genau 2×3000 m @ 4:08–4:13/km · 3:00 Trab.\nCOOL-DOWN · 5:00 locker.\n\nKRAFT B · SCHWER (HSR) · ~30–35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Beinpresse · 3×12 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Kreuzheben (Trap Bar oder Langhantel) · 3×5 · RPE 7 · Pause 2:30\n3. Step-up auf Kasten (Kniehöhe) · 3×8 pro Bein · Pause 90 s\n4. Latzug oder Rudern · 3×8 (Sled Pull) · Wadenheben 3×12\nLAST · 12RM-Bereich, 1–2 Wdh in Reserve.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\nLOG · Pace/HF je Block, Kraft-Lasten, Knie 0–10.",
+       "prompt": "ROXFIT · BLOCK 3 W10 · SCHWELLE + KRAFT B\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\nWARM-UP · 15:00 locker + 4 Strides.\nLAUF · Genau 2×3000 m @ 4:08–4:13/km · 3:00 Trab.\nCOOL-DOWN · 5:00 locker.\n\nKRAFT B · SCHWER (HSR) · ~30–35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Beinpresse · 3×12 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Kreuzheben (Trap Bar oder Langhantel) · 3×5 · RPE 7 · Pause 2:30\n3. Step-up auf Kasten (Kniehöhe) · 3×8 pro Bein · Pause 90 s\n4. Latzug oder Rudern · 3×8 (Sled Pull) · Wadenheben 3×12\nLAST · 12RM-Bereich, 1–2 Wdh in Reserve.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\nWB UNTER LAUFERMÜDUNG · direkt nach dem Lauf, vor Kraft B: 4×20 @ 9 kg · 60 s Pause.\nWB-REGELN · volle Hocktiefe, Ball an die 3-m-Marke. Pausen kurz (3 Atemzüge). Satzplan vorher festlegen und halten — nicht bis zum Versagen am Anfang.\nLOG · Pace/HF je Block, Kraft-Lasten, Knie 0–10.",
        "date": "2026-12-18"
       },
       {
@@ -1333,7 +1333,7 @@
        "ti": "Kraft A + HYROX-Qualität",
        "dur": "85–90 min",
        "p": "Kinderfreie Ferienwoche. Kraft zuerst, danach HYROX auf 3 statt 4 Runden. Lunges zurück, wenn Knie ≤2/10.",
-       "prompt": "ROXFIT · FERIEN W11 · KRAFT A + HYROX\nWARM-UP · 10:00 locker.\nKRAFT A · SCHWER (HSR) · ~35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Hack Squat oder Kniebeuge · 4×10 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Rumänisches Kreuzheben · 3×8 · Pause 2:00\n3. Bulgarian Split Squat · 3×8 pro Bein · Pause 90 s\n4. Hip Thrust · 3×10 · Pause 90 s\nLAST · 10RM-Bereich, 1–2 Wdh in Reserve, saubere Technik vor Gewicht.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\n\nHYROX-TEIL · 3 Runden: Run 1000 m @ 4:25 → Sled Push 12,5 m @ 202 kg → Sled Pull 12,5 m @ 153 kg → Wall Balls 25 @ 9 kg.\nRUNDENPAUSE · 2:00.\nB · Lunges 1×50 m @ 30 kg · nur bei Knie ≤2/10.\nLOG · Kraft-Lasten, Splits, Run-Drift nach Sled, Knie 0–10.",
+       "prompt": "ROXFIT · FERIEN W11 · KRAFT A + HYROX\nWARM-UP · 10:00 locker.\nKRAFT A · SCHWER (HSR) · ~35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Hack Squat oder Kniebeuge · 4×10 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Rumänisches Kreuzheben · 3×8 · Pause 2:00\n3. Bulgarian Split Squat · 3×8 pro Bein · Pause 90 s\n4. Hip Thrust · 3×10 · Pause 90 s\nLAST · 10RM-Bereich, 1–2 Wdh in Reserve, saubere Technik vor Gewicht.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\n\nHYROX-TEIL · 3 Runden: Run 1000 m @ 4:25 → Sled Push 12,5 m @ 202 kg → Sled Pull 12,5 m @ 153 kg → Wall Balls 25 @ 9 kg.\nRUNDENPAUSE · 2:00.\nB · Lunges 1×50 m @ 30 kg · nur bei Knie ≤2/10.\nWB-BLOCK · EMOM 10 min × 10 Wall Balls @ 9 kg.\nWB-REGELN · volle Hocktiefe, Ball an die 3-m-Marke. Pausen kurz (3 Atemzüge). Satzplan vorher festlegen und halten — nicht bis zum Versagen am Anfang.\nLOG · Kraft-Lasten, Splits, Run-Drift nach Sled, Knie 0–10.",
        "date": "2026-12-21"
       },
       {
@@ -1369,7 +1369,7 @@
        "ti": "6×1000 + Kraft B",
        "dur": "85 min",
        "p": "Keine Pause über Weihnachten. Intervalle von 8 auf 6 gekürzt, dafür Kraft B danach.",
-       "prompt": "ROXFIT · 6×1000 + KRAFT B\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\nWARM-UP · 15:00 + 4 Strides.\nLAUF · 6×1000 m @ 4:00–4:05/km · 90 s Trab.\nCOOL-DOWN · 5:00.\n\nKRAFT B · SCHWER (HSR) · ~30–35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Beinpresse · 4×10 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Kreuzheben (Trap Bar oder Langhantel) · 3×5 · RPE 7 · Pause 2:30\n3. Bulgarian Split Squat · 3×8 pro Bein · Pause 90 s\n4. Latzug oder Rudern · 3×8 (Sled Pull) · Wadenheben 3×12\nLAST · 10RM-Bereich, 1–2 Wdh in Reserve.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\nLOG · Pace/HF je Rep, Kraft-Lasten.",
+       "prompt": "ROXFIT · 6×1000 + KRAFT B\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\nWARM-UP · 15:00 + 4 Strides.\nLAUF · 6×1000 m @ 4:00–4:05/km · 90 s Trab.\nCOOL-DOWN · 5:00.\n\nKRAFT B · SCHWER (HSR) · ~30–35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Beinpresse · 4×10 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Kreuzheben (Trap Bar oder Langhantel) · 3×5 · RPE 7 · Pause 2:30\n3. Bulgarian Split Squat · 3×8 pro Bein · Pause 90 s\n4. Latzug oder Rudern · 3×8 (Sled Pull) · Wadenheben 3×12\nLAST · 10RM-Bereich, 1–2 Wdh in Reserve.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\nWB UNTER LAUFERMÜDUNG · direkt nach dem Lauf: 3×25 @ 9 kg · 60 s Pause.\nWB-REGELN · volle Hocktiefe, Ball an die 3-m-Marke. Pausen kurz (3 Atemzüge). Satzplan vorher festlegen und halten — nicht bis zum Versagen am Anfang.\nLOG · Pace/HF je Rep, Kraft-Lasten.",
        "date": "2026-12-25"
       },
       {
@@ -1378,7 +1378,7 @@
        "ti": "Erg Z2 + Stationstechnik",
        "dur": "60–75 min",
        "p": "Zusätzliches Volumen, aber kein dritter harter Reiz.",
-       "prompt": "ROXFIT · FERIEN · ERG Z2 + TECHNIK\nA · 3×10 min Erg im Wechsel Ski / Row / Bike, HF 130–145, 2 min locker dazwischen.\nISO · 5×45 s.\nB · Technik: Wall Balls 4×15 @ 9 kg (60 s P) · Farmers 4×50 m @ 2×32 kg · Burpee BJ 2×20 m locker.\nRPE-DECKEL · 6/10. Kein Finisher.",
+       "prompt": "ROXFIT · FERIEN · ERG Z2 + TECHNIK\nA · 3×10 min Erg im Wechsel Ski / Row / Bike, HF 130–145, 2 min locker dazwischen.\nISO · 5×45 s.\nB · Technik: Wall Balls 5×15 @ 9 kg (45 s P) · Farmers 4×50 m @ 2×32 kg · Burpee BJ 2×20 m locker.\nRPE-DECKEL · 6/10. Kein Finisher.",
        "date": "2026-12-26"
       },
       {
@@ -1403,7 +1403,7 @@
        "ti": "Kraft A + HYROX kompakt",
        "dur": "60 min",
        "p": "Kürzer, aber mit Qualität. Kraft mit 3 statt 4 Sätzen (Entlastungswoche).",
-       "prompt": "ROXFIT · SILVESTER-WOCHE · KRAFT A + HYROX KOMPAKT\nWARM-UP · 8:00 locker.\nKRAFT A · SCHWER (HSR) · ~35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Hack Squat oder Kniebeuge · 3×10 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Rumänisches Kreuzheben · 3×8 · Pause 2:00\n3. Bulgarian Split Squat · 3×8 pro Bein · Pause 90 s\n4. Hip Thrust · 3×10 · Pause 90 s\nLAST · 10RM-Bereich, 1–2 Wdh in Reserve, saubere Technik vor Gewicht.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\n\nHYROX-TEIL · 2 Runden: Run 600 m @ 4:25 → Sled Push 12,5 m @ 202 kg → Wall Balls 20 @ 9 kg.\nRUNDENPAUSE · 1:30.\nRPE-DECKEL · 7/10.",
+       "prompt": "ROXFIT · SILVESTER-WOCHE · KRAFT A + HYROX KOMPAKT\nWARM-UP · 8:00 locker.\nKRAFT A · SCHWER (HSR) · ~35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Hack Squat oder Kniebeuge · 3×10 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Rumänisches Kreuzheben · 3×8 · Pause 2:00\n3. Bulgarian Split Squat · 3×8 pro Bein · Pause 90 s\n4. Hip Thrust · 3×10 · Pause 90 s\nLAST · 10RM-Bereich, 1–2 Wdh in Reserve, saubere Technik vor Gewicht.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\n\nHYROX-TEIL · 2 Runden: Run 600 m @ 4:25 → Sled Push 12,5 m @ 202 kg → Wall Balls 20 @ 9 kg.\nRUNDENPAUSE · 1:30.\nRPE-DECKEL · 7/10.\nWB-BLOCK · EMOM 8 min × 10 Wall Balls @ 9 kg.",
        "date": "2026-12-28"
       },
       {
@@ -1439,7 +1439,7 @@
        "ti": "6×600 m + Kraft B",
        "dur": "60 min",
        "p": "Neujahr: kurze Session, Spannung halten, Kraft mit 3 Sätzen.",
-       "prompt": "ROXFIT · 6×600 + KRAFT B\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\nWARM-UP · 12:00 locker.\nLAUF · 6×600 m @ 3:55–4:00/km · 75 s Trab.\nCOOL-DOWN · 5:00.\n\nKRAFT B · SCHWER (HSR) · ~30–35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Beinpresse · 3×10 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Kreuzheben (Trap Bar oder Langhantel) · 3×5 · RPE 7 · Pause 2:30\n3. Bulgarian Split Squat · 3×8 pro Bein · Pause 90 s\n4. Latzug oder Rudern · 3×8 (Sled Pull) · Wadenheben 3×12\nLAST · 10RM-Bereich, 1–2 Wdh in Reserve.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\nFÄLLT FR AUS · am Wochenende nachholen, sonst Kraft B streichen.",
+       "prompt": "ROXFIT · 6×600 + KRAFT B\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\nWARM-UP · 12:00 locker.\nLAUF · 6×600 m @ 3:55–4:00/km · 75 s Trab.\nCOOL-DOWN · 5:00.\n\nKRAFT B · SCHWER (HSR) · ~30–35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Beinpresse · 3×10 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Kreuzheben (Trap Bar oder Langhantel) · 3×5 · RPE 7 · Pause 2:30\n3. Bulgarian Split Squat · 3×8 pro Bein · Pause 90 s\n4. Latzug oder Rudern · 3×8 (Sled Pull) · Wadenheben 3×12\nLAST · 10RM-Bereich, 1–2 Wdh in Reserve.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\nFÄLLT FR AUS · am Wochenende nachholen, sonst Kraft B streichen.\nWB-TEST · nach dem Lauf: 50 Wall Balls auf Zeit, Satzplan 20-15-15.\nWB-REGELN · volle Hocktiefe, Ball an die 3-m-Marke. Pausen kurz (3 Atemzüge). Satzplan vorher festlegen und halten — nicht bis zum Versagen am Anfang.",
        "date": "2027-01-01"
       }
      ]
@@ -1452,10 +1452,10 @@
       {
        "tag": "Mo",
        "cls": "d-sim",
-       "ti": "Kraft A + Station A",
+       "ti": "Kraft A + Station A · Wall Balls",
        "dur": "85–90 min",
-       "p": "Kraft zuerst, danach die teuerste Mailand-Station (Ist vs. Sub-70-Budget unter Daten → Splits) mit 3 Runden.",
-       "prompt": "ROXFIT · BLOCK 4 W13 · KRAFT A + STATION A\nWARM-UP · 10:00 locker.\nKRAFT A · SCHWER (HSR) · ~35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Hack Squat oder Kniebeuge · 4×8 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Rumänisches Kreuzheben · 3×6 · Pause 2:00\n3. Bulgarian Split Squat · 3×8 pro Bein · Pause 90 s\n4. Hip Thrust · 3×10 · Pause 90 s\nLAST · 8RM-Bereich, 1–2 Wdh in Reserve, saubere Technik vor Gewicht.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\n\nSTATION A · 3 Runden: Run 1000 m @ 4:20–4:25 → teuerste Mailand-Station (Push/Pull: 25 m @ PRO · WB: 30 @ 9 kg · Lunges: 50 m @ 30 kg).\nRUNDENPAUSE · 2:00.\nLOG · Kraft-Lasten, Stationszeit, Folgelauf, Knie 0–10.",
+       "p": "Station A ist nach Mailand klar: Wall Balls (9:12 vs. Plan 7:10). Kraft zuerst, dann WB unter Lauf- und Lunge-Vorermüdung.",
+       "prompt": "ROXFIT · BLOCK 4 W13 · KRAFT A + STATION A\nWARM-UP · 10:00 locker.\nKRAFT A · SCHWER (HSR) · ~35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Hack Squat oder Kniebeuge · 4×8 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Rumänisches Kreuzheben · 3×6 · Pause 2:00\n3. Bulgarian Split Squat · 3×8 pro Bein · Pause 90 s\n4. Hip Thrust · 3×10 · Pause 90 s\nLAST · 8RM-Bereich, 1–2 Wdh in Reserve, saubere Technik vor Gewicht.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\n\nSTATION A · WALL BALLS · 3 Runden: Run 1000 m @ 4:20–4:25 → Sandbag Lunges 25 m @ 30 kg → Wall Balls 30 @ 9 kg (Ziel unbroken, sonst 15-15).\nRUNDENPAUSE · 2:00.\nWB-REGELN · volle Hocktiefe, Ball an die 3-m-Marke. Pausen kurz (3 Atemzüge). Satzplan vorher festlegen und halten — nicht bis zum Versagen am Anfang.\nLOG · Kraft-Lasten, WB-Zeit und Satzaufteilung je Runde, Folgelauf, Knie 0–10.",
        "date": "2027-01-04"
       },
       {
@@ -1491,7 +1491,7 @@
        "ti": "6×1000 + Kraft B",
        "dur": "85 min",
        "p": "Laufgeschwindigkeit halten, danach Kraft B mit Sandbag-Lunges als Einbein-Übung.",
-       "prompt": "ROXFIT · 6×1000 + KRAFT B\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\nWARM-UP · 15:00 + 4 Strides.\nLAUF · 6×1000 m @ 4:00–4:05/km · 90 s Trab.\nCOOL-DOWN · 5:00.\n\nKRAFT B · SCHWER (HSR) · ~30–35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Beinpresse · 4×8 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Kreuzheben (Trap Bar oder Langhantel) · 3×5 · RPE 7 · Pause 2:30\n3. Sandbag Walking Lunges 30 kg · 3×20 m · langsam, kontrolliert · Pause 2:00\n4. Latzug oder Rudern · 3×8 (Sled Pull) · Wadenheben 3×12\nLAST · 8RM-Bereich, 1–2 Wdh in Reserve.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\nFÄLLT FR AUS · am kinderfreien Wochenende nachholen, sonst Kraft B streichen.",
+       "prompt": "ROXFIT · 6×1000 + KRAFT B\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\nWARM-UP · 15:00 + 4 Strides.\nLAUF · 6×1000 m @ 4:00–4:05/km · 90 s Trab.\nCOOL-DOWN · 5:00.\n\nKRAFT B · SCHWER (HSR) · ~30–35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Beinpresse · 4×8 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Kreuzheben (Trap Bar oder Langhantel) · 3×5 · RPE 7 · Pause 2:30\n3. Sandbag Walking Lunges 30 kg · 3×20 m · langsam, kontrolliert · Pause 2:00\n4. Latzug oder Rudern · 3×8 (Sled Pull) · Wadenheben 3×12\nLAST · 8RM-Bereich, 1–2 Wdh in Reserve.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\nFÄLLT FR AUS · am kinderfreien Wochenende nachholen, sonst Kraft B streichen.\nWB UNTER LAUFERMÜDUNG · direkt nach dem Lauf: 4×25 @ 9 kg · 45 s Pause.\nWB-REGELN · volle Hocktiefe, Ball an die 3-m-Marke. Pausen kurz (3 Atemzüge). Satzplan vorher festlegen und halten — nicht bis zum Versagen am Anfang.",
        "date": "2027-01-08"
       },
       {
@@ -1512,10 +1512,10 @@
       {
        "tag": "Mo",
        "cls": "d-sim",
-       "ti": "Kraft A + Station B + Sled",
+       "ti": "Kraft A + Station B · Sled Pull",
        "dur": "85–90 min",
-       "p": "Kraft zuerst (4×6, schwerste Phase), danach die zweitteuerste Mailand-Station mit 3 Runden.",
-       "prompt": "ROXFIT · BLOCK 4 W14 · KRAFT A + STATION B\nWARM-UP · 10:00 locker.\nKRAFT A · SCHWER (HSR) · ~35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Hack Squat oder Kniebeuge · 4×6 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Rumänisches Kreuzheben · 3×5 · Pause 2:00\n3. Bulgarian Split Squat · 3×8 pro Bein · Pause 90 s\n4. Hip Thrust · 3×10 · Pause 90 s\nLAST · 6RM-Bereich, 1–2 Wdh in Reserve, saubere Technik vor Gewicht.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\n\nSTATION B · 3 Runden: Sled Push 12,5 m @ 202 kg → Run 600 m @ 4:25 → zweitteuerste Mailand-Station → Run 600 m @ 4:25.\nRUNDENPAUSE · 2:00.\nLOG · Kraft-Lasten, Splits, Run-Drift nach Sled, Knie 0–10.",
+       "p": "Station B nach Mailand: Sled Pull (5:34 vs. Plan 4:20) — dazu Zugkraft/Griff. Am Ende WB-Block.",
+       "prompt": "ROXFIT · BLOCK 4 W14 · KRAFT A + STATION B\nWARM-UP · 10:00 locker.\nKRAFT A · SCHWER (HSR) · ~35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Hack Squat oder Kniebeuge · 4×6 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Rumänisches Kreuzheben · 3×5 · Pause 2:00\n3. Bulgarian Split Squat · 3×8 pro Bein · Pause 90 s\n4. Hip Thrust · 3×10 · Pause 90 s\nLAST · 6RM-Bereich, 1–2 Wdh in Reserve, saubere Technik vor Gewicht.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\n\nSTATION B · SLED PULL · 3 Runden: Run 600 m @ 4:25 → Sled Pull 25 m @ 153 kg (Hand über Hand, Seil ablegen) → Run 600 m @ 4:25 → Farmers 50 m @ 2×32 kg.\nRUNDENPAUSE · 2:00.\nWB-BLOCK · 3×20 @ 9 kg · 30 s Pause.\nWB-REGELN · volle Hocktiefe, Ball an die 3-m-Marke. Pausen kurz (3 Atemzüge). Satzplan vorher festlegen und halten — nicht bis zum Versagen am Anfang.\nLOG · Pull-Zeit je Runde, Run-Drift, WB-Sätze, Knie 0–10.",
        "date": "2027-01-11"
       },
       {
@@ -1549,9 +1549,9 @@
        "tag": "Fr",
        "cls": "d-run",
        "ti": "Schwelle 2×3 km + Kraft B",
-       "dur": "80 min",
-       "p": "Schwelle knapp unter IAAS 161, von 3×3 auf 2×3 km gekürzt, danach Kraft B.",
-       "prompt": "ROXFIT · SCHWELLE 2×3 KM + KRAFT B\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\nWARM-UP · 15:00 + 4 Strides.\nLAUF · 2×3000 m @ 4:10–4:15/km · 2:30 Trab. HF-DECKEL 161.\nCOOL-DOWN · 5:00.\n\nKRAFT B · SCHWER (HSR) · ~30–35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Beinpresse · 4×6 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Kreuzheben (Trap Bar oder Langhantel) · 3×5 · RPE 7 · Pause 2:30\n3. Sandbag Walking Lunges 30 kg · 3×20 m · langsam, kontrolliert · Pause 2:00\n4. Latzug oder Rudern · 3×8 (Sled Pull) · Wadenheben 3×12\nLAST · 6RM-Bereich, 1–2 Wdh in Reserve.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\nFÄLLT FR AUS · am kinderfreien Wochenende nachholen, sonst Kraft B streichen.",
+       "dur": "95 min",
+       "p": "Schwelle knapp unter IAAS 161, von 3×3 auf 2×3 km gekürzt, danach Kraft B. Freitag: WB-100-Test unter Laufermüdung als Zwischenstand (Mailand 9:12).",
+       "prompt": "ROXFIT · SCHWELLE 2×3 KM + KRAFT B\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\nWARM-UP · 15:00 + 4 Strides.\nLAUF · 2×3000 m @ 4:10–4:15/km · 2:30 Trab. HF-DECKEL 161.\nCOOL-DOWN · 5:00.\n\nKRAFT B · SCHWER (HSR) · ~30–35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Beinpresse · 4×6 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Kreuzheben (Trap Bar oder Langhantel) · 3×5 · RPE 7 · Pause 2:30\n3. Sandbag Walking Lunges 30 kg · 3×20 m · langsam, kontrolliert · Pause 2:00\n4. Latzug oder Rudern · 3×8 (Sled Pull) · Wadenheben 3×12\nLAST · 6RM-Bereich, 1–2 Wdh in Reserve.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\nFÄLLT FR AUS · am kinderfreien Wochenende nachholen, sonst Kraft B streichen.\n★ WB-100-TEST · direkt nach dem Lauf, vor Kraft B: 100 Wall Balls @ 9 kg auf Zeit, Satzplan 20-20-20-20-20 (bei Bedarf 20-20-20-15-15-10). Kennzahl wb100 loggen.\nWB-REGELN · volle Hocktiefe, Ball an die 3-m-Marke. Pausen kurz (3 Atemzüge). Satzplan vorher festlegen und halten — nicht bis zum Versagen am Anfang.",
        "date": "2027-01-15"
       },
       {
@@ -1575,7 +1575,7 @@
        "ti": "★ Benchmark 4 · PRO-Vollsimulation",
        "dur": "90 min",
        "p": "Letzte Vollsim vor Basel, mit Sub-70-Pacing und vollem Fueling. Gate: ≤74 Sim hält Sub-70 im Rennen realistisch (Rennumgebung + Frische).",
-       "prompt": "ROXFIT · BENCHMARK 4 · PRO-VOLLSIM\nWARM-UP · 12:00 + Stationen kurz anfahren + ISO 2×45 s.\nHAUPTTEIL · 8×1 km + alle 8 Stationen auf PRO-Last, Pacing nach Sub-70-Budget (Daten → Splits).\nFUELING · Renn-Protokoll 1:1.\nLOG · alle 16 Splits, Roxzone, HF je Run, RPE je Station.",
+       "prompt": "ROXFIT · BENCHMARK 4 · PRO-VOLLSIM\nWARM-UP · 12:00 + Stationen kurz anfahren + ISO 2×45 s.\nHAUPTTEIL · 8×1 km + alle 8 Stationen auf PRO-Last, Pacing nach Sub-70-Budget (Daten → Splits).\nWALL BALLS · Satzplan aus dem WB-100-Test vom 15.01. übernehmen, nicht improvisieren.\nFUELING · Renn-Protokoll 1:1.\nLOG · alle 16 Splits, Roxzone, HF je Run, RPE je Station.",
        "date": "2027-01-18"
       },
       {
@@ -1611,7 +1611,7 @@
        "ti": "Race Pace 5×1 km + Kraft B",
        "dur": "80 min",
        "p": "Benchmark-Woche: nur 1 Krafteinheit, schwer aber kurz (3 statt 4 Sätze).",
-       "prompt": "ROXFIT · 5×1000 RACE PACE + KRAFT B\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\nWARM-UP · 15:00 + 4 Strides.\nLAUF · 5×1000 m @ 4:10–4:15/km · 90 s Trab.\nCOOL-DOWN · 5:00.\n\nKRAFT B · SCHWER (HSR) · ~30–35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Beinpresse · 3×6 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Kreuzheben (Trap Bar oder Langhantel) · 3×5 · RPE 7 · Pause 2:30\n3. Bulgarian Split Squat · 3×8 pro Bein · Pause 90 s\n4. Latzug oder Rudern · 3×8 (Sled Pull) · Wadenheben 3×12\nLAST · 6RM-Bereich, 1–2 Wdh in Reserve.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\nFÄLLT FR AUS · am kinderfreien Wochenende nachholen, sonst Kraft B streichen.",
+       "prompt": "ROXFIT · 5×1000 RACE PACE + KRAFT B\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\nWARM-UP · 15:00 + 4 Strides.\nLAUF · 5×1000 m @ 4:10–4:15/km · 90 s Trab.\nCOOL-DOWN · 5:00.\n\nKRAFT B · SCHWER (HSR) · ~30–35 min\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Beinpresse · 3×6 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Kreuzheben (Trap Bar oder Langhantel) · 3×5 · RPE 7 · Pause 2:30\n3. Bulgarian Split Squat · 3×8 pro Bein · Pause 90 s\n4. Latzug oder Rudern · 3×8 (Sled Pull) · Wadenheben 3×12\nLAST · 6RM-Bereich, 1–2 Wdh in Reserve.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\nFÄLLT FR AUS · am kinderfreien Wochenende nachholen, sonst Kraft B streichen.\nWB · nach dem Lauf 2×30 @ 9 kg · 60 s Pause.",
        "date": "2027-01-22"
       },
       {
@@ -1635,7 +1635,7 @@
        "ti": "Kraft A + Compromised · Peak",
        "dur": "85–90 min",
        "p": "Letzter grosser HYROX-Reiz. Kraft auf Erhalt (3×6), HYROX auf 3 Runden. Schwerpunkte aus Benchmark 4.",
-       "prompt": "ROXFIT · BLOCK 4 W16 · KRAFT A + PEAK COMPROMISED\nWARM-UP · 10:00 locker.\nKRAFT A · SCHWER (HSR) · ~35 min · Erhalt\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Hack Squat oder Kniebeuge · 3×6 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Rumänisches Kreuzheben · 3×5 · Pause 2:00\n3. Step-up auf Kasten (Kniehöhe) · 3×8 pro Bein · Pause 90 s\n4. Hip Thrust · 3×10 · Pause 90 s\nLAST · 6RM-Bereich, 1–2 Wdh in Reserve, saubere Technik vor Gewicht.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\n\nHYROX-TEIL · 3 Runden: Run 1000 m @ 4:20 → Sled Push 12,5 m @ 202 kg → Sled Pull 12,5 m @ 153 kg → Lunges 50 m @ 30 kg → Wall Balls 25 @ 9 kg.\nRUNDENPAUSE · 2:00.\nGATE · Run 3 ≤10 s/km langsamer als Run 1.",
+       "prompt": "ROXFIT · BLOCK 4 W16 · KRAFT A + PEAK COMPROMISED\nWARM-UP · 10:00 locker.\nKRAFT A · SCHWER (HSR) · ~35 min · Erhalt\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Hack Squat oder Kniebeuge · 3×6 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Rumänisches Kreuzheben · 3×5 · Pause 2:00\n3. Step-up auf Kasten (Kniehöhe) · 3×8 pro Bein · Pause 90 s\n4. Hip Thrust · 3×10 · Pause 90 s\nLAST · 6RM-Bereich, 1–2 Wdh in Reserve, saubere Technik vor Gewicht.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\n\nHYROX-TEIL · 3 Runden: Run 1000 m @ 4:20 → Sled Push 12,5 m @ 202 kg → Sled Pull 12,5 m @ 153 kg → Lunges 50 m @ 30 kg → Wall Balls 30 @ 9 kg (Satzplan 15-15 oder unbroken).\nRUNDENPAUSE · 2:00.\nGATE · Run 3 ≤10 s/km langsamer als Run 1.",
        "date": "2027-01-25"
       },
       {
@@ -1671,7 +1671,7 @@
        "ti": "VO₂ 6×800 m + Kraft B",
        "dur": "75 min",
        "p": "Kurzer, scharfer Reiz vor dem Taper, danach letzte schwere Krafteinheit (Erhalt).",
-       "prompt": "ROXFIT · 6×800 + KRAFT B\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\nWARM-UP · 15:00 + 4 Strides.\nLAUF · 6×800 m @ 3:45–3:50/km · 90 s Trab.\nCOOL-DOWN · 5:00.\n\nKRAFT B · SCHWER (HSR) · ~30–35 min · Erhalt\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Beinpresse · 3×6 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Kreuzheben (Trap Bar oder Langhantel) · 3×5 · RPE 7 · Pause 2:30\n3. Step-up auf Kasten (Kniehöhe) · 3×8 pro Bein · Pause 90 s\n4. Latzug oder Rudern · 3×8 (Sled Pull) · Wadenheben 3×12\nLAST · 6RM-Bereich, 1–2 Wdh in Reserve.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\nFÄLLT FR AUS · am kinderfreien Wochenende nachholen, sonst Kraft B streichen.",
+       "prompt": "ROXFIT · 6×800 + KRAFT B\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\nWARM-UP · 15:00 + 4 Strides.\nLAUF · 6×800 m @ 3:45–3:50/km · 90 s Trab.\nCOOL-DOWN · 5:00.\n\nKRAFT B · SCHWER (HSR) · ~30–35 min · Erhalt\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\n1. Beinpresse · 3×6 · Tempo 3 s runter / 3 s hoch · Pause 2:30\n2. Kreuzheben (Trap Bar oder Langhantel) · 3×5 · RPE 7 · Pause 2:30\n3. Step-up auf Kasten (Kniehöhe) · 3×8 pro Bein · Pause 90 s\n4. Latzug oder Rudern · 3×8 (Sled Pull) · Wadenheben 3×12\nLAST · 6RM-Bereich, 1–2 Wdh in Reserve.\nKNIE · Schmerz während ≤3/10, am Morgen danach nicht schlechter. Sonst nächste Einheit Last −10 % bzw. Kniebelastung streichen.\nFÄLLT FR AUS · am kinderfreien Wochenende nachholen, sonst Kraft B streichen.\nWB · nach dem Lauf 3×30 @ 9 kg · 45 s Pause.\nWB-REGELN · volle Hocktiefe, Ball an die 3-m-Marke. Pausen kurz (3 Atemzüge). Satzplan vorher festlegen und halten — nicht bis zum Versagen am Anfang.",
        "date": "2027-01-29"
       },
       {
@@ -1731,7 +1731,7 @@
        "ti": "Tempo · 4×1 km",
        "dur": "50 min",
        "p": "Kurz und knackig.",
-       "prompt": "ROXFIT · 4×1000\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\nWARM-UP · 15:00.\nHAUPTTEIL · 4×1000 m @ 4:05–4:10/km · 2:00 locker.\nRPE-DECKEL · 7/10.\nFÄLLT FR AUS · am kinderfreien Wochenende nachholen, sonst streichen.",
+       "prompt": "ROXFIT · 4×1000\nISO · vorab 3×45 s Spanish Squat oder Wandsitz (Knie ~60–70°), 1:00 Pause.\nWARM-UP · 15:00.\nHAUPTTEIL · 4×1000 m @ 4:05–4:10/km · 2:00 locker.\nRPE-DECKEL · 7/10.\nFÄLLT FR AUS · am kinderfreien Wochenende nachholen, sonst streichen.\nWB · nach dem Lauf 2×15 @ 9 kg, locker, nur Rhythmus.",
        "date": "2027-02-05"
       }
      ]
@@ -1793,57 +1793,57 @@
  "gaps": [
   {
    "n": "Wall Balls",
-   "is": "8:18",
+   "is": "9:12",
    "tg": "5:50",
    "k": "weak"
   },
   {
    "n": "Sled Push",
-   "is": "5:24",
+   "is": "4:32",
    "tg": "3:30",
    "k": "weak"
   },
   {
    "n": "Sled Pull",
-   "is": "4:51",
+   "is": "5:34",
    "tg": "3:35",
    "k": "weak"
   },
   {
    "n": "Sandbag Lunge",
-   "is": "5:40",
+   "is": "5:04",
    "tg": "4:30",
    "k": "weak"
   },
   {
    "n": "Burpee BJ",
-   "is": "5:35",
+   "is": "4:48",
    "tg": "4:30"
   },
   {
    "n": "Row",
-   "is": "4:43",
+   "is": "5:11",
    "tg": "4:20"
   },
   {
    "n": "Ski",
-   "is": "4:27",
+   "is": "4:33",
    "tg": "4:05"
   },
   {
    "n": "Farmers Carry",
-   "is": "1:34",
+   "is": "1:32",
    "tg": "1:20",
    "k": "strong"
   },
   {
    "n": "Run Ø (×8)",
-   "is": "4:31",
+   "is": "4:30",
    "tg": "4:19"
   },
   {
    "n": "Roxzone",
-   "is": "5:51",
+   "is": "5:41",
    "tg": "3:45"
   }
  ],
@@ -2178,6 +2178,16 @@
    "hi": "60",
    "dir": "down",
    "hint": "bpm"
+  },
+  {
+   "k": "wb100",
+   "n": "Wall Balls 100 @ 9 kg (vorermüdet)",
+   "u": "time",
+   "lo": "5:00",
+   "hi": "9:30",
+   "goal": "6:30",
+   "dir": "down",
+   "hint": "Gesamtzeit nach Lauf/Station, Satzplan mitloggen"
   }
  ],
  "sessionTypes": [
