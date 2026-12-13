@@ -612,7 +612,7 @@ function viewSession(day) {
         it.load ? h('div', { class: 'hint', text: it.load }) : null);
       if (window.HXDemo.def(it.ex)) {
         const slot = h('div'); let shown = false;
-        card.append(h('button', { class: 'linkbtn', type: 'button', text: 'Bewegung zeigen', onclick: e => { shown = !shown; slot.textContent = ''; if (shown) slot.append(window.HXDemo.figure(it.ex)); e.target.textContent = shown ? 'Bewegung ausblenden' : 'Bewegung zeigen'; } }), slot);
+        card.append(h('button', { class: 'linkbtn', type: 'button', text: 'Bewegung zeigen', onclick: e => { shown = !shown; slot.textContent = ''; if (shown) { const cl = ((S.media.get(it.ex) || {}).items || [])[0]; if (cl) slot.append(clipEl(cl, ex.n)); slot.append(window.HXDemo.figure(it.ex)); } e.target.textContent = shown ? 'Bewegung ausblenden' : 'Bewegung zeigen'; } }), slot);
       }
       if (it.fields.includes('w')) {
         const sg = suggest(it.ex, it.target, day.id);
@@ -679,26 +679,36 @@ function sparkSvg(vals, cls, w, hgt) {
   const c = document.createElementNS(SVGNS, 'circle'); const lp = pts[pts.length - 1]; c.setAttribute('cx', lp[0]); c.setAttribute('cy', lp[1]); c.setAttribute('r', '3'); c.setAttribute('fill', 'currentColor'); svg.append(c);
   return svg;
 }
+/* Ein gespeichertes Video oder Bild, bei fremden Clips mit Quellenangabe. Werte aus der Datenbank nur als Text. */
+function clipEl(m, name) {
+  const src = '/_blob/' + encodeURIComponent(String(m.id));
+  const media = /^video\//.test(String(m.type)) ? h('video', { src, controls: true, playsinline: true, muted: true, loop: true, preload: 'metadata' }) : h('img', { src, alt: 'Bild zu ' + name, loading: 'lazy' });
+  if (media.tagName === 'VIDEO') media.muted = true;
+  const c = m.credit;
+  if (!c || typeof c !== 'object') return media;
+  const url = typeof c.url === 'string' && c.url.startsWith('https://') ? c.url : null;
+  return h('div', { class: 'clip' }, media, h('p', { class: 'hint' }, 'Video: ' + String(c.title || '') + ' · ' + String(c.author || '') + ' · ' + String(c.license || '') + ' · ',
+    url ? h('a', { href: url, target: '_blank', rel: 'noopener', text: 'Quelle (Wikimedia Commons) ↗' }) : null));
+}
 function viewExercise(ex) {
   const hist = history(ex.id), media = (S.media.get(ex.id) || {}).items || [];
   const out = [h('button', { class: 'back', type: 'button', text: '← Zurück', onclick: closeEx }),
     h('section', { class: 'hero' }, h('p', { class: 'eyebrow', text: (S.groups.find(g => g.id === ex.g) || {}).n || '' }), h('h1', { text: ex.n }), h('p', { text: ex.why }))];
+  if (media.length) out.push(h('section', { class: 'card' }, h('h2', { text: 'Video' }), media.map(m => {
+    let armed = false;
+    return h('div', { class: 'clip' }, clipEl(m, ex.n),
+      S.assets ? h('button', { class: 'btn danger', type: 'button', text: 'Video entfernen', onclick: async e => { if (!armed) { armed = true; e.target.textContent = 'Wirklich entfernen? Nochmals tippen'; return; } await removeClip(ex.id, m.id); } }) : null);
+  })));
   const fig = window.HXDemo.figure(ex.id);
   if (fig) out.push(h('section', { class: 'card', 'data-type': ex.g === 'hyrox' ? 'hyrox' : ex.g === 'ausdauer' ? 'run' : 'kraft' }, h('h2', { text: 'Bewegung' }), fig));
-  if (media.length) out.push(h('section', { class: 'card' }, h('h2', { text: 'Deine Clips' }), media.map(m => {
-    const src = '/_blob/' + encodeURIComponent(String(m.id));
-    let armed = false;
-    return h('div', { class: 'clip' }, /^video\//.test(m.type) ? h('video', { src, controls: true, playsinline: true, preload: 'metadata' }) : h('img', { src, alt: 'Eigenes Bild zu ' + ex.n, loading: 'lazy' }),
-      S.assets ? h('button', { class: 'btn danger', type: 'button', text: 'Clip entfernen', onclick: async e => { if (!armed) { armed = true; e.target.textContent = 'Wirklich entfernen? Nochmals tippen'; return; } await removeClip(ex.id, m.id); } }) : null);
-  })));
   out.push(h('section', { class: 'card' }, h('h2', { text: 'So geht es' }), h('ul', { class: 'cues' }, ex.cues.map(c => h('li', { text: c }))),
     h('h3', { text: 'Häufige Fehler' }), h('ul', { class: 'cues' }, ex.err.map(c => h('li', { text: c }))),
     ex.alt ? h('p', { class: 'hint', text: 'Alternative: ' + ex.alt }) : null,
     h('div', { class: 'links' },
       h('a', { class: 'btn', href: 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ex.yt), target: '_blank', rel: 'noopener', text: 'Videos auf YouTube ↗' }),
       ex.link ? h('a', { class: 'btn', href: ex.link, target: '_blank', rel: 'noopener', text: 'Technik-Anleitung ↗' }) : null),
-    h('p', { class: 'hint', text: 'Videos öffnen in einem neuen Tab. Direkt in der App laufen nur eigene Clips: zum Beispiel ein kurzes Video von dir oder vom Coach.' }),
-    S.assets ? h('label', { class: 'btn', style: 'display:inline-flex;align-items:center;align-self:flex-start' }, S.busyUpload ? 'Lädt hoch …' : 'Eigenen Clip hinzufügen',
+    h('p', { class: 'hint', text: 'YouTube öffnet in einem neuen Tab. Direkt in der App laufen gespeicherte Videos: frei lizenzierte Clips und eigene Aufnahmen von dir oder vom Coach.' }),
+    S.assets ? h('label', { class: 'btn', style: 'display:inline-flex;align-items:center;align-self:flex-start' }, S.busyUpload ? 'Lädt hoch …' : 'Eigenes Video hinzufügen',
       h('input', { id: 'clip-file', type: 'file', accept: 'video/mp4,video/webm,image/jpeg,image/png,image/webp', hidden: true, onchange: e => { const f = e.target.files && e.target.files[0]; if (f) addClip(ex.id, f); } })) : null));
   if (hist.length) {
     const strength = hist.some(x => x.sets.some(s => s.w > 0 && s.r > 0));
