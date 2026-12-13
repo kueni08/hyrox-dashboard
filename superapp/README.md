@@ -28,6 +28,17 @@ Gefilmte Videos liegen als Artifact-Assets und sind über die Sammlung `media` d
 | Wall Balls | [Athletic woman working out throwing a weighted ball](https://mixkit.co/free-stock-video/athletic-woman-working-out-throwing-a-weighted-ball-44425/) | Mixkit | Mixkit Free License |
 | Bike Z2 | [A young athletic man pedaling on a stationary bike](https://mixkit.co/free-stock-video/a-young-athletic-man-pedaling-on-a-stationary-bike-against-50984/) | Mixkit | Mixkit Free License |
 | Sandbag Lunges (ohne Sandbag gezeigt) | [A young woman doing lunges at the gym](https://mixkit.co/free-stock-video/a-young-woman-clad-in-snugly-black-sportswear-doing-lunges-52112/) | Mixkit | Mixkit Free License |
+| Thruster (mit Kurzhanteln, von unten gefilmt) | [A strong muscular man with dumbbells](https://mixkit.co/free-stock-video/a-strong-shirtless-muscular-man-doing-lunges-with-dumbbells-on-52098/) | Mixkit | Mixkit Free License |
 | Thruster (mit Ball gezeigt) | [Woman doing squats](https://mixkit.co/free-stock-video/woman-doing-squats-752/) | Mixkit | Mixkit Free License |
+| Rudern am Kabel (Seitenansicht) | [Two people working out](https://mixkit.co/free-stock-video/two-people-working-out-1318/) | Mixkit | Mixkit Free License |
+| Erg locker (Air Bike gezeigt) | [Young woman using an air bike in her workout](https://mixkit.co/free-stock-video/young-woman-using-an-air-bike-in-her-workout-40249/) | Mixkit | Mixkit Free License |
+| Warm-up | wie Lockerer Lauf | Mixkit | Mixkit Free License |
 
-Ohne gefilmtes Video (keine frei nutzbare Quelle gefunden): Sled Push, Sled Pull, SkiErg, RowErg, Burpee Broad Jumps, Farmers Carry, Hip Thrust, Rumänisches Kreuzheben, Bulgarian Split Squat, Step-up, Wadenheben, Spanish Squat, Steigerungsläufe. Diese Übungen zeigen die Animation; eigene Clips lassen sich in der App pro Übung hochladen.
+Ohne gefilmtes Video (keine frei nutzbare Quelle gefunden; geprüft: Wikimedia Commons, Mixkit, Coverr, archive.org): Sled Push, Sled Pull, SkiErg, RowErg, Burpee Broad Jumps, Farmers Carry, Hip Thrust, Rumänisches Kreuzheben, Bulgarian Split Squat, Step-up, Wadenheben, Spanish Squat, Steigerungsläufe. Diese Übungen zeigen die Animation und einen YouTube-Link; eigene Clips lassen sich in der App pro Übung hochladen.
+
+## Geprüft
+
+- Artifact-Anzeige in der Sitzung (Emulator), 400×650 und 1200×800: Laden, Eintragen, Speichern, Video in der Einheit, Neuladen.
+- Chromium mit Geräteprofil «Pixel 7» (Touch, mobile Kennung): Bedienung per Tippen, Gewicht eintragen, alle 13 Übungen mit Video laden ihr Video, kein seitliches Scrollen.
+- Installations-Knopf gegen eine nachgebildete Desktop-Schnittstelle (Zustand `available` → `installed`).
+- Nicht geprüft: echtes Handy, Claude-App auf dem Handy, echte Installation in der Claude-Desktop-App, Safari.
