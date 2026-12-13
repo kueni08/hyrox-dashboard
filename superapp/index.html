@@ -143,6 +143,19 @@ nav.tabs button[aria-current="page"]{color:var(--accent-ink);background:var(--ac
 #rest.go{background:var(--ok)}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;z-index:30;font-weight:600;max-width:calc(100% - 32px);text-align:center}
 .note{border-left:3px solid var(--warn);padding:2px 0 2px 10px;font-size:.9rem}
+figure.demo{margin:0;display:flex;flex-direction:column;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;color:var(--ink)}
+figure.demo svg{width:100%;max-width:440px;height:auto;aspect-ratio:200/164;display:block;margin:0 auto}
+figure.demo figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.82rem;color:var(--muted)}
+figure.demo button{border:1px solid var(--line);background:var(--surface);border-radius:8px;min-height:36px;padding:0 12px;font-weight:600;color:var(--ink)}
+.demo .gnd{stroke:var(--line);stroke-width:2}
+.demo .tick{stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.demo .body{stroke:currentColor;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.demo .back{stroke:var(--muted);stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.demo .head{fill:currentColor}
+.demo .prop{stroke:var(--tc,var(--accent));stroke-width:3;stroke-linecap:round;fill:none}
+.demo .pfill{fill:var(--tc,var(--accent));stroke:none}
+.demo .pbox{fill:var(--surface2);stroke:var(--muted);stroke-width:1.5}
+.linkbtn{background:none;border:0;padding:6px 0;color:var(--accent);font-weight:600;text-align:left;min-height:36px;align-self:flex-start}
 @media (min-width:700px){h1{font-size:2.3rem}.fld{max-width:130px}}
 @media (prefers-reduced-motion:no-preference){.chk{transition:background .12s,border-color .12s}}
 </style>
@@ -164,6 +177,115 @@ nav.tabs button[aria-current="page"]{color:var(--accent-ink);background:var(--ac
   <button type="button" data-tab="verlauf">Verlauf</button>
 </div></nav>
 
+<script>
+/* Animierte Bewegungs-Skizzen: Strichfigur aus Hüfte, Schulter, Füssen und Händen; Knie und Ellbogen werden berechnet. */
+window.HXDemo = (() => {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg', G = 135, L = { th: 34, sh: 34, to: 42, ua: 23, fa: 22 };
+  const mk = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const lerp = (a, b, u) => a + (b - a) * u, lp = (A, B, u) => [lerp(A[0], B[0], u), lerp(A[1], B[1], u)];
+  const P = a => a[0].toFixed(1) + ' ' + a[1].toFixed(1);
+  function ik(A, C, l1, l2, rule) {
+    const dx = C[0] - A[0], dy = C[1] - A[1], d = Math.hypot(dx, dy) || 0.01;
+    const dc = Math.min(Math.max(d, Math.abs(l1 - l2) + 0.01), l1 + l2 - 0.01);
+    const a = Math.acos((l1 * l1 + dc * dc - l2 * l2) / (2 * l1 * dc)), b = Math.atan2(dy, dx);
+    const k1 = [A[0] + l1 * Math.cos(b + a), A[1] + l1 * Math.sin(b + a)], k2 = [A[0] + l1 * Math.cos(b - a), A[1] + l1 * Math.sin(b - a)];
+    const ax = rule[0] === 'x' ? 0 : 1, s = rule[1] === '+' ? 1 : -1;
+    return (k1[ax] - k2[ax]) * s >= 0 ? k1 : k2;
+  }
+  function abs(fr) {
+    const h = fr.h, r = (fr.t || 0) * Math.PI / 180;
+    const s = fr.sh || [h[0] + L.to * Math.sin(r), h[1] - L.to * Math.cos(r)];
+    const hand = (a, ar) => a ? a : ar ? [s[0] + ar[0], s[1] + ar[1]] : null;
+    const a = hand(fr.a, fr.ar) || [s[0] + 2, s[1] + 44];
+    return { h, s, f: fr.f, f2: fr.f2 || fr.f, a, a2: hand(fr.a2, fr.ar2) || a, p: fr.p || {}, fix: !!fr.sh };
+  }
+  function at(def, t) {
+    const fr = def.fr, tot = fr.reduce((x, f) => x + (f.w || 1), 0);
+    let x = ((t % 1) + 1) % 1 * tot, i = 0;
+    while (i < fr.length - 1 && x > (fr[i].w || 1)) { x -= fr[i].w || 1; i++; }
+    let u = Math.min(1, x / (fr[i].w || 1)); if (!def.lin) u = u * u * (3 - 2 * u);
+    const A = abs(fr[i]), B = abs(fr[(i + 1) % fr.length]);
+    const o = { h: lp(A.h, B.h, u), s: lp(A.s, B.s, u), f: lp(A.f, B.f, u), f2: lp(A.f2, B.f2, u), a: lp(A.a, B.a, u), a2: lp(A.a2, B.a2, u), p: {} };
+    if (!A.fix) { const dx = o.s[0] - o.h[0], dy = o.s[1] - o.h[1], d = Math.hypot(dx, dy) || 1; o.s = [o.h[0] + dx / d * L.to, o.h[1] + dy / d * L.to]; }
+    for (const k in A.p) o.p[k] = B.p[k] ? lp(A.p[k], B.p[k], u) : A.p[k];
+    return o;
+  }
+  function build(def) {
+    const svg = mk('svg', { viewBox: '0 -24 200 166', role: 'img', 'aria-label': 'Animierte Skizze der Bewegung' });
+    svg.append(mk('line', { x1: 0, y1: G + 2, x2: 200, y2: G + 2, class: 'gnd' }));
+    const ticks = []; if (def.scroll) for (let i = 0; i < 6; i++) { const t = mk('line', { y1: G + 7, y2: G + 7, class: 'tick' }); ticks.push(t); svg.append(t); }
+    const dyn = [];
+    for (const p of def.props || []) {
+      if (p.k === 'rect') svg.append(mk('rect', { x: p.r[0], y: p.r[1], width: p.r[2], height: p.r[3], rx: 2, class: 'pbox' }));
+      else if (p.k === 'sline') svg.append(mk('line', { x1: p.p[0], y1: p.p[1], x2: p.p[2], y2: p.p[3], class: 'prop' }));
+      else if (p.k === 'circ') svg.append(mk('circle', { cx: p.c[0], cy: p.c[1], r: p.r, class: 'prop' }));
+    }
+    const part = cls => { const e = mk('path', { class: cls }); svg.append(e); return e; };
+    const leg2 = part('back'), arm2 = part('back');
+    for (const p of def.props || []) if (p.k === 'line' || p.k === 'rope') { const e = mk('line', Object.assign({ class: 'prop' }, p.k === 'rope' ? { 'stroke-dasharray': '6 5' } : {})); svg.append(e); dyn.push([p, e]); }
+    const torso = part('body'), head = mk('circle', { r: 8.5, class: 'head' }); svg.append(head);
+    const leg1 = part('body');
+    for (const p of def.props || []) {
+      let e = null;
+      if (p.k === 'disc' || p.k === 'ball') e = mk('circle', { r: p.r, class: 'pfill' });
+      else if (p.k === 'box') e = mk('rect', { width: p.s, height: p.s, rx: 2, class: 'pfill' });
+      else if (p.k === 'bag') e = mk('ellipse', { rx: 15, ry: 7, class: 'pfill' });
+      else if (p.k === 'plate') e = mk('line', { class: 'prop', 'stroke-width': 5 });
+      if (e) { svg.append(e); dyn.push([p, e]); }
+    }
+    const arm1 = part('body');
+    function draw(t) {
+      const o = at(def, t), kb = def.kb || 'x+', eb = def.eb || 'y+';
+      const k1 = ik(o.h, o.f, L.th, L.sh, kb), k2 = ik(o.h, o.f2, L.th, L.sh, kb), e1 = ik(o.s, o.a, L.ua, L.fa, eb), e2 = ik(o.s, o.a2, L.ua, L.fa, eb);
+      const toe = f => def.nt ? '' : ' L' + (f[0] + 9).toFixed(1) + ' ' + Math.min(G, f[1] + (f[1] < G - 1 ? 5 : 0)).toFixed(1);
+      leg1.setAttribute('d', 'M' + P(o.h) + ' L' + P(k1) + ' L' + P(o.f) + toe(o.f));
+      leg2.setAttribute('d', 'M' + P(o.h) + ' L' + P(k2) + ' L' + P(o.f2) + toe(o.f2));
+      arm1.setAttribute('d', 'M' + P(o.s) + ' L' + P(e1) + ' L' + P(o.a));
+      arm2.setAttribute('d', 'M' + P(o.s) + ' L' + P(e2) + ' L' + P(o.a2));
+      torso.setAttribute('d', 'M' + P(o.h) + ' L' + P(o.s));
+      const dx = o.s[0] - o.h[0], dy = o.s[1] - o.h[1], d = Math.hypot(dx, dy) || 1;
+      head.setAttribute('cx', (o.s[0] + dx / d * 13).toFixed(1)); head.setAttribute('cy', (o.s[1] + dy / d * 13).toFixed(1));
+      const anchor = n => Array.isArray(n) ? n : n === 'a' ? o.a : n === 'a2' ? o.a2 : n === 's' ? o.s : n === 'h' ? o.h : n === 'f' ? o.f : n === 'k' ? k1 : o.a;
+      for (const [p, e] of dyn) {
+        const off = p.o || [0, 0];
+        if (p.k === 'line' || p.k === 'rope') { const A = anchor(p.from), B = anchor(p.to); e.setAttribute('x1', A[0].toFixed(1)); e.setAttribute('y1', A[1].toFixed(1)); e.setAttribute('x2', B[0].toFixed(1)); e.setAttribute('y2', B[1].toFixed(1)); if (p.k === 'rope') e.setAttribute('stroke-dashoffset', (-t * 44).toFixed(1)); }
+        else if (p.k === 'disc') { const A = anchor(p.at); e.setAttribute('cx', (A[0] + off[0]).toFixed(1)); e.setAttribute('cy', (A[1] + off[1]).toFixed(1)); }
+        else if (p.k === 'ball') { const A = o.p[p.key] || o.a; e.setAttribute('cx', A[0].toFixed(1)); e.setAttribute('cy', A[1].toFixed(1)); }
+        else if (p.k === 'box') { const A = anchor(p.at); e.setAttribute('x', (A[0] + off[0] - p.s / 2).toFixed(1)); e.setAttribute('y', (A[1] + off[1]).toFixed(1)); }
+        else if (p.k === 'bag') { e.setAttribute('cx', (o.s[0] - 2).toFixed(1)); e.setAttribute('cy', (o.s[1] - 4).toFixed(1)); }
+        else if (p.k === 'plate') { const A = o.f; e.setAttribute('x1', (A[0] - 4).toFixed(1)); e.setAttribute('y1', (A[1] - 13).toFixed(1)); e.setAttribute('x2', (A[0] + 12).toFixed(1)); e.setAttribute('y2', (A[1] + 9).toFixed(1)); }
+      }
+      ticks.forEach((tk, i) => { const x = (((i * 40 - t * def.scroll) % 240) + 240) % 240 - 20; tk.setAttribute('x1', x.toFixed(1)); tk.setAttribute('x2', (x + 12).toFixed(1)); });
+    }
+    return { svg, draw };
+  }
+  const live = new Set(); let raf = 0;
+  function loop(ts) {
+    raf = 0;
+    for (const d of [...live]) { if (!d.svg.isConnected) { live.delete(d); continue; } d.draw((ts - d.t0) / 1000 / d.def.dur); }
+    if (live.size) raf = requestAnimationFrame(loop);
+  }
+  const api = { data: null };
+  api.def = id => { const D = api.data; if (!D) return null; return D.d[(D.alias && D.alias[id]) || id] || null; };
+  api.frame = (id, t) => { const def = api.def(id); if (!def) return null; const d = build(def); d.draw(t); return d.svg; };
+  api.figure = id => {
+    const def = api.def(id); if (!def) return null;
+    const d = build(def); d.def = def; d.t0 = 0; d.draw(0);
+    const btn = document.createElement('button'); btn.type = 'button';
+    const cap = document.createElement('figcaption'); const lab = document.createElement('span'); lab.textContent = 'Animierte Skizze · Ablauf der Bewegung'; cap.append(lab, btn);
+    const fig = document.createElement('figure'); fig.className = 'demo'; fig.append(d.svg, cap);
+    let paused = 0;
+    const play = () => { d.t0 = performance.now() - paused; live.add(d); btn.textContent = 'Pause'; if (!raf) raf = requestAnimationFrame(loop); };
+    const stop = () => { paused = performance.now() - d.t0; live.delete(d); btn.textContent = 'Abspielen'; };
+    btn.addEventListener('click', () => live.has(d) ? stop() : play());
+    let reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce) { btn.textContent = 'Abspielen'; d.draw(0.25); } else requestAnimationFrame(play);
+    return fig;
+  };
+  return api;
+})();
+</script>
 <script>
 (() => {
 'use strict';
@@ -343,9 +465,12 @@ $('#rest-plus').addEventListener('click', () => { if (rest.end) { rest.end = Mat
 $('#rest-skip').addEventListener('click', stopRest);
 
 let wake = null;
+function wakeAllowed() {
+  try { const p = document.permissionsPolicy || document.featurePolicy; return !!navigator.wakeLock && (!p || p.allowsFeature('screen-wake-lock')); } catch (e) { return !!navigator.wakeLock; }
+}
 async function keepAwake(on) {
   try {
-    if (on && !wake && navigator.wakeLock) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); }
+    if (on && !wake && wakeAllowed()) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); }
     else if (!on && wake) { await wake.release(); wake = null; }
   } catch (e) { wake = null; }
 }
@@ -463,7 +588,8 @@ function viewSession(day) {
   const out = [
     h('button', { class: 'back', type: 'button', text: '← Übersicht', onclick: () => go('heute', { dayId: null }) }),
     h('section', { class: 'hero', 'data-type': day.type }, chip(day.type), h('h1', { text: day.title }),
-      h('p', { class: 'muted', text: dLong(day.date) + ' · ' + day.dur }), h('p', { text: day.why })),
+      h('p', { class: 'muted', text: dLong(day.date) + ' · ' + day.dur }), h('p', { text: day.why }),
+      wakeAllowed() ? null : h('p', { class: 'hint', text: 'Tipp: Stell die Bildschirmsperre am Gerät auf eine längere Zeit. Die App kann das Display hier nicht selbst wach halten.' })),
   ];
   day.blocks.forEach((b, bi) => {
     const sec = h('section', { class: 'block', 'data-type': day.type }, h('header', null, h('h2', { text: b.title }), b.note ? h('p', { class: 'hint', text: b.note }) : null));
@@ -484,6 +610,10 @@ function viewSession(day) {
         h('div', { class: 'tg', text: (it.sets > 1 ? it.sets + ' × ' : '') + it.target + (it.rest ? ' · Pause ' + fmtRest(it.rest) : '') }),
         it.note ? h('div', { class: 'hint', text: it.note }) : null,
         it.load ? h('div', { class: 'hint', text: it.load }) : null);
+      if (window.HXDemo.def(it.ex)) {
+        const slot = h('div'); let shown = false;
+        card.append(h('button', { class: 'linkbtn', type: 'button', text: 'Bewegung zeigen', onclick: e => { shown = !shown; slot.textContent = ''; if (shown) slot.append(window.HXDemo.figure(it.ex)); e.target.textContent = shown ? 'Bewegung ausblenden' : 'Bewegung zeigen'; } }), slot);
+      }
       if (it.fields.includes('w')) {
         const sg = suggest(it.ex, it.target, day.id);
         if (sg) card.append(h('div', { class: 'sug', text: 'Richtwert heute: etwa ' + nf(sg) + ' kg (aus den letzten Einheiten gerechnet)' }));
@@ -553,6 +683,8 @@ function viewExercise(ex) {
   const hist = history(ex.id), media = (S.media.get(ex.id) || {}).items || [];
   const out = [h('button', { class: 'back', type: 'button', text: '← Zurück', onclick: closeEx }),
     h('section', { class: 'hero' }, h('p', { class: 'eyebrow', text: (S.groups.find(g => g.id === ex.g) || {}).n || '' }), h('h1', { text: ex.n }), h('p', { text: ex.why }))];
+  const fig = window.HXDemo.figure(ex.id);
+  if (fig) out.push(h('section', { class: 'card', 'data-type': ex.g === 'hyrox' ? 'hyrox' : ex.g === 'ausdauer' ? 'run' : 'kraft' }, h('h2', { text: 'Bewegung' }), fig));
   if (media.length) out.push(h('section', { class: 'card' }, h('h2', { text: 'Deine Clips' }), media.map(m => {
     const src = '/_blob/' + encodeURIComponent(String(m.id));
     let armed = false;
@@ -702,6 +834,7 @@ async function start(hot) {
     const [plan, ex] = await Promise.all(['plan.json', 'exercises.json'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.json(); })));
     S.plan = plan; S.exList = ex.list; S.groups = ex.groups; for (const e of ex.list) S.exMap[e.id] = e;
     for (const w of plan.weeks) for (const d of w.days) { d.week = w.id; S.days.push(d); S.dayMap[d.id] = d; }
+    fetch('demos.json').then(r => r.ok ? r.json() : null).then(d => { if (d) { window.HXDemo.data = d; if (S.exId || S.dayId) softRender(); } }).catch(() => {});
   } catch (e) {
     const v = $('#view'); v.textContent = '';
     v.append(h('section', { class: 'card' }, h('h2', { text: 'Plan konnte nicht geladen werden' }), h('p', { text: 'Prüfe die Verbindung und lade die Seite neu.' }), h('button', { class: 'btn pri', type: 'button', text: 'Nochmals versuchen', onclick: () => { v.textContent = 'Plan wird geladen …'; start(hot); } })));
