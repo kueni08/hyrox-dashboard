@@ -45,8 +45,10 @@ Gefilmte Videos liegen als Artifact-Assets und sind über die Sammlung `media` d
 | Hip Thrust | [Man, Gym, Barbell, Hip-Thrust](https://pixabay.com/videos/man-gym-barbell-hip-thrust-66367/) | tixonov_valentin | Pixabay Content License |
 | Bulgarian Split Squat | [Woman, Athlete, Bulgarian-Split-Squat](https://pixabay.com/videos/woman-athlete-bulgarian-split-squat-327412/) | u_kxgnw6g0jw | Pixabay Content License |
 | ISO · Leg Extension (Gerät und Bewegung, beidbeinig gezeigt) | [Focused Workout with Leg Extension Machine](https://www.pexels.com/video/focused-workout-with-leg-extension-machine-36539451/) | NoomaN YolchU | Pexels License |
+| Sled Pull (Wettkampf, vom Schlitten aus gefilmt, Schlitten nicht im Bild) | [Intense Rope Workout by Muscular Man in Gym](https://www.pexels.com/video/intense-rope-workout-by-muscular-man-in-gym-41618576/) | Zain Alabdeen Hammoudi | Pexels License |
+| Rennen / Simulation (derselbe Wettkampf-Clip wie beim Sled Push) | [Intense sled push competition at indoor event](https://www.pexels.com/video/intense-sled-push-competition-at-indoor-event-41618894/) | Zain Alabdeen Hammoudi | Pexels License |
 
-Ohne gefilmtes Video (keine frei nutzbare Quelle gefunden; geprüft: Wikimedia Commons, Mixkit, Coverr, Pexels, Pixabay, archive.org): Sled Pull, SkiErg, Spanish Squat / Wandsitz. Diese Übungen zeigen die Animation und einen YouTube-Link; eigene Clips lassen sich in der App pro Übung hochladen.
+Ohne gefilmtes Video (keine frei nutzbare Quelle gefunden; geprüft: Wikimedia Commons, Mixkit, Coverr, Pexels, Pixabay, archive.org; YouTube lässt sich im Artifact nicht einbetten, weil die Seite fremde Rahmen sperrt): SkiErg, Spanish Squat / Wandsitz. Diese Übungen zeigen die Animation und einen YouTube-Link; eigene Clips lassen sich in der App pro Übung hochladen. Im Studio ersetzt die ISO an der Leg Extension (mit Video) den Wandsitz.
 
 ## Geprüft
 
