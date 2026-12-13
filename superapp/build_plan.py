@@ -52,6 +52,7 @@ SINGLE = {
     "step": ("step-up", "8 pro Bein", ["w", "r"], 90, ""),
     "bss": ("bss", "8 pro Bein", ["w", "r"], 90, ""),
     "lunge": ("sandbag-lunge", "20 m", ["w"], 120, "30 kg, langsam und kontrolliert"),
+    "calf": ("calf-raise", "12 Wdh", ["w", "r"], 60, "mit Gewicht, 3 s absenken, oben kurz halten"),
 }
 
 
@@ -128,8 +129,8 @@ weeks = []
 weeks.append({"id": "w9", "n": 9, "title": "Mailand verdauen · Kraft-Einstieg", "start": "2026-12-07", "days": [
     day("2026-12-13", "kraft", "Kraft A · Einstieg", "45 min",
         "Erste Krafteinheit seit Mai. Bewusst leicht: Gewichte finden, Tempo und Technik sitzen lassen. RPE höchstens 6.",
-        [warm("8 min Bike locker"), iso(3), kraft_a(3, 15, "step", "Heute nur Gewichte finden, RPE 6"),
-         block("Wall Balls · Technik", [it("wallball", 3, "15 Wdh @ 9 kg", ["t"], 60, note="Nur Technik: Tiefe und Rhythmus.")])]),
+        [warm("8 min Bike locker"), iso(3), kraft_a(3, 15, "calf", "Heute nur Gewichte finden, RPE 6"),
+         block("Wall Balls · kurze Pausen", [it("wallball", 5, "15 Wdh @ 9 kg", ["t"], 45, note="75 Wdh mit nur 45 s Pause, jeder Satz am Stück. Option: Satz 1 mit 25 testen. Geht er am Stück und sauber, dann 4 × 25 mit 60 s Pause. Bricht ein Satz, zurück auf 15er.")])]),
 ]})
 
 # ---------- W10 ----------

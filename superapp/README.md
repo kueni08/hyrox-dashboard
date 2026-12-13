@@ -35,12 +35,21 @@ Gefilmte Videos liegen als Artifact-Assets und sind über die Sammlung `media` d
 | Warm-up | wie Lockerer Lauf | Mixkit | Mixkit Free License |
 | Farmers Carry (mit einer Kettlebell gezeigt) | [Kettlebell Farmer Walks](https://commons.wikimedia.org/wiki/File:Kettlebell_Farmer_Walks.webm) | Taco fleur | CC BY-SA 4.0 |
 | Burpee Broad Jumps (Burpee-Teil gezeigt) | [CrossFit Burpee](https://commons.wikimedia.org/wiki/File:CrossFit_Burpee.webm) | Taco fleur | CC BY-SA 4.0 |
+| Sled Push | [Intense sled push competition at indoor event](https://www.pexels.com/video/intense-sled-push-competition-at-indoor-event-41618894/) | Zain Alabdeen Hammoudi | Pexels License |
+| RowErg | [Man pulling a rowing machine](https://www.pexels.com/video/man-pulling-a-rowing-machine-6547818/) | Andres Ayrton | Pexels License |
+| Step-up | [A woman doing a step up and down exercise](https://www.pexels.com/video/a-woman-doing-a-step-up-and-down-exercise-6739968/) | Mikhail Nilov | Pexels License |
+| Step-up (mit Kurzhanteln) | [A woman doing weighted box step-ups](https://www.pexels.com/video/a-woman-doing-weighted-box-step-ups-8402107/) | RDNE Stock project | Pexels License |
+| Wadenheben | [Intense calf workout in gym setting](https://www.pexels.com/video/intense-calf-workout-in-gym-setting-32115656/) | Gaurav Kumar | Pexels License |
+| Rumänisches Kreuzheben (Hüftbeuge bis zum Boden gezeigt) | [A woman lifting a barbell](https://www.pexels.com/video/a-woman-lifting-a-barbell-7674502/) | cottonbro studio | Pexels License |
+| Steigerungsläufe (Antritt auf der Bahn gezeigt) | [A male athlete running at a track](https://www.pexels.com/video/a-male-athlete-running-at-a-track-8533476/) | KoolShooters | Pexels License |
+| Hip Thrust | [Man, Gym, Barbell, Hip-Thrust](https://pixabay.com/videos/man-gym-barbell-hip-thrust-66367/) | tixonov_valentin | Pixabay Content License |
+| Bulgarian Split Squat | [Woman, Athlete, Bulgarian-Split-Squat](https://pixabay.com/videos/woman-athlete-bulgarian-split-squat-327412/) | u_kxgnw6g0jw | Pixabay Content License |
 
-Ohne gefilmtes Video (keine frei nutzbare Quelle gefunden; geprüft: Wikimedia Commons, Mixkit, Coverr, archive.org): Sled Push, Sled Pull, SkiErg, RowErg, Hip Thrust, Rumänisches Kreuzheben, Bulgarian Split Squat, Step-up, Wadenheben, Spanish Squat, Steigerungsläufe. Diese Übungen zeigen die Animation und einen YouTube-Link; eigene Clips lassen sich in der App pro Übung hochladen.
+Ohne gefilmtes Video (keine frei nutzbare Quelle gefunden; geprüft: Wikimedia Commons, Mixkit, Coverr, Pexels, Pixabay, archive.org): Sled Pull, SkiErg, Spanish Squat / Wandsitz. Diese Übungen zeigen die Animation und einen YouTube-Link; eigene Clips lassen sich in der App pro Übung hochladen.
 
 ## Geprüft
 
 - Artifact-Anzeige in der Sitzung (Emulator), 400×650 und 1200×800: Laden, Eintragen, Speichern, Video in der Einheit, Neuladen.
-- Chromium mit Geräteprofil «Pixel 7» (Touch, mobile Kennung): Bedienung per Tippen, Gewicht eintragen, alle 15 Übungen mit Video laden ihr Video, kein seitliches Scrollen.
+- Chromium mit Geräteprofil «Pixel 7» (Touch, mobile Kennung): Bedienung per Tippen, Gewicht eintragen, alle 23 Übungen mit Video laden ihr Video, kein seitliches Scrollen.
 - Installations-Knopf gegen eine nachgebildete Desktop-Schnittstelle (Zustand `available` → `installed`).
 - Nicht geprüft: echtes Handy, Claude-App auf dem Handy, echte Installation in der Claude-Desktop-App, Safari.

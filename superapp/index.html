@@ -107,7 +107,7 @@ p{margin:0}
 ul.cues{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:5px}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 a.btn{text-decoration:none;display:inline-flex;align-items:center}
-video,.clip img{width:100%;border-radius:10px;background:#000;display:block}
+video,.clip img{width:100%;max-height:min(62vh,520px);object-fit:contain;border-radius:10px;background:#000;display:block}
 .clip{display:flex;flex-direction:column;gap:6px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -688,7 +688,7 @@ function demoToggle(exId, name, label) {
 }
 function clipEl(m, name) {
   const src = '/_blob/' + encodeURIComponent(String(m.id));
-  const media = /^video\//.test(String(m.type)) ? h('video', { src, controls: true, playsinline: true, muted: true, loop: true, preload: 'metadata' }) : h('img', { src, alt: 'Bild zu ' + name, loading: 'lazy' });
+  const media = /^video\//.test(String(m.type)) ? h('video', { src: src + '#t=0.1', controls: true, playsinline: true, muted: true, loop: true, preload: 'metadata' }) : h('img', { src, alt: 'Bild zu ' + name, loading: 'lazy' });
   if (media.tagName === 'VIDEO') media.muted = true;
   const c = m.credit;
   if (!c || typeof c !== 'object') return media;
