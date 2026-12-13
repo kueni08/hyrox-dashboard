@@ -594,6 +594,9 @@ function viewSession(day) {
   day.blocks.forEach((b, bi) => {
     const sec = h('section', { class: 'block', 'data-type': day.type }, h('header', null, h('h2', { text: b.title }), b.note ? h('p', { class: 'hint', text: b.note }) : null));
     if (b.rounds) {
+      const intro = h('div', { class: 'item' });
+      b.items.forEach(it => { const ex = S.exMap[it.ex], nm = it.label || ex.n; if (it.note) intro.append(h('div', { class: 'hint', text: nm + ': ' + it.note })); intro.append(...demoToggle(it.ex, ex.n, 'Bewegung zeigen: ' + nm)); });
+      if (intro.childNodes.length) sec.append(intro);
       for (let r = 0; r < b.rounds; r++) {
         const card = h('div', { class: 'item' }, h('div', { class: 'round', text: 'Runde ' + (r + 1) + ' von ' + b.rounds }));
         b.items.forEach((it, ii) => {
@@ -610,10 +613,7 @@ function viewSession(day) {
         h('div', { class: 'tg', text: (it.sets > 1 ? it.sets + ' × ' : '') + it.target + (it.rest ? ' · Pause ' + fmtRest(it.rest) : '') }),
         it.note ? h('div', { class: 'hint', text: it.note }) : null,
         it.load ? h('div', { class: 'hint', text: it.load }) : null);
-      if (window.HXDemo.def(it.ex)) {
-        const slot = h('div'); let shown = false;
-        card.append(h('button', { class: 'linkbtn', type: 'button', text: 'Bewegung zeigen', onclick: e => { shown = !shown; slot.textContent = ''; if (shown) { const cl = ((S.media.get(it.ex) || {}).items || [])[0]; if (cl) slot.append(clipEl(cl, ex.n)); slot.append(window.HXDemo.figure(it.ex)); } e.target.textContent = shown ? 'Bewegung ausblenden' : 'Bewegung zeigen'; } }), slot);
-      }
+      card.append(...demoToggle(it.ex, ex.n, 'Bewegung zeigen'));
       if (it.fields.includes('w')) {
         const sg = suggest(it.ex, it.target, day.id);
         if (sg) card.append(h('div', { class: 'sug', text: 'Richtwert heute: etwa ' + nf(sg) + ' kg (aus den letzten Einheiten gerechnet)' }));
@@ -680,6 +680,12 @@ function sparkSvg(vals, cls, w, hgt) {
   return svg;
 }
 /* Ein gespeichertes Video oder Bild, bei fremden Clips mit Quellenangabe. Werte aus der Datenbank nur als Text. */
+/* Knopf, der Video (falls vorhanden) und Animation einer Übung direkt in der Einheit ein- und ausblendet. */
+function demoToggle(exId, name, label) {
+  if (!window.HXDemo.def(exId)) return [];
+  const slot = h('div'); let shown = false;
+  return [h('button', { class: 'linkbtn', type: 'button', text: label, onclick: e => { shown = !shown; slot.textContent = ''; if (shown) { const cl = ((S.media.get(exId) || {}).items || [])[0]; if (cl) slot.append(clipEl(cl, name)); slot.append(window.HXDemo.figure(exId)); } e.target.textContent = shown ? label.replace('zeigen', 'ausblenden') : label; } }), slot];
+}
 function clipEl(m, name) {
   const src = '/_blob/' + encodeURIComponent(String(m.id));
   const media = /^video\//.test(String(m.type)) ? h('video', { src, controls: true, playsinline: true, muted: true, loop: true, preload: 'metadata' }) : h('img', { src, alt: 'Bild zu ' + name, loading: 'lazy' });
@@ -687,8 +693,10 @@ function clipEl(m, name) {
   const c = m.credit;
   if (!c || typeof c !== 'object') return media;
   const url = typeof c.url === 'string' && c.url.startsWith('https://') ? c.url : null;
-  return h('div', { class: 'clip' }, media, h('p', { class: 'hint' }, 'Video: ' + String(c.title || '') + ' · ' + String(c.author || '') + ' · ' + String(c.license || '') + ' · ',
-    url ? h('a', { href: url, target: '_blank', rel: 'noopener', text: 'Quelle (Wikimedia Commons) ↗' }) : null));
+  return h('div', { class: 'clip' }, media,
+    c.note ? h('p', { class: 'hint', text: String(c.note) }) : null,
+    h('p', { class: 'hint' }, 'Video: ' + String(c.title || '') + ' · ' + String(c.author || '') + ' · ' + String(c.license || '') + ' · ',
+      url ? h('a', { href: url, target: '_blank', rel: 'noopener', text: 'Quelle ↗' }) : null));
 }
 function viewExercise(ex) {
   const hist = history(ex.id), media = (S.media.get(ex.id) || {}).items || [];
@@ -737,7 +745,9 @@ async function removeClip(exId, assetId) {
   try {
     const cur = clone(S.media.get(exId) || { items: [] }); cur.items = (cur.items || []).filter(m => m.id !== assetId);
     await S.db.doc('media/' + exId).set(cur); S.media.set(exId, cur);
-    await S.assets.delete(assetId); toast('Clip entfernt');
+    let shared = false; for (const v of S.media.values()) if ((v.items || []).some(m => m.id === assetId)) shared = true;
+    if (!shared) await S.assets.delete(assetId);
+    toast('Clip entfernt');
   } catch (e) { toast('Entfernen hat nicht geklappt.'); }
   render();
 }
@@ -791,6 +801,10 @@ function viewProgress() {
   }
   if (all.length > S.journalN) jr.append(h('button', { class: 'btn', type: 'button', text: 'Ältere Einträge zeigen', onclick: () => { S.journalN += 30; softRender(); } }));
   out.push(jr);
+  if (S.install !== 'available' && S.install !== 'installed') out.push(h('section', { class: 'card' }, h('h2', { text: 'Als App nutzen' }),
+    h('ul', { class: 'cues' },
+      h('li', { text: 'Handy: Öffne den Link in der Claude-App. Ein eigenes App-Symbol gibt es auf dem Handy nicht.' }),
+      h('li', { text: 'Computer: Ein eigenes Fenster mit Symbol gibt es nur über die Claude-Desktop-App (Mac oder Windows). Öffne diese Seite dort und wähle im Menü des Artifacts «Als App installieren» (englisch «Install as app»). Im Browser gibt es das nicht; dort nutzt du einfach den Link.' }))));
   if (S.install === 'available' || S.install === 'installed') out.push(h('section', { class: 'card' }, h('h2', { text: 'Als App auf dem Computer' }), h('p', { class: 'hint', text: 'Eigenes Fenster und eigenes Symbol, direkt aus der Claude-Desktop-App.' }),
     h('div', { class: 'btnrow' }, h('button', { class: 'btn', type: 'button', text: S.install === 'installed' ? 'App öffnen' : 'Als App installieren', onclick: () => installApp() }))));
   return out;

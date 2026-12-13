@@ -134,16 +134,23 @@ weeks.append({"id": "w9", "n": 9, "title": "Mailand verdauen · Kraft-Einstieg",
 
 # ---------- W10 ----------
 weeks.append({"id": "w10", "n": 10, "title": "Wall Balls aufbauen", "start": "2026-12-14", "days": [
-    day("2026-12-14", "hyrox", "HYROX kompakt + Wall Balls", "55 min",
-        "Keine Kraft A heute: die Sehne braucht 48 h nach dem Einstieg vom Sonntag. Dafür der erste Wall-Ball-Block.",
-        [warm(), iso(3),
-         block("HYROX-Teil · 2 Runden", [
-             it("run-interval", 1, "1000 m @ 4:30/km", ["t"], label="Run 1000 m"),
-             it("sled-push", 1, "12,5 m", ["t"], load="195 kg gesamt"),
-             it("wallball", 1, "25 Wdh @ 9 kg", ["t"]),
-         ], "Der Reihe nach, danach 2:00 Pause.", rounds=2, rest=120),
-         wb_emom(8)]),
-    bike_day("2026-12-15", "40–50", "Tag nach HYROX: lockere Durchblutung."),
+    day("2026-12-14", "hyrox", "Hotel-Gym: Lauf + Thruster", "50 min",
+        "Hotel-Gym ohne Sled und Wall Ball. Der Thruster mit Kurzhanteln ist dieselbe Bewegung wie der Wall Ball: "
+        "tiefe Hocke, dann Stoss nach oben. Keine schwere Kraft heute: die Sehne braucht 48 h nach dem Einstieg vom Sonntag.",
+        [warm("10 min locker auf dem Laufband"), iso(3),
+         block("Hotel-Runden · 3 Runden", [
+             it("run-interval", 1, "1000 m @ 4:30/km", ["t"], label="Run 1000 m",
+                note="Laufband auf 13,3 km/h. Ohne Laufband: draussen laufen."),
+             it("thruster", 1, "20 Wdh", ["w", "t"], load="leicht: 2 × 5–7 kg",
+                note="Ohne Kurzhanteln: Kniebeugen mit Strecksprung."),
+         ], "Der Reihe nach, danach 2:00 Pause.", rounds=3, rest=120),
+         block("Thruster · EMOM", [it("thruster", 1, "8 min: jede Minute 10 Wdh", ["w", "r"],
+                                     note="Gesamtzahl eintragen. Volle Hocktiefe, gleichmässiger Rhythmus.")])]),
+    day("2026-12-15", "bike", "Z2 locker: Bike oder Lauf · 40–50 min", "40–50 min",
+        "Lockerer Tag vor dem Longrun am Mittwoch. Bike ist die erste Wahl, weil es die Beine schont.",
+        [block("Locker", [it("bike-z2", 1, "40–50 min · HF 115–135 · 130–150 W", ["min", "p", "hf"],
+                             note="Alternative: lockerer Lauf 40 min, HF unter 139. Dann Watt leer lassen.")]),
+         iso(3)]),
     long_day("2026-12-16", "80–90"),
     bike_day("2026-12-17", "45–60"),
     day("2026-12-18", "run", "Schwelle 2×3 km + Wall Balls + Kraft B", "90 min",
