@@ -48,7 +48,13 @@ Gefilmte Videos liegen als Artifact-Assets und sind über die Sammlung `media` d
 | Sled Pull (Wettkampf, vom Schlitten aus gefilmt, Schlitten nicht im Bild) | [Intense Rope Workout by Muscular Man in Gym](https://www.pexels.com/video/intense-rope-workout-by-muscular-man-in-gym-41618576/) | Zain Alabdeen Hammoudi | Pexels License |
 | Rennen / Simulation (derselbe Wettkampf-Clip wie beim Sled Push) | [Intense sled push competition at indoor event](https://www.pexels.com/video/intense-sled-push-competition-at-indoor-event-41618894/) | Zain Alabdeen Hammoudi | Pexels License |
 
-Ohne gefilmtes Video (keine frei nutzbare Quelle gefunden; geprüft: Wikimedia Commons, Mixkit, Coverr, Pexels, Pixabay, archive.org; YouTube lässt sich im Artifact nicht einbetten, weil die Seite fremde Rahmen sperrt): SkiErg, Spanish Squat / Wandsitz. Diese Übungen zeigen die Animation und einen YouTube-Link; eigene Clips lassen sich in der App pro Übung hochladen. Im Studio ersetzt die ISO an der Leg Extension (mit Video) den Wandsitz.
+Ohne gefilmtes Video (keine frei nutzbare Quelle gefunden; geprüft: Wikimedia Commons, Mixkit, Coverr, Pexels, Pixabay, archive.org; YouTube lässt sich im Artifact nicht einbetten, weil die Seite fremde Rahmen sperrt): SkiErg und Spanish Squat / Wandsitz. Dort stehen Bilder statt Videos, dazu die Animation und ein YouTube-Link. Eigene Clips lassen sich in der App pro Übung hochladen. Im Studio ersetzt die ISO an der Leg Extension (mit Video) den Wandsitz.
+
+| Übung | Bild | Urheber | Lizenz |
+|---|---|---|---|
+| SkiErg (Mitte des Zugs, Ausschnitt) | [Third Annual Guardian Arena, Day 2](https://commons.wikimedia.org/wiki/File:Third_Annual_Guardian_Arena-_Day_2_(9467328).jpg) | U.S. Space Force, Gwendolyn Kurzen | Public domain |
+| SkiErg (Ende des Zugs) | [CrossFit workout on SkiErg](https://commons.wikimedia.org/wiki/File:CrossFit_workout_on_SkiErg_DSC1807.jpg) | Kiet Le | CC BY 2.0 |
+| Wandsitz (Zeichnung, zugeschnitten, weisser Hintergrund) | [Airline position](https://commons.wikimedia.org/wiki/File:Airline_position.svg) | Evan Mason | CC BY-SA 4.0 |
 
 ## Geprüft
 
