@@ -33,12 +33,14 @@ Gefilmte Videos liegen als Artifact-Assets und sind über die Sammlung `media` d
 | Rudern am Kabel (Seitenansicht) | [Two people working out](https://mixkit.co/free-stock-video/two-people-working-out-1318/) | Mixkit | Mixkit Free License |
 | Erg locker (Air Bike gezeigt) | [Young woman using an air bike in her workout](https://mixkit.co/free-stock-video/young-woman-using-an-air-bike-in-her-workout-40249/) | Mixkit | Mixkit Free License |
 | Warm-up | wie Lockerer Lauf | Mixkit | Mixkit Free License |
+| Farmers Carry (mit einer Kettlebell gezeigt) | [Kettlebell Farmer Walks](https://commons.wikimedia.org/wiki/File:Kettlebell_Farmer_Walks.webm) | Taco fleur | CC BY-SA 4.0 |
+| Burpee Broad Jumps (Burpee-Teil gezeigt) | [CrossFit Burpee](https://commons.wikimedia.org/wiki/File:CrossFit_Burpee.webm) | Taco fleur | CC BY-SA 4.0 |
 
-Ohne gefilmtes Video (keine frei nutzbare Quelle gefunden; geprüft: Wikimedia Commons, Mixkit, Coverr, archive.org): Sled Push, Sled Pull, SkiErg, RowErg, Burpee Broad Jumps, Farmers Carry, Hip Thrust, Rumänisches Kreuzheben, Bulgarian Split Squat, Step-up, Wadenheben, Spanish Squat, Steigerungsläufe. Diese Übungen zeigen die Animation und einen YouTube-Link; eigene Clips lassen sich in der App pro Übung hochladen.
+Ohne gefilmtes Video (keine frei nutzbare Quelle gefunden; geprüft: Wikimedia Commons, Mixkit, Coverr, archive.org): Sled Push, Sled Pull, SkiErg, RowErg, Hip Thrust, Rumänisches Kreuzheben, Bulgarian Split Squat, Step-up, Wadenheben, Spanish Squat, Steigerungsläufe. Diese Übungen zeigen die Animation und einen YouTube-Link; eigene Clips lassen sich in der App pro Übung hochladen.
 
 ## Geprüft
 
 - Artifact-Anzeige in der Sitzung (Emulator), 400×650 und 1200×800: Laden, Eintragen, Speichern, Video in der Einheit, Neuladen.
-- Chromium mit Geräteprofil «Pixel 7» (Touch, mobile Kennung): Bedienung per Tippen, Gewicht eintragen, alle 13 Übungen mit Video laden ihr Video, kein seitliches Scrollen.
+- Chromium mit Geräteprofil «Pixel 7» (Touch, mobile Kennung): Bedienung per Tippen, Gewicht eintragen, alle 15 Übungen mit Video laden ihr Video, kein seitliches Scrollen.
 - Installations-Knopf gegen eine nachgebildete Desktop-Schnittstelle (Zustand `available` → `installed`).
 - Nicht geprüft: echtes Handy, Claude-App auf dem Handy, echte Installation in der Claude-Desktop-App, Safari.
