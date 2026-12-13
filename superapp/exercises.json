@@ -22,7 +22,7 @@
    "id": "spanish-squat",
    "n": "ISO · Spanish Squat / Wandsitz",
    "g": "sehne",
-   "why": "Hält die Patellasehne belastbar und senkt den Sehnenschmerz, ohne zu ermüden. Vorgabe der Physio vom 26.11.",
+   "why": "Hält die Patellasehne belastbar und senkt den Sehnenschmerz, ohne zu ermüden. Vorgabe der Physio vom 26.11. Für Tage ohne Studio; im Studio stattdessen die Leg Extension halten.",
    "cues": [
     "Spanish Squat: Band auf Kniekehlenhöhe fixieren, nach hinten lehnen, Schienbeine senkrecht.",
     "Knie etwa 60–70° gebeugt, Oberkörper aufrecht.",
@@ -34,6 +34,25 @@
     "Luft anhalten statt ruhig weiteratmen."
    ],
    "yt": "spanish squat isometric patellar tendon"
+  },
+  {
+   "id": "iso-legext",
+   "n": "ISO · Leg Extension halten",
+   "g": "sehne",
+   "why": "Dieselbe Sehnenübung wie der Wandsitz, aber am Gerät: jedes Bein einzeln, die Last ist messbar und lässt sich steigern. Im Studio die erste Wahl.",
+   "cues": [
+    "Rückenlehne so einstellen, dass die Kniegelenke auf Höhe der Drehachse liegen. Polster knapp über dem Sprunggelenk.",
+    "Mit beiden Beinen anheben, dann mit einem Bein bei etwa 60° Kniebeugung halten (Unterschenkel zeigt schräg nach vorne unten).",
+    "45 s halten und ruhig weiteratmen. Die letzten 10 s sollen deutlich anstrengend sein, Schmerz höchstens 3/10.",
+    "Beine abwechseln: das andere Bein hat in dieser Zeit Pause.",
+    "Gewicht eintragen und erhöhen, sobald 45 s leicht werden."
+   ],
+   "err": [
+    "Knie ganz durchstrecken: dann hält das Gelenk und nicht der Muskel.",
+    "Gewicht mit Schwung hochreissen statt mit beiden Beinen anheben.",
+    "Gesäss hebt vom Sitz ab oder der Oberkörper dreht sich weg."
+   ],
+   "yt": "isometric leg extension patellar tendinopathy"
   },
   {
    "id": "warmup",

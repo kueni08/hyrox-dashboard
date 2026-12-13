@@ -44,6 +44,7 @@ Gefilmte Videos liegen als Artifact-Assets und sind über die Sammlung `media` d
 | Steigerungsläufe (Antritt auf der Bahn gezeigt) | [A male athlete running at a track](https://www.pexels.com/video/a-male-athlete-running-at-a-track-8533476/) | KoolShooters | Pexels License |
 | Hip Thrust | [Man, Gym, Barbell, Hip-Thrust](https://pixabay.com/videos/man-gym-barbell-hip-thrust-66367/) | tixonov_valentin | Pixabay Content License |
 | Bulgarian Split Squat | [Woman, Athlete, Bulgarian-Split-Squat](https://pixabay.com/videos/woman-athlete-bulgarian-split-squat-327412/) | u_kxgnw6g0jw | Pixabay Content License |
+| ISO · Leg Extension (Gerät und Bewegung, beidbeinig gezeigt) | [Focused Workout with Leg Extension Machine](https://www.pexels.com/video/focused-workout-with-leg-extension-machine-36539451/) | NoomaN YolchU | Pexels License |
 
 Ohne gefilmtes Video (keine frei nutzbare Quelle gefunden; geprüft: Wikimedia Commons, Mixkit, Coverr, Pexels, Pixabay, archive.org): Sled Pull, SkiErg, Spanish Squat / Wandsitz. Diese Übungen zeigen die Animation und einen YouTube-Link; eigene Clips lassen sich in der App pro Übung hochladen.
 

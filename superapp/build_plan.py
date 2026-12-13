@@ -40,8 +40,29 @@ KNIE = "Knie: Schmerz höchstens 3/10 und am Morgen danach nicht schlechter. Son
 WBR = "Volle Hocktiefe, Satzplan halten, Pausen etwa 3 Atemzüge."
 
 
-def iso(sets=3):
-    return block("Sehne vorbereiten", [it("spanish-squat", sets, "45 s halten", rest=60)])
+def iso(sets=3, note="Bist du im Studio: stattdessen die Leg Extension halten, ein Bein, 45 s, Beine im Wechsel."):
+    return block("Sehne vorbereiten", [it("spanish-squat", sets, "45 s halten", rest=60, note=note)])
+
+
+# Übungen, die ein Studio voraussetzen: an diesen Tagen ISO an der Leg Extension statt Wandsitz.
+STUDIO = {"squat", "leg-press", "rdl", "deadlift", "step-up", "bss", "hip-thrust", "latpull", "row", "calf-raise",
+          "wallball", "sled-push", "sled-pull", "sandbag-lunge", "farmers", "skierg", "rowerg", "bbj"}
+LEGEXT_NOTE = ("Ein Bein, Knie etwa 60° gebeugt, Gewicht ruhig halten. Beine im Wechsel: das andere Bein ist die Pause. "
+               "Gewicht so, dass die letzten 10 s deutlich anstrengend sind, Schmerz höchstens 3/10. "
+               "Gerät besetzt: Spanish Squat oder Wandsitz, 45 s.")
+
+
+def studio_iso(d):
+    """Ersetzt im Block «Sehne vorbereiten» den Wandsitz durch die Leg Extension, wenn der Tag im Studio stattfindet."""
+    if not {i["ex"] for b in d["blocks"] for i in b["items"]} & STUDIO:
+        return
+    for b in d["blocks"]:
+        if b["title"] != "Sehne vorbereiten":
+            continue
+        for n, i in enumerate(b["items"]):
+            if i["ex"] == "spanish-squat":
+                b["items"][n] = it("iso-legext", 4 if i["sets"] >= 3 else i["sets"], "45 s halten pro Bein", ["w"], 30,
+                                   note=LEGEXT_NOTE)
 
 
 def warm(txt="10 min locker"):
@@ -138,7 +159,8 @@ weeks.append({"id": "w10", "n": 10, "title": "Wall Balls aufbauen", "start": "20
     day("2026-12-14", "hyrox", "Hotel-Gym: Lauf + Thruster", "50 min",
         "Hotel-Gym ohne Sled und Wall Ball. Der Thruster mit Kurzhanteln ist dieselbe Bewegung wie der Wall Ball: "
         "tiefe Hocke, dann Stoss nach oben. Keine schwere Kraft heute: die Sehne braucht 48 h nach dem Einstieg vom Sonntag.",
-        [warm("10 min locker auf dem Laufband"), iso(3),
+        [warm("10 min locker auf dem Laufband"),
+         iso(3, "Steht im Hotel eine Leg Extension: dort ein Bein 45 s bei etwa 60° Kniebeugung halten, Beine im Wechsel."),
          block("Hotel-Runden · 3 Runden", [
              it("run-interval", 1, "1000 m @ 4:30/km", ["t"], label="Run 1000 m",
                 note="Laufband auf 13,3 km/h. Ohne Laufband: draussen laufen."),
@@ -349,6 +371,8 @@ weeks.append({"id": "w18", "n": 18, "title": "Basel · Rennwoche", "start": "202
 ]})
 
 for w in weeks:
+    for d in w["days"]:
+        studio_iso(d)
     s = dt.date.fromisoformat(w["start"])
     e = s + dt.timedelta(days=6)
     w["range"] = f"{s.day}.{s.month}.–{e.day}.{e.month}."
@@ -369,7 +393,7 @@ plan = {
             "Zwei harte Tage pro Woche: Montag und Freitag. Alles andere bleibt locker.",
             "Wall Balls zweimal pro Woche, immer mit müden Beinen.",
             "Kraft schwer und langsam (3 s runter, 3 s hoch), 48 h Abstand zwischen zwei Krafteinheiten.",
-            "ISO für die Patellasehne täglich, auch ohne Schmerz.",
+            "ISO für die Patellasehne täglich, auch ohne Schmerz: im Studio an der Leg Extension, sonst Spanish Squat oder Wandsitz.",
         ],
     },
     "types": {

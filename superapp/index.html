@@ -537,7 +537,7 @@ function viewHome() {
   else {
     const id = 'iso-' + t, done = !!(logOf(id) && logOf(id).done);
     out.push(h('section', { class: 'card', 'data-type': 'rest' }, chip('rest'), h('h1', { text: 'Kein Training geplant' }),
-      h('p', { text: 'Nur die Sehnenübung: Spanish Squat oder Wandsitz, 5 × 45 s mit 2 min Pause.' }),
+      h('p', { text: 'Nur die Sehnenübung, 5 × 45 s mit 2 min Pause: im Studio an der Leg Extension (ein Bein), sonst Spanish Squat oder Wandsitz.' }),
       h('div', { class: 'btnrow' },
         h('button', { class: 'btn' + (done ? '' : ' pri'), type: 'button', text: done ? 'ISO erledigt ✓ (zurücknehmen)' : 'ISO erledigt', onclick: () => { if (done) removeLog(id).then(softRender); else { editLog(id, { date: t, type: 'rest', title: 'ISO Patellasehne', src: 'app' }, l => { l.done = true; l.doneAt = Date.now(); }); } render(); } }),
         h('button', { class: 'btn ghost', type: 'button', text: 'Übung ansehen', onclick: () => openEx('spanish-squat') }))));
