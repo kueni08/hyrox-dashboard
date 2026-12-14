@@ -47,7 +47,7 @@ def iso(sets=3, note="Bist du im Studio: stattdessen die Leg Extension halten, e
 # Übungen, die ein Studio voraussetzen: an diesen Tagen ISO an der Leg Extension statt Wandsitz.
 STUDIO = {"squat", "leg-press", "rdl", "deadlift", "step-up", "bss", "hip-thrust", "latpull", "row", "calf-raise",
           "wallball", "sled-push", "sled-pull", "sandbag-lunge", "farmers", "skierg", "rowerg", "bbj"}
-LEGEXT_NOTE = ("Ein Bein, Knie etwa 60° gebeugt, Gewicht ruhig halten. Beine im Wechsel: das andere Bein ist die Pause. "
+LEGEXT_NOTE = ("Ein Bein, Knie etwa 60° gebeugt, Gewicht ruhig halten. Startgewicht pro Bein etwa die Hälfte des beidbeinigen. Beine im Wechsel: das andere Bein ist die Pause. "
                "Gewicht so, dass die letzten 10 s deutlich anstrengend sind, Schmerz höchstens 3/10. "
                "Gerät besetzt: Spanish Squat oder Wandsitz, 45 s.")
 
@@ -156,21 +156,20 @@ weeks.append({"id": "w9", "n": 9, "title": "Mailand verdauen · Kraft-Einstieg",
 
 # ---------- W10 ----------
 weeks.append({"id": "w10", "n": 10, "title": "Wall Balls aufbauen", "start": "2026-12-14", "days": [
-    day("2026-12-14", "hyrox", "Studio: Lauf + Wall Balls", "50 min",
-        "PureGym statt Hotel: Wall Balls statt Thruster, weil das die Rennbewegung ist. "
-        "Keine schwere Kraft heute: die Sehne braucht 48 h nach dem Einstieg vom Sonntag. "
-        "Knie heute Morgen schlechter als sonst: nur Lauf und ISO, Wall Balls weglassen.",
+    day("2026-12-14", "hyrox", "Studio: Lauf + Wall Balls (reduziert)", "45 min",
+        "Gestern schon 4 × 25 Wall Balls plus Kniebeugen. Die Sehne braucht nach schwerer Belastung etwa 48 h, "
+        "deshalb heute nur 60 Wall Balls und kein EMOM. Knie heute Morgen schlechter als sonst: Wall Balls ganz weglassen.",
         [warm("10 min locker auf dem Laufband"),
          block("Sehne vorbereiten", [it("iso-legext", 4, "45 s halten pro Bein", ["w"], 30,
-                                        note="Ein Bein, Knie etwa 60° gebeugt, Beine im Wechsel. Ohne Leg Extension: Wandsitz 3 × 45 s.")]),
+                                        note="Ein Bein! Start mit etwa 20 kg (gestern 39 kg mit beiden Beinen). Die letzten 10 s sollen deutlich anstrengend sein. Ohne Leg Extension: Wandsitz 3 × 45 s.")]),
          block("Runden · 3 Runden", [
              it("run-interval", 1, "1000 m @ 4:30/km", ["t"], label="Run 1000 m",
                 note="Laufband auf 13,3 km/h, 1 % Steigung."),
              it("wallball", 1, "20 Wdh @ 9 kg", ["t"],
-                note="Am Stück. Ohne Wall Ball: Thruster mit 2 Kurzhanteln à 5–7 kg."),
+                note="Am Stück, ruhiges Tempo. Schmerz höchstens 3/10, sonst Satz streichen."),
          ], "Der Reihe nach, danach 2:00 Pause.", rounds=3, rest=120),
-         block("Wall Balls · EMOM", [it("wallball", 1, "8 min: jede Minute 10 Wdh @ 9 kg", ["r"],
-                                        note="Gesamtzahl eintragen. " + WBR)])]),
+         block("Statt Wall-Ball-EMOM", [it("skierg", 1, "8 min ruhig · Damper 2", ["t"],
+                                         note="Kein Kniestress. Ohne SkiErg: RowErg 8 min ruhig.")])]),
     day("2026-12-15", "bike", "Z2 locker: Bike oder Lauf · 40–50 min", "40–50 min",
         "Lockerer Tag vor dem Longrun am Mittwoch. Bike ist die erste Wahl, weil es die Beine schont.",
         [block("Locker", [it("bike-z2", 1, "40–50 min · HF 115–135 · 130–150 W", ["min", "p", "hf"],
