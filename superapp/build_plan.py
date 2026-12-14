@@ -156,20 +156,19 @@ weeks.append({"id": "w9", "n": 9, "title": "Mailand verdauen · Kraft-Einstieg",
 
 # ---------- W10 ----------
 weeks.append({"id": "w10", "n": 10, "title": "Wall Balls aufbauen", "start": "2026-12-14", "days": [
-    day("2026-12-14", "hyrox", "Studio: Lauf + Wall Balls (reduziert)", "45 min",
-        "Gestern schon 4 × 25 Wall Balls plus Kniebeugen. Die Sehne braucht nach schwerer Belastung etwa 48 h, "
-        "deshalb heute nur 60 Wall Balls und kein EMOM. Knie heute Morgen schlechter als sonst: Wall Balls ganz weglassen.",
-        [warm("10 min locker auf dem Laufband"),
+    day("2026-12-14", "hyrox", "Studio: Erg + Wall Balls (Knie schonen)", "45 min",
+        "Gestern 4 × 25 Wall Balls plus Kniebeugen. Heute Knie schonen: Erg statt Laufen, Wall Balls nur wenn das Knie ruhig ist. "
+        "Der grössere Hebel für die Sehne sind die Wall Balls (tiefe Hocke mit Schwung), nicht das lockere Laufen.",
+        [warm("10 min Bike oder RowErg locker"),
          block("Sehne vorbereiten", [it("iso-legext", 4, "45 s halten pro Bein", ["w"], 30,
-                                        note="Ein Bein! Start mit etwa 20 kg (gestern 39 kg mit beiden Beinen). Die letzten 10 s sollen deutlich anstrengend sein. Ohne Leg Extension: Wandsitz 3 × 45 s.")]),
+                                        note="Ein Bein! Start mit etwa 20 kg (gestern 39 kg mit beiden Beinen). Die letzten 10 s sollen deutlich anstrengend sein.")]),
          block("Runden · 3 Runden", [
-             it("run-interval", 1, "1000 m @ 4:30/km", ["t"], label="Run 1000 m",
-                note="Laufband auf 13,3 km/h, 1 % Steigung."),
+             it("skierg", 1, "1000 m · RPE 7", ["t"], label="Erg 1000 m",
+                note="SkiErg (Damper 2) schont das Knie am meisten. Runde 2 darf RowErg sein: dort beugt sich das Knie tief, Schmerz höchstens 3/10."),
              it("wallball", 1, "20 Wdh @ 9 kg", ["t"],
-                note="Am Stück, ruhiges Tempo. Schmerz höchstens 3/10, sonst Satz streichen."),
+                note="Nur wenn 5 Probe-Wiederholungen schmerzfrei bis 3/10 sind, sonst weglassen. Bleibt das Knie ruhig: nach Runde 3 ein vierter Satz mit 20 (80 total)."),
          ], "Der Reihe nach, danach 2:00 Pause.", rounds=3, rest=120),
-         block("Statt Wall-Ball-EMOM", [it("skierg", 1, "8 min ruhig · Damper 2", ["t"],
-                                         note="Kein Kniestress. Ohne SkiErg: RowErg 8 min ruhig.")])]),
+         block("Ausfahren", [it("bike-z2", 1, "10 min locker", ["min"], note="Lockerer Tritt, keine Intervalle.")])]),
     day("2026-12-15", "bike", "Z2 locker: Bike oder Lauf · 40–50 min", "40–50 min",
         "Lockerer Tag vor dem Longrun am Mittwoch. Bike ist die erste Wahl, weil es die Beine schont.",
         [block("Locker", [it("bike-z2", 1, "40–50 min · HF 115–135 · 130–150 W", ["min", "p", "hf"],
