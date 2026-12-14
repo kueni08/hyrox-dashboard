@@ -156,19 +156,21 @@ weeks.append({"id": "w9", "n": 9, "title": "Mailand verdauen · Kraft-Einstieg",
 
 # ---------- W10 ----------
 weeks.append({"id": "w10", "n": 10, "title": "Wall Balls aufbauen", "start": "2026-12-14", "days": [
-    day("2026-12-14", "hyrox", "Hotel-Gym: Lauf + Thruster", "50 min",
-        "Hotel-Gym ohne Sled und Wall Ball. Der Thruster mit Kurzhanteln ist dieselbe Bewegung wie der Wall Ball: "
-        "tiefe Hocke, dann Stoss nach oben. Keine schwere Kraft heute: die Sehne braucht 48 h nach dem Einstieg vom Sonntag.",
+    day("2026-12-14", "hyrox", "Studio: Lauf + Wall Balls", "50 min",
+        "PureGym statt Hotel: Wall Balls statt Thruster, weil das die Rennbewegung ist. "
+        "Keine schwere Kraft heute: die Sehne braucht 48 h nach dem Einstieg vom Sonntag. "
+        "Knie heute Morgen schlechter als sonst: nur Lauf und ISO, Wall Balls weglassen.",
         [warm("10 min locker auf dem Laufband"),
-         iso(3, "Steht im Hotel eine Leg Extension: dort ein Bein 45 s bei etwa 60° Kniebeugung halten, Beine im Wechsel."),
-         block("Hotel-Runden · 3 Runden", [
+         block("Sehne vorbereiten", [it("iso-legext", 4, "45 s halten pro Bein", ["w"], 30,
+                                        note="Ein Bein, Knie etwa 60° gebeugt, Beine im Wechsel. Ohne Leg Extension: Wandsitz 3 × 45 s.")]),
+         block("Runden · 3 Runden", [
              it("run-interval", 1, "1000 m @ 4:30/km", ["t"], label="Run 1000 m",
-                note="Laufband auf 13,3 km/h. Ohne Laufband: draussen laufen."),
-             it("thruster", 1, "20 Wdh", ["w", "t"], load="leicht: 2 × 5–7 kg",
-                note="Ohne Kurzhanteln: Kniebeugen mit Strecksprung."),
+                note="Laufband auf 13,3 km/h, 1 % Steigung."),
+             it("wallball", 1, "20 Wdh @ 9 kg", ["t"],
+                note="Am Stück. Ohne Wall Ball: Thruster mit 2 Kurzhanteln à 5–7 kg."),
          ], "Der Reihe nach, danach 2:00 Pause.", rounds=3, rest=120),
-         block("Thruster · EMOM", [it("thruster", 1, "8 min: jede Minute 10 Wdh", ["w", "r"],
-                                     note="Gesamtzahl eintragen. Volle Hocktiefe, gleichmässiger Rhythmus.")])]),
+         block("Wall Balls · EMOM", [it("wallball", 1, "8 min: jede Minute 10 Wdh @ 9 kg", ["r"],
+                                        note="Gesamtzahl eintragen. " + WBR)])]),
     day("2026-12-15", "bike", "Z2 locker: Bike oder Lauf · 40–50 min", "40–50 min",
         "Lockerer Tag vor dem Longrun am Mittwoch. Bike ist die erste Wahl, weil es die Beine schont.",
         [block("Locker", [it("bike-z2", 1, "40–50 min · HF 115–135 · 130–150 W", ["min", "p", "hf"],
