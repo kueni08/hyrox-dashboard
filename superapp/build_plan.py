@@ -1,0 +1,447 @@
+#!/usr/bin/env python3
+"""Erzeugt superapp/plan.json: strukturierter Trainingsplan 13.12.2026 bis HYROX Basel."""
+import datetime as dt
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+WD = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
+
+
+def it(ex, sets=1, target="", fields=(), rest=0, load="", note="", metric=None, label=None):
+    d = {"ex": ex, "sets": sets, "target": target, "fields": list(fields)}
+    if rest:
+        d["rest"] = rest
+    if load:
+        d["load"] = load
+    if note:
+        d["note"] = note
+    if metric:
+        d["metric"] = metric
+    if label:
+        d["label"] = label
+    return d
+
+
+def block(title, items, note="", rounds=0, rest=0):
+    b = {"title": title, "items": items}
+    if note:
+        b["note"] = note
+    if rounds:
+        b["rounds"] = rounds
+        for i in items:
+            i["sets"] = rounds
+    if rest:
+        b["rest"] = rest
+    return b
+
+
+KNIE = "Knie: Schmerz höchstens 3/10 und am Morgen danach nicht schlechter. Sonst nächstes Mal 10 % weniger Last."
+WBR = "Volle Hocktiefe, Satzplan halten, Pausen etwa 3 Atemzüge."
+
+
+def iso(sets=3, note="Bist du im Studio: stattdessen die Leg Extension halten, ein Bein, 45 s, Beine im Wechsel."):
+    return block("Sehne vorbereiten", [it("spanish-squat", sets, "45 s halten", rest=60, note=note)])
+
+
+# Übungen, die ein Studio voraussetzen: an diesen Tagen ISO an der Leg Extension statt Wandsitz.
+STUDIO = {"squat", "leg-press", "rdl", "deadlift", "step-up", "bss", "hip-thrust", "latpull", "row", "calf-raise",
+          "wallball", "sled-push", "sled-pull", "sandbag-lunge", "farmers", "skierg", "rowerg", "bbj"}
+LEGEXT_NOTE = ("Ein Bein, Knie etwa 60° gebeugt, Gewicht ruhig halten. Startgewicht pro Bein etwa die Hälfte des beidbeinigen. Beine im Wechsel: das andere Bein ist die Pause. "
+               "Gewicht so, dass die letzten 10 s deutlich anstrengend sind, Schmerz höchstens 3/10. "
+               "Gerät besetzt: Spanish Squat oder Wandsitz, 45 s.")
+
+
+def studio_iso(d):
+    """Ersetzt im Block «Sehne vorbereiten» den Wandsitz durch die Leg Extension, wenn der Tag im Studio stattfindet."""
+    if not {i["ex"] for b in d["blocks"] for i in b["items"]} & STUDIO:
+        return
+    for b in d["blocks"]:
+        if b["title"] != "Sehne vorbereiten":
+            continue
+        for n, i in enumerate(b["items"]):
+            if i["ex"] == "spanish-squat":
+                b["items"][n] = it("iso-legext", 4 if i["sets"] >= 3 else i["sets"], "45 s halten pro Bein", ["w"], 30,
+                                   note=LEGEXT_NOTE)
+
+
+def warm(txt="10 min locker"):
+    return block("Warm-up", [it("warmup", 1, txt)])
+
+
+SINGLE = {
+    "step": ("step-up", "8 pro Bein", ["w", "r"], 90, ""),
+    "bss": ("bss", "8 pro Bein", ["w", "r"], 90, ""),
+    "lunge": ("sandbag-lunge", "20 m", ["w"], 120, "30 kg, langsam und kontrolliert"),
+    "calf": ("calf-raise", "12 Wdh", ["w", "r"], 60, "mit Gewicht, 3 s absenken, oben kurz halten"),
+}
+
+
+def single(kind):
+    ex, target, fields, rest, load = SINGLE[kind]
+    return it(ex, 3, target, fields, rest, load)
+
+
+def kraft_a(sets, reps, kind, extra=""):
+    hint = f"{reps}RM-Bereich: 1–2 Wiederholungen Reserve" + (". " + extra if extra else "")
+    return block("Kraft A · schwer und langsam", [
+        it("squat", sets, f"{reps} Wdh", ["w", "r"], 150, hint, "Tempo 3 s runter, 3 s hoch"),
+        it("rdl", 3, f"{max(reps - 2, 5)} Wdh", ["w", "r"], 120),
+        single(kind),
+        it("hip-thrust", 3, "10 Wdh", ["w", "r"], 90),
+    ], KNIE)
+
+
+def kraft_b(sets, reps, kind, extra=""):
+    hint = f"{reps}RM-Bereich: 1–2 Wiederholungen Reserve" + (". " + extra if extra else "")
+    return block("Kraft B · schwer und langsam", [
+        it("leg-press", sets, f"{reps} Wdh", ["w", "r"], 150, hint, "Tempo 3 s runter, 3 s hoch"),
+        it("deadlift", 3, "5 Wdh", ["w", "r"], 150, "RPE 7, saubere Technik"),
+        single(kind),
+        it("latpull", 3, "8 Wdh", ["w", "r"], 90),
+        it("row", 3, "8 Wdh", ["w", "r"], 90),
+        it("calf-raise", 3, "12 Wdh", ["w", "r"], 60),
+    ], KNIE)
+
+
+def run_i(n, dist, pace, rest, restlabel="Trab"):
+    return block("Lauf", [
+        it("warmup", 1, "15 min einlaufen + 4 Steigerungsläufe"),
+        it("run-interval", n, f"{dist} @ {pace}/km", ["t", "hf"], rest, note=f"Pause {rest} s {restlabel}"),
+    ])
+
+
+def longrun(mins, note=""):
+    return block("Longrun", [it("run-easy", 1, f"{mins} min · HF ≤145", ["d", "min", "hf"],
+                                note=note or "Ab 60 min ein Gel. Kein Endspurt.")])
+
+
+def bike(mins, hf="115–135", watt="130–150 W"):
+    return block("Bike", [it("bike-z2", 1, f"{mins} min · HF {hf} · {watt}", ["min", "p", "hf"],
+                             note="Trittfrequenz 85–100. Keine Intervalle.")])
+
+
+def wb_emom(minutes):
+    return block("Wall Balls · EMOM", [it("wallball", 1, f"{minutes} min: jede Minute 10 Wdh @ 9 kg", ["r"],
+                                          note="Gesamtzahl eintragen. " + WBR)])
+
+
+def wb_sets(n, reps, rest, title="Wall Balls unter Vorermüdung"):
+    return block(title, [it("wallball", n, f"{reps} Wdh @ 9 kg", ["t"], rest, note=WBR)])
+
+
+def day(date, typ, title, dur, why, blocks, tag=None):
+    d = dt.date.fromisoformat(date)
+    return {"id": date, "date": date, "tag": tag or WD[d.weekday()], "type": typ, "title": title,
+            "dur": dur, "why": why, "blocks": blocks}
+
+
+def bike_day(date, mins, why="Lockeres Zusatzvolumen. Zählt nicht als harter Tag."):
+    return day(date, "bike", f"Bike Z2 · {mins} min", f"{mins} min", why, [bike(mins), iso(3)])
+
+
+def long_day(date, mins, title="Longrun Z2", why="Aerobe Basis. Liegt 48 h nach Montag und 48 h vor Freitag."):
+    return day(date, "run", f"{title} · {mins} min", f"{mins} min", why, [iso(3), longrun(mins)])
+
+
+weeks = []
+
+# ---------- W9 (Rest) ----------
+weeks.append({"id": "w9", "n": 9, "title": "Mailand verdauen · Kraft-Einstieg", "start": "2026-12-07", "days": [
+    day("2026-12-13", "kraft", "Kraft A · Einstieg", "45 min",
+        "Erste Krafteinheit seit Mai. Bewusst leicht: Gewichte finden, Tempo und Technik sitzen lassen. RPE höchstens 6.",
+        [warm("8 min Bike locker"), iso(3), kraft_a(3, 15, "calf", "Heute nur Gewichte finden, RPE 6"),
+         block("Wall Balls · kurze Pausen", [it("wallball", 5, "15 Wdh @ 9 kg", ["t"], 45, note="75 Wdh mit nur 45 s Pause, jeder Satz am Stück. Option: Satz 1 mit 25 testen. Geht er am Stück und sauber, dann 4 × 25 mit 60 s Pause. Bricht ein Satz, zurück auf 15er.")])]),
+]})
+
+# ---------- W10 ----------
+weeks.append({"id": "w10", "n": 10, "title": "Wall Balls aufbauen", "start": "2026-12-14", "days": [
+    day("2026-12-15", "hyrox", "PureGym: Erg + Wall Balls + Sled Pull", "90 min",
+        "Ersetzt den ausgefallenen Montag. Die drei Baustellen aus Mailand: Wall Balls (9:12), Sled Pull (5:34), RowErg (5:11). "
+        "Erg statt Laufen, damit die Kniekapazität in die Wall Balls geht. Keine schwere Kniebeuge heute, Kraft B kommt am Freitag. "
+        "Fieber, Halsweh oder Gliederschmerzen: heute nur 40 min Bike locker.",
+        [warm("10 min RowErg locker, dann 2 × 5 Wall Balls leicht"),
+         block("Sehne vorbereiten", [it("iso-legext", 4, "45 s halten pro Bein", ["w"], 30,
+                                        note="Ein Bein, Start mit etwa 20 kg. Die letzten 10 s sollen deutlich anstrengend sein.")]),
+         block("Erg + Wall Balls · 4 Runden", [
+             it("rowerg", 1, "1000 m · 2:10–2:15/500 m", ["t"], label="Erg 1000 m",
+                note="Runde 1 und 3 RowErg, Runde 2 und 4 SkiErg (Damper 2). Gleichmässig, nicht anfangs überziehen."),
+             it("wallball", 1, "25 Wdh @ 9 kg", ["t"],
+                note="Am Stück, wie im Rennen direkt nach dem Erg. Bricht ein Satz: Rest in 10er-Blöcken mit 3 Atemzügen Pause. Knie über 3/10: auf 15 kürzen."),
+         ], "Der Reihe nach, danach 2:00 Pause. 100 Wall Balls insgesamt.", rounds=4, rest=120),
+         block("Sled Pull · Technik", [it("sled-pull", 5, "12–15 m Hand über Hand", ["w", "t"], 90,
+                                         note="Rennen: 50 m mit 153 kg inkl. Schlitten. Erst mit etwa 100 kg die Technik festigen: tief sitzen, lange Züge, Seil hinter dir ablegen. "
+                                              "Ohne Schlitten: Rudern am Kabel 4 × 10 schwer.")]),
+         block("Ausfahren", [it("bike-z2", 1, "10 min locker", ["min"], note="Lockerer Tritt, keine Intervalle.")])]),
+    bike_day("2026-12-16", "60", "Locker, weil der harte Tag auf Dienstag gerutscht ist. Der Longrun kommt am Donnerstag."),
+    long_day("2026-12-17", "75–85", why="Aerobe Basis. Liegt 48 h nach Dienstag. Knie am Morgen schlechter als sonst: 60 min Bike statt Lauf."),
+    day("2026-12-18", "run", "Schwelle 2×3 km + Wall Balls + Kraft B", "90 min",
+        "Lauf zuerst, dann Wall Balls mit müden Beinen, dann Kraft B. So fühlt es sich im Rennen an.",
+        [iso(3), run_i(2, "3000 m", "4:08–4:13", 180), wb_sets(4, 20, 60), kraft_b(3, 12, "step")]),
+]})
+
+# ---------- W11 Ferien ----------
+weeks.append({"id": "w11", "n": 11, "title": "Ferien · Volumenwoche", "start": "2026-12-21", "days": [
+    day("2026-12-21", "kraft", "Kraft A + HYROX-Qualität", "90 min",
+        "Kinderfreie Woche. Kraft zuerst, solange die Sehne frisch ist, danach HYROX mit Sled und Wall Balls.",
+        [warm(), iso(3), kraft_a(4, 10, "bss"),
+         block("HYROX-Teil · 3 Runden", [
+             it("run-interval", 1, "1000 m @ 4:25/km", ["t"], label="Run 1000 m"),
+             it("sled-push", 1, "12,5 m", ["t"], load="202 kg gesamt"),
+             it("sled-pull", 1, "12,5 m", ["t"], load="153 kg gesamt"),
+             it("wallball", 1, "25 Wdh @ 9 kg", ["t"]),
+         ], "Der Reihe nach, danach 2:00 Pause.", rounds=3, rest=120),
+         block("Lunges", [it("sandbag-lunge", 1, "50 m @ 30 kg", ["t"], note="Nur bei Knie höchstens 2/10.")]),
+         wb_emom(10)]),
+    bike_day("2026-12-22", "45–60", "Optional. Nur wenn die Beine frisch sind: die Woche hat schon viel Umfang."),
+    long_day("2026-12-23", "90–100", "Longrun Z2 · lang"),
+    bike_day("2026-12-24", "30–45", "Optional und sehr locker."),
+    day("2026-12-25", "run", "6×1000 + Wall Balls + Kraft B", "90 min",
+        "Keine Pause über Weihnachten. Zeitpunkt am Tag frei wählbar.",
+        [iso(3), run_i(6, "1000 m", "4:00–4:05", 90), wb_sets(3, 25, 60), kraft_b(4, 10, "bss")]),
+    day("2026-12-26", "bike", "Erg Z2 + Stationstechnik", "60–75 min",
+        "Zusätzliches Volumen, aber kein dritter harter Reiz. RPE höchstens 6.",
+        [block("Erg locker", [it("erg-z2", 3, "10 min · HF 130–145", ["hf"], 120, note="Im Wechsel Ski, Row, Bike.")]),
+         iso(3),
+         block("Technik", [
+             it("wallball", 5, "15 Wdh @ 9 kg", ["t"], 45),
+             it("farmers", 4, "50 m", ["t"], 60, load="2 × 32 kg"),
+             it("bbj", 2, "20 m locker", ["t"], 60),
+         ])]),
+    day("2026-12-27", "run", "Easy Run", "45–60 min", "Lockerer Ausklang der Volumenwoche.",
+        [iso(3), block("Lauf", [it("run-easy", 1, "45–60 min · HF <139", ["d", "min", "hf"]),
+                               it("strides", 4, "20 s zügig", note="Optional am Ende.")])]),
+]})
+
+# ---------- W12 Silvester ----------
+weeks.append({"id": "w12", "n": 12, "title": "Silvester · kürzere Einheiten", "start": "2026-12-28", "days": [
+    day("2026-12-28", "kraft", "Kraft A + HYROX kompakt", "65 min", "Kürzer, aber mit Qualität. Kraft mit 3 Sätzen.",
+        [warm("8 min locker"), iso(3), kraft_a(3, 10, "bss"),
+         block("HYROX-Teil · 2 Runden", [
+             it("run-interval", 1, "600 m @ 4:25/km", ["t"], label="Run 600 m"),
+             it("sled-push", 1, "12,5 m", ["t"], load="202 kg gesamt"),
+             it("wallball", 1, "20 Wdh @ 9 kg", ["t"]),
+         ], "Der Reihe nach, danach 1:30 Pause.", rounds=2, rest=90),
+         wb_emom(8)]),
+    bike_day("2026-12-29", "40–50", "Entlastungswoche: locker."),
+    long_day("2026-12-30", "60–70", "Longrun Z2 · kurz"),
+    bike_day("2026-12-31", "40–60"),
+    day("2027-01-01", "run", "6×600 m + Wall-Ball-Test 50 + Kraft B", "70 min",
+        "Neujahr: kurze Einheit. Der 50er-Test zeigt, ob der Satzplan trägt.",
+        [iso(3), run_i(6, "600 m", "3:55–4:00", 75),
+         block("Wall-Ball-Test · 50 auf Zeit", [it("wallball", 1, "50 Wdh @ 9 kg · Satzplan 20-15-15", ["t"],
+                                                  note=WBR, metric="wb50")]),
+         kraft_b(3, 10, "bss")]),
+]})
+
+# ---------- W13 ----------
+weeks.append({"id": "w13", "n": 13, "title": "Basel-Spezifik · Wall Balls", "start": "2027-01-04", "days": [
+    day("2027-01-04", "kraft", "Kraft A + Station A: Wall Balls", "90 min",
+        "Station A ist nach Mailand klar: Wall Balls (9:12 statt 7:10). Kraft zuerst, dann Wall Balls nach Lauf und Lunges.",
+        [warm(), iso(3), kraft_a(4, 8, "bss"),
+         block("Station A · 3 Runden", [
+             it("run-interval", 1, "1000 m @ 4:20–4:25/km", ["t"], label="Run 1000 m"),
+             it("sandbag-lunge", 1, "25 m @ 30 kg", ["t"]),
+             it("wallball", 1, "30 Wdh @ 9 kg", ["t"], note="Ziel am Stück, sonst 15-15."),
+         ], "Der Reihe nach, danach 2:00 Pause. " + WBR, rounds=3, rest=120)]),
+    bike_day("2027-01-05", "45–60", "Tag nach Kraft A + Station: lockere Durchblutung."),
+    long_day("2027-01-06", "85–95"),
+    bike_day("2027-01-07", "45–60"),
+    day("2027-01-08", "run", "6×1000 + Wall Balls + Kraft B", "90 min",
+        "Laufgeschwindigkeit halten. Sandbag-Lunges kommen als Einbein-Übung zurück.",
+        [iso(3), run_i(6, "1000 m", "4:00–4:05", 90), wb_sets(4, 25, 45), kraft_b(4, 8, "lunge")]),
+]})
+
+# ---------- W14 ----------
+weeks.append({"id": "w14", "n": 14, "title": "Basel-Spezifik · Sled Pull", "start": "2027-01-11", "days": [
+    day("2027-01-11", "kraft", "Kraft A + Station B: Sled Pull", "90 min",
+        "Schwerste Kraftwoche (4×6). Station B ist der Sled Pull: in Mailand 5:34 statt 4:20.",
+        [warm(), iso(3), kraft_a(4, 6, "bss"),
+         block("Station B · 3 Runden", [
+             it("run-interval", 1, "600 m @ 4:25/km", ["t"], label="Run 600 m"),
+             it("sled-pull", 1, "25 m", ["t"], load="153 kg gesamt", note="Hand über Hand, Seil ablegen."),
+             it("run-interval", 1, "600 m @ 4:25/km", ["t"], label="Run 600 m (nach Pull)"),
+             it("farmers", 1, "50 m", ["t"], load="2 × 32 kg"),
+         ], "Der Reihe nach, danach 2:00 Pause.", rounds=3, rest=120),
+         wb_sets(3, 20, 30, "Wall Balls")]),
+    bike_day("2027-01-12", "45–60", "Tag nach Kraft A + Station B."),
+    long_day("2027-01-13", "90–100", "Longrun Z2 · längster Lauf"),
+    bike_day("2027-01-14", "45–60"),
+    day("2027-01-15", "test", "Schwelle 2×3 km + ★ Wall-Ball-100-Test + Kraft B", "95 min",
+        "Der wichtigste Zwischenstand vor Basel: 100 Wall Balls unter Laufermüdung. Mailand: 9:12, Ziel 6:30.",
+        [iso(3), run_i(2, "3000 m", "4:10–4:15", 150),
+         block("★ Wall-Ball-100-Test", [it("wallball", 1, "100 Wdh @ 9 kg · Satzplan 20-20-20-20-20", ["t"],
+                                          note="Bei Bedarf 20-20-20-15-15-10. " + WBR, metric="wb100")]),
+         kraft_b(4, 6, "lunge")]),
+]})
+
+
+# ---------- W15 Benchmark ----------
+def race_blocks():
+    st = [("skierg", "SkiErg 1000 m", "Damper 2"), ("sled-push", "Sled Push 50 m", "202 kg"),
+          ("sled-pull", "Sled Pull 50 m", "153 kg"), ("bbj", "Burpee Broad Jumps 80 m", ""),
+          ("rowerg", "RowErg 1000 m", "Damper 3"), ("farmers", "Farmers Carry 200 m", "2 × 32 kg"),
+          ("sandbag-lunge", "Sandbag Lunges 100 m", "30 kg"), ("wallball", "Wall Balls 100", "9 kg, fester Satzplan")]
+    items = []
+    for i, (ex, label, load) in enumerate(st, 1):
+        items.append(it("run-interval", 1, "1 km", ["t"], label=f"Run {i}"))
+        items.append(it(ex, 1, label, ["t"], load=load, label=label,
+                        metric="wb100" if ex == "wallball" else None))
+    items.append(it("race-note", 1, "Gesamtzeit", ["t"], label="Gesamtzeit", metric="simtotal"))
+    return items
+
+
+weeks.append({"id": "w15", "n": 15, "title": "Benchmark 4 · Vollsimulation", "start": "2027-01-18", "days": [
+    day("2027-01-18", "test", "★ Benchmark 4 · PRO-Vollsimulation", "90 min",
+        "Letzte Vollsimulation vor Basel mit vollem Verpflegungsplan. Wall Balls nach dem Satzplan aus dem Test vom 15.01.",
+        [warm("12 min + jede Station kurz anfahren"), iso(2),
+         block("Vollsimulation", race_blocks(),
+               "Frühstück mit mindestens 100 g Kohlenhydraten 3 h vorher, 30–40 g während. Erste zwei Läufe ruhig.")]),
+    bike_day("2027-01-19", "30–40", "Tag nach der Vollsimulation: nur Erholung."),
+    long_day("2027-01-20", "60–70", "Longrun Z2 · kurz", "Nach der Vollsimulation bewusst kürzer."),
+    bike_day("2027-01-21", "45"),
+    day("2027-01-22", "run", "Race Pace 5×1 km + Wall Balls + Kraft B", "80 min",
+        "Benchmark-Woche: nur eine Krafteinheit, schwer aber kurz.",
+        [iso(3), run_i(5, "1000 m", "4:10–4:15", 90), wb_sets(2, 30, 60), kraft_b(3, 6, "bss")]),
+]})
+
+# ---------- W16 Peak ----------
+weeks.append({"id": "w16", "n": 16, "title": "Peak · dichteste Woche", "start": "2027-01-25", "days": [
+    day("2027-01-25", "kraft", "Kraft A + Peak Compromised", "90 min",
+        "Letzter grosser HYROX-Reiz. Kraft nur noch auf Erhalt (3×6).",
+        [warm(), iso(3), kraft_a(3, 6, "step", "Erhalt: Gewicht halten, nicht steigern"),
+         block("Peak · 3 Runden", [
+             it("run-interval", 1, "1000 m @ 4:20/km", ["t"], label="Run 1000 m"),
+             it("sled-push", 1, "12,5 m", ["t"], load="202 kg gesamt"),
+             it("sled-pull", 1, "12,5 m", ["t"], load="153 kg gesamt"),
+             it("sandbag-lunge", 1, "50 m @ 30 kg", ["t"]),
+             it("wallball", 1, "30 Wdh @ 9 kg", ["t"], note="15-15 oder am Stück."),
+         ], "Der Reihe nach, danach 2:00 Pause. Ziel: Run 3 höchstens 10 s/km langsamer als Run 1.", rounds=3, rest=120)]),
+    bike_day("2027-01-26", "40–50", "Peak-Woche: Tag nach Kraft A + Compromised, nur locker."),
+    long_day("2027-01-27", "80–90"),
+    bike_day("2027-01-28", "45–60", "Letzte Volumen-Einheit vor dem Taper."),
+    day("2027-01-29", "run", "6×800 m + Wall Balls + Kraft B", "80 min",
+        "Kurzer, scharfer Reiz vor dem Taper und die letzte schwere Krafteinheit.",
+        [iso(3), run_i(6, "800 m", "3:45–3:50", 90), wb_sets(3, 30, 45), kraft_b(3, 6, "step", "Erhalt")]),
+]})
+
+# ---------- W17 Taper ----------
+weeks.append({"id": "w17", "n": 17, "title": "Taper Basel · Woche 1", "start": "2027-02-01", "days": [
+    day("2027-02-01", "kraft", "Kraft kurz + Taper-Stationen", "55 min",
+        "Nichts mehr verbessern wollen. Umfang runter, Schärfe bleibt.",
+        [warm(), iso(3),
+         block("Kraft · Erhalt", [
+             it("squat", 2, "6 Wdh", ["w", "r"], 150, "Gewicht der Vorwoche, 2 Wdh Reserve", "Tempo 3 s runter, 3 s hoch"),
+             it("rdl", 2, "6 Wdh", ["w", "r"], 120),
+         ], KNIE),
+         block("Stationen", [
+             it("sled-push", 3, "12,5 m", ["t"], 150, "195 kg gesamt"),
+             it("sandbag-lunge", 2, "40 m @ 30 kg", ["t"], 120),
+             it("wallball", 3, "20 Wdh @ 9 kg", ["t"], 75),
+         ], "Kein Finisher.")]),
+    bike_day("2027-02-02", "30–40", "Taper: kürzer."),
+    long_day("2027-02-03", "50–60", "Longrun Z2 · Taper", "Deutlich kürzer als in den Vorwochen."),
+    bike_day("2027-02-04", "30", "Taper: kurz und locker."),
+    day("2027-02-05", "run", "Tempo 4×1 km + Wall Balls kurz", "50 min", "Kurz und knackig. RPE höchstens 7.",
+        [iso(3), run_i(4, "1000 m", "4:05–4:10", 120, "locker"),
+         block("Wall Balls · Rhythmus", [it("wallball", 2, "15 Wdh @ 9 kg", ["t"], 60, note="Locker, nur Rhythmus.")])]),
+]})
+
+# ---------- W18 Race Week ----------
+weeks.append({"id": "w18", "n": 18, "title": "Basel · Rennwoche", "start": "2027-02-08", "days": [
+    day("2027-02-08", "hyrox", "Primer · kurz", "35–40 min", "Nur Systeme wecken. Deutlich mit Reserve aufhören.",
+        [warm(), iso(3),
+         block("Primer", [
+             it("wallball", 2, "15 Wdh @ 9 kg", ["t"], 90),
+             it("sandbag-lunge", 2, "20 m @ 30 kg", ["t"], 120),
+             it("sled-push", 2, "12,5 m", ["t"], 150, "RPE 6–7"),
+             it("strides", 4, "20 s locker"),
+         ])]),
+    bike_day("2027-02-09", "20–30", "Rennwoche: nur Beine lockern.", ),
+    day("2027-02-10", "run", "Aktivierung", "30 min", "Kurz und locker, ein paar Schritte im Renntempo. Kein Volumen, kein Test.",
+        [iso(3), block("Lauf", [it("run-easy", 1, "20 min locker", ["min", "hf"]),
+                               it("strides", 6, "30 s @ Renntempo", note="Je 90 s sehr locker dazwischen.")])]),
+    day("2027-02-12", "race", "★ HYROX Basel · PRO · AG 40–44", "Rennen",
+        "A-Rennen. Starttag (12.–14.02.) eintragen, sobald die Startzeit kommt. Erste zwei Läufe ruhig, Wall Balls nach Satzplan.",
+        [block("Vor dem Start", [it("warmup", 1, "15–20 min locker + Mobilität"),
+                                 it("spanish-squat", 2, "45 s halten, 30–45 min vor dem Start")]),
+         block("Rennen", race_blocks(), "Frühstück mit mindestens 100 g Kohlenhydraten 3 h vorher. Verpflegung wie geübt.")],
+        tag="Fr–So"),
+]})
+
+for w in weeks:
+    for d in w["days"]:
+        studio_iso(d)
+    s = dt.date.fromisoformat(w["start"])
+    e = s + dt.timedelta(days=6)
+    w["range"] = f"{s.day}.{s.month}.–{e.day}.{e.month}."
+
+plan = {
+    "meta": {
+        "updated": "2026-12-13",
+        "race": {"name": "HYROX Basel", "date": "2027-02-12", "note": "12.–14.02.2027 · PRO · AG 40–44"},
+        "goal": "Ziel Basel: 76–79 min. Mailand war 1:23:08.",
+        "rhythm": [
+            {"d": "Mo", "t": "Kraft A + HYROX", "type": "kraft"},
+            {"d": "Di", "t": "Bike Z2", "type": "bike"},
+            {"d": "Mi", "t": "Longrun", "type": "run"},
+            {"d": "Do", "t": "Bike Z2", "type": "bike"},
+            {"d": "Fr", "t": "Lauf + Wall Balls + Kraft B", "type": "run"},
+        ],
+        "principles": [
+            "Zwei harte Tage pro Woche: Montag und Freitag. Alles andere bleibt locker.",
+            "Wall Balls zweimal pro Woche, immer mit müden Beinen.",
+            "Kraft schwer und langsam (3 s runter, 3 s hoch), 48 h Abstand zwischen zwei Krafteinheiten.",
+            "ISO für die Patellasehne täglich, auch ohne Schmerz: im Studio an der Leg Extension, sonst Spanish Squat oder Wandsitz.",
+        ],
+    },
+    "types": {
+        "kraft": "Kraft", "hyrox": "HYROX", "run": "Laufen", "bike": "Bike / Erg", "test": "Test", "race": "Rennen",
+        "rest": "Ruhetag",
+    },
+    "fields": {
+        "w": {"n": "kg", "mode": "decimal"}, "r": {"n": "Wdh", "mode": "numeric"}, "t": {"n": "mm:ss", "mode": "text"},
+        "d": {"n": "km", "mode": "decimal"}, "min": {"n": "min", "mode": "numeric"}, "p": {"n": "Watt", "mode": "numeric"},
+        "hf": {"n": "HF", "mode": "numeric"},
+    },
+    "metrics": [
+        {"k": "simtotal", "n": "Rennen / Simulation gesamt", "goal": "78:00", "u": "time"},
+        {"k": "wb100", "n": "Wall Balls 100 (vorermüdet)", "goal": "6:30", "u": "time"},
+        {"k": "wb50", "n": "Wall Balls 50", "goal": "3:00", "u": "time"},
+        {"k": "comprun", "n": "Lauf nach Station (Ø /km)", "goal": "4:30", "u": "time"},
+        {"k": "int1k", "n": "1000-m-Intervalle (Ø /km)", "goal": "3:55", "u": "time"},
+        {"k": "lunge30", "n": "Lunges 50 m @ 30 kg", "goal": "2:10", "u": "time"},
+    ],
+    "stations": [
+        {"n": "Laufen Ø /km", "genf": "4:31", "mailand": "4:30", "ziel": "4:25"},
+        {"n": "SkiErg", "genf": "4:27", "mailand": "4:33", "ziel": "4:15"},
+        {"n": "Sled Push", "genf": "5:24", "mailand": "4:32", "ziel": "4:15"},
+        {"n": "Sled Pull", "genf": "4:51", "mailand": "5:34", "ziel": "4:30"},
+        {"n": "Burpee Broad Jumps", "genf": "5:35", "mailand": "4:48", "ziel": "4:40"},
+        {"n": "RowErg", "genf": "4:43", "mailand": "5:11", "ziel": "4:35"},
+        {"n": "Farmers Carry", "genf": "1:34", "mailand": "1:32", "ziel": "1:30"},
+        {"n": "Sandbag Lunges", "genf": "5:40", "mailand": "5:04", "ziel": "4:50"},
+        {"n": "Wall Balls", "genf": "8:18", "mailand": "9:12", "ziel": "6:45"},
+        {"n": "Roxzone", "genf": "5:51", "mailand": "5:41", "ziel": "5:00"},
+        {"n": "Gesamt", "genf": "1:22:25", "mailand": "1:23:08", "ziel": "≈ 1:16"},
+    ],
+    "weeks": weeks,
+}
+
+# Konsistenzprüfung
+ex_ids = {e["id"] for e in json.load(open(os.path.join(HERE, "exercises.json"), encoding="utf-8"))["list"]}
+seen = set()
+for w in weeks:
+    for d in w["days"]:
+        assert d["id"] not in seen, d["id"]
+        seen.add(d["id"])
+        assert d["type"] in plan["types"], d["type"]
+        for b in d["blocks"]:
+            for i in b["items"]:
+                assert i["ex"] in ex_ids, i["ex"]
+                for f in i["fields"]:
+                    assert f in plan["fields"], f
+
+out = os.path.join(HERE, "plan.json")
+json.dump(plan, open(out, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+print("ok", len(seen), "Tage,", os.path.getsize(out), "Bytes")
