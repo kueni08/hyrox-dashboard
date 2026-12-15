@@ -156,26 +156,25 @@ weeks.append({"id": "w9", "n": 9, "title": "Mailand verdauen · Kraft-Einstieg",
 
 # ---------- W10 ----------
 weeks.append({"id": "w10", "n": 10, "title": "Wall Balls aufbauen", "start": "2026-12-14", "days": [
-    day("2026-12-14", "hyrox", "Studio: Erg + Wall Balls (Knie schonen)", "45 min",
-        "Gestern 4 × 25 Wall Balls plus Kniebeugen. Heute Knie schonen: Erg statt Laufen, Wall Balls nur wenn das Knie ruhig ist. "
-        "Der grössere Hebel für die Sehne sind die Wall Balls (tiefe Hocke mit Schwung), nicht das lockere Laufen.",
-        [warm("10 min Bike oder RowErg locker"),
+    day("2026-12-15", "hyrox", "PureGym: Erg + Wall Balls + Sled Pull", "90 min",
+        "Ersetzt den ausgefallenen Montag. Die drei Baustellen aus Mailand: Wall Balls (9:12), Sled Pull (5:34), RowErg (5:11). "
+        "Erg statt Laufen, damit die Kniekapazität in die Wall Balls geht. Keine schwere Kniebeuge heute, Kraft B kommt am Freitag. "
+        "Fieber, Halsweh oder Gliederschmerzen: heute nur 40 min Bike locker.",
+        [warm("10 min RowErg locker, dann 2 × 5 Wall Balls leicht"),
          block("Sehne vorbereiten", [it("iso-legext", 4, "45 s halten pro Bein", ["w"], 30,
-                                        note="Ein Bein! Start mit etwa 20 kg (gestern 39 kg mit beiden Beinen). Die letzten 10 s sollen deutlich anstrengend sein.")]),
-         block("Runden · 3 Runden", [
-             it("skierg", 1, "1000 m · RPE 7", ["t"], label="Erg 1000 m",
-                note="SkiErg (Damper 2) schont das Knie am meisten. Runde 2 darf RowErg sein: dort beugt sich das Knie tief, Schmerz höchstens 3/10."),
-             it("wallball", 1, "20 Wdh @ 9 kg", ["t"],
-                note="Nur wenn 5 Probe-Wiederholungen schmerzfrei bis 3/10 sind, sonst weglassen. Bleibt das Knie ruhig: nach Runde 3 ein vierter Satz mit 20 (80 total)."),
-         ], "Der Reihe nach, danach 2:00 Pause.", rounds=3, rest=120),
+                                        note="Ein Bein, Start mit etwa 20 kg. Die letzten 10 s sollen deutlich anstrengend sein.")]),
+         block("Erg + Wall Balls · 4 Runden", [
+             it("rowerg", 1, "1000 m · 2:10–2:15/500 m", ["t"], label="Erg 1000 m",
+                note="Runde 1 und 3 RowErg, Runde 2 und 4 SkiErg (Damper 2). Gleichmässig, nicht anfangs überziehen."),
+             it("wallball", 1, "25 Wdh @ 9 kg", ["t"],
+                note="Am Stück, wie im Rennen direkt nach dem Erg. Bricht ein Satz: Rest in 10er-Blöcken mit 3 Atemzügen Pause. Knie über 3/10: auf 15 kürzen."),
+         ], "Der Reihe nach, danach 2:00 Pause. 100 Wall Balls insgesamt.", rounds=4, rest=120),
+         block("Sled Pull · Technik", [it("sled-pull", 5, "12–15 m Hand über Hand", ["w", "t"], 90,
+                                         note="Rennen: 50 m mit 153 kg inkl. Schlitten. Erst mit etwa 100 kg die Technik festigen: tief sitzen, lange Züge, Seil hinter dir ablegen. "
+                                              "Ohne Schlitten: Rudern am Kabel 4 × 10 schwer.")]),
          block("Ausfahren", [it("bike-z2", 1, "10 min locker", ["min"], note="Lockerer Tritt, keine Intervalle.")])]),
-    day("2026-12-15", "bike", "Z2 locker: Bike oder Lauf · 40–50 min", "40–50 min",
-        "Lockerer Tag vor dem Longrun am Mittwoch. Bike ist die erste Wahl, weil es die Beine schont.",
-        [block("Locker", [it("bike-z2", 1, "40–50 min · HF 115–135 · 130–150 W", ["min", "p", "hf"],
-                             note="Alternative: lockerer Lauf 40 min, HF unter 139. Dann Watt leer lassen.")]),
-         iso(3)]),
-    long_day("2026-12-16", "80–90"),
-    bike_day("2026-12-17", "45–60"),
+    bike_day("2026-12-16", "60", "Locker, weil der harte Tag auf Dienstag gerutscht ist. Der Longrun kommt am Donnerstag."),
+    long_day("2026-12-17", "75–85", why="Aerobe Basis. Liegt 48 h nach Dienstag. Knie am Morgen schlechter als sonst: 60 min Bike statt Lauf."),
     day("2026-12-18", "run", "Schwelle 2×3 km + Wall Balls + Kraft B", "90 min",
         "Lauf zuerst, dann Wall Balls mit müden Beinen, dann Kraft B. So fühlt es sich im Rennen an.",
         [iso(3), run_i(2, "3000 m", "4:08–4:13", 180), wb_sets(4, 20, 60), kraft_b(3, 12, "step")]),
