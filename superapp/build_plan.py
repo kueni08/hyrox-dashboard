@@ -82,6 +82,24 @@ def single(kind):
     return it(ex, 3, target, fields, rest, load)
 
 
+HEAVY_LEG = {"squat", "leg-press", "deadlift", "rdl", "step-up", "bss"}
+ACCESSORY = {"latpull", "row", "calf-raise", "hip-thrust"}
+LEAN_FROM = "2026-12-21"
+def lean_sets(d):
+    """Zeiteffizienz ab LEAN_FROM: Hilfsübungen in Kraftblöcken 2 Sätze; ISO 2 × 45 s an Tagen mit schwerer Beinarbeit.
+    Hauptübungen (Kniebeuge, Beinpresse, Kreuzheben, RDL, Step-up, BSS) bleiben bei 3–4 Sätzen (HSR, Kongsgaard 2009)."""
+    if d["date"] < LEAN_FROM:
+        return
+    exs = {i["ex"] for b in d["blocks"] for i in b["items"]}
+    for b in d["blocks"]:
+        for i in b["items"]:
+            if b["title"].startswith("Kraft") and i["ex"] in ACCESSORY and i["sets"] > 2:
+                i["sets"] = 2
+            if b["title"] == "Sehne vorbereiten" and exs & HEAVY_LEG and i["sets"] > 2:
+                i["sets"] = 2
+                i["note"] = (i.get("note", "") + " 2 Sätze reichen heute: die schwere Beinarbeit danach belastet die Sehne ohnehin.").strip()
+
+
 def kraft_a(sets, reps, kind, extra=""):
     hint = f"{reps}RM-Bereich: 1–2 Wiederholungen Reserve" + (". " + extra if extra else "")
     return block("Kraft A · schwer und langsam", [
@@ -399,6 +417,7 @@ weeks.append({"id": "w18", "n": 18, "title": "Basel · Rennwoche", "start": "202
 for w in weeks:
     for d in w["days"]:
         studio_iso(d)
+        lean_sets(d)
     s = dt.date.fromisoformat(w["start"])
     e = s + dt.timedelta(days=6)
     w["range"] = f"{s.day}.{s.month}.–{e.day}.{e.month}."
@@ -419,7 +438,7 @@ plan = {
             "Zwei harte Tage pro Woche: Montag und Freitag. Alles andere bleibt locker.",
             "Wall Balls zweimal pro Woche, immer mit müden Beinen.",
             "Kraft schwer und langsam (3 s runter, 3 s hoch), 48 h Abstand zwischen zwei Krafteinheiten.",
-            "ISO für die Patellasehne täglich, auch ohne Schmerz: im Studio an der Leg Extension, sonst Spanish Squat oder Wandsitz.",
+            "ISO für die Patellasehne täglich, auch ohne Schmerz: im Studio an der Leg Extension, sonst Spanish Squat oder Wandsitz. An Tagen mit schwerer Beinarbeit 2 Sätze, sonst 3–4.",
         ],
     },
     "types": {
