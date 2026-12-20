@@ -104,6 +104,7 @@ p{margin:0}
 .form label{display:flex;flex-direction:column;gap:3px;font-size:.82rem;color:var(--muted);min-width:0}
 .form select,.form input,.form textarea{border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:10px;min-height:44px;width:100%;min-width:0}
 .form .wide{grid-column:1/-1}
+.stbox{margin-top:10px}.stx{border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:10px;width:100%;min-width:0;font-size:.85rem;white-space:pre-wrap}
 ul.cues{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:5px}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 a.btn{text-decoration:none;display:inline-flex;align-items:center}
@@ -638,7 +639,35 @@ function viewSession(day) {
     h('div', { class: 'btnrow' },
       h('button', { class: 'btn pri', type: 'button', text: done ? 'Wieder öffnen' : 'Einheit abschliessen', onclick: () => { editLog(day.id, base, x => { if (done) { delete x.done; delete x.doneAt; } else { x.done = true; x.doneAt = Date.now(); } }); stopRest(); if (!done) { toast('Einheit gespeichert'); go('heute', { dayId: null }); } else render(); } }),
       logOf(day.id) ? h('button', { class: 'btn danger', type: 'button', text: 'Einträge löschen', onclick: e => { if (!armed) { armed = true; e.target.textContent = 'Wirklich löschen? Nochmals tippen'; return; } removeLog(day.id).then(() => { toast('Einträge gelöscht'); render(true); }); } }) : null)));
+  const [stBtn, stBox] = stravaBox(() => logOf(day.id));
+  out[out.length - 1].querySelector('.btnrow').append(stBtn); out[out.length - 1].append(stBox);
   return out;
+}
+
+/* ---------- Text für Strava ---------- */
+function stravaText(l) {
+  const day = l.day && S.dayMap[l.day], lines = [String(l.title || (day && day.title) || 'Einheit')];
+  if (l.items) for (const k of Object.keys(l.items).sort((a, b) => parseFloat(a) - parseFloat(b) || (a < b ? -1 : 1))) {
+    const itm = l.items[k]; if (!itm || !Array.isArray(itm.sets)) continue; const sets = itm.sets.filter(setHas); if (!sets.length) continue;
+    let nm = itm.name || (S.exMap[itm.ex] || {}).n || itm.ex;
+    if (day) { const [bi, ii] = k.split('.').map(Number); const pi = day.blocks[bi] && day.blocks[bi].items[ii]; if (pi && pi.label) nm = pi.label; }
+    lines.push(String(nm) + ': ' + sets.map(setTxt).join(' / '));
+  }
+  const meta = [l.rpe != null ? 'RPE ' + l.rpe : null, l.knee != null ? 'Knie ' + l.knee + '/10' : null].filter(Boolean).join(' · ');
+  if (meta) lines.push(meta);
+  if (l.note) lines.push(String(l.note));
+  return lines.join('\n');
+}
+function stravaBox(getLog) {
+  const ta = h('textarea', { class: 'stx', rows: '8', readonly: true, 'aria-label': 'Text für die Strava-Beschreibung' });
+  const box = h('div', { class: 'stbox', hidden: true }, h('p', { class: 'hint', text: 'In Strava die Aktivität öffnen, «Bearbeiten», Text in die Beschreibung einfügen.' }), ta);
+  const btn = h('button', { class: 'btn', type: 'button', text: 'Für Strava kopieren', onclick: async () => {
+    const l = getLog(); if (!l) { toast('Noch nichts eingetragen'); return; }
+    ta.value = stravaText(l); box.hidden = false;
+    try { await navigator.clipboard.writeText(ta.value); toast('Kopiert. In Strava in die Beschreibung einfügen.'); }
+    catch (e) { ta.focus(); ta.select(); toast('Text markiert: lange drücken und «Kopieren» wählen.'); }
+  } });
+  return [btn, box];
 }
 
 /* ---------- Plan ---------- */
@@ -796,7 +825,8 @@ function viewProgress() {
     const meta = [l.rpe != null ? 'RPE ' + l.rpe : null, l.knee != null ? 'Knie ' + l.knee + '/10' : null].filter(Boolean).join(' · ');
     if (meta) body.append(h('p', { class: 'muted', text: meta }));
     if (l.note) body.append(h('p', { text: String(l.note) }));
-    if (day) body.append(h('div', { class: 'btnrow' }, h('button', { class: 'btn', type: 'button', text: 'Einheit öffnen', onclick: () => go('heute', { dayId: day.id }) })));
+    const [jsBtn, jsBox] = stravaBox(() => l);
+    body.append(h('div', { class: 'btnrow' }, day ? h('button', { class: 'btn', type: 'button', text: 'Einheit öffnen', onclick: () => go('heute', { dayId: day.id }) }) : null, jsBtn), jsBox);
     jr.append(h('details', { 'data-type': l.type || 'rest' }, h('summary', null, h('span', { class: 'd', text: dShort(l.date) + String(l.date || '').slice(0, 4) }), h('span', { text: String(l.title || 'Einheit') }), chip(l.type || 'rest'), l.done === false || (l.src === 'app' && !l.done) ? h('span', { class: 'st', 'data-st': 'part', text: 'Begonnen' }) : null), body));
   }
   if (all.length > S.journalN) jr.append(h('button', { class: 'btn', type: 'button', text: 'Ältere Einträge zeigen', onclick: () => { S.journalN += 30; softRender(); } }));
