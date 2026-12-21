@@ -217,8 +217,25 @@ weeks.append({"id": "w11", "n": 11, "title": "Ferien · Volumenwoche", "start": 
              it("wallball", 1, "25 Wdh @ 9 kg", ["t"], note="Direkt nach dem Lauf, ohne Pause. " + WBR),
          ], "Der Reihe nach, danach 2:30 Pause im Gehen.", rounds=3, rest=150),
          block("Auslaufen", [it("run-easy", 1, "10 min locker", ["min"])])]),
-    day("2026-12-22", "hyrox", "PureGym: Sled Pull + SkiErg 1000", "70 min",
-        "Knieschonend, weil Sonntag Kraft B und Montag Lauf war. Zwei Baustellen aus Mailand: Sled Pull 5:34 (Ziel 4:30), SkiErg 4:33 (Ziel 4:15). "
+    day("2026-12-22", "bike", "Erg Z2 + Farmers", "50–60 min",
+        "Am 21.12. auf locker umgestellt: Der HFV-Status (Garmin) ist seit über einer Woche «niedrig», 7-Tage-Schnitt 48 ms unter deinem Normalbereich, und der Montag war RPE 9. Bei tiefer HFV lockeres Training statt intensiv (HFV-gesteuertes Training, Kiviniemi 2007, Javaloyes 2019). "
+        "Ist das Studio zu: 60 min Bike locker.",
+        [block("Erg locker", [it("erg-z2", 3, "12 min · HF 130–145", ["hf"], 120, note="Im Wechsel Ski, Row, Bike.")]),
+         iso(3),
+         block("Ergänzung", [it("farmers", 4, "50 m", ["t"], 60, load="2 × 32 kg")])]),
+    day("2026-12-23", "kraft", "Kraft A + HYROX-Qualität", "90 min",
+        "Kraft zuerst, solange die Sehne frisch ist, danach HYROX mit Sled Push und Wall Balls. 48 h nach dem Lauf am Montag. "
+        "HFV-Status am Morgen noch «niedrig»: nur Kraft A, den HYROX-Teil weglassen. "
+        "Sled Pull fehlt heute, weil er am Dienstag dran war.",
+        [warm(), iso(3), kraft_a(4, 10, "bss"),
+         block("HYROX-Teil · 3 Runden", [
+             it("run-interval", 1, "1000 m @ 4:25/km", ["t"], label="Run 1000 m"),
+             it("sled-push", 1, "12,5 m", ["t"], load="202 kg gesamt"),
+             it("wallball", 1, "25 Wdh @ 9 kg", ["t"]),
+         ], "Der Reihe nach, danach 2:00 Pause.", rounds=3, rest=120),
+         block("Lunges", [it("sandbag-lunge", 1, "50 m @ 30 kg", ["t"], note="Nur bei Knie höchstens 2/10.")])]),
+    day("2026-12-24", "hyrox", "PureGym: Sled Pull + SkiErg 1000", "70 min",
+        "Knieschonend, 24 h nach Kraft A. Nur wenn der HFV-Status wieder ausgeglichen ist, sonst wie Dienstag nur Erg locker. Zwei Baustellen aus Mailand: Sled Pull 5:34 (Ziel 4:30), SkiErg 4:33 (Ziel 4:15). "
         "SkiErg diesmal 1000 m im Renntempo statt 500 m.",
         [warm("10 min RowErg oder Bike locker"), iso(4),
          block("Sled Pull · Renngewicht", [it("sled-pull", 6, "12,5 m Hand über Hand", ["w", "t"], 90, load="153 kg gesamt",
@@ -230,22 +247,6 @@ weeks.append({"id": "w11", "n": 11, "title": "Ferien · Volumenwoche", "start": 
              it("calf-raise", 2, "12 Wdh", ["w", "r"], 60, note="3 s absenken."),
          ]),
          block("Ausfahren", [it("bike-z2", 1, "10 min locker", ["min"], note="Lockerer Tritt, keine Intervalle.")])]),
-    day("2026-12-23", "kraft", "Kraft A + HYROX-Qualität", "90 min",
-        "Kraft zuerst, solange die Sehne frisch ist, danach HYROX mit Sled Push und Wall Balls. 48 h nach dem Lauf am Montag. "
-        "Sled Pull fehlt heute, weil er am Dienstag dran war.",
-        [warm(), iso(3), kraft_a(4, 10, "bss"),
-         block("HYROX-Teil · 3 Runden", [
-             it("run-interval", 1, "1000 m @ 4:25/km", ["t"], label="Run 1000 m"),
-             it("sled-push", 1, "12,5 m", ["t"], load="202 kg gesamt"),
-             it("wallball", 1, "25 Wdh @ 9 kg", ["t"]),
-         ], "Der Reihe nach, danach 2:00 Pause.", rounds=3, rest=120),
-         block("Lunges", [it("sandbag-lunge", 1, "50 m @ 30 kg", ["t"], note="Nur bei Knie höchstens 2/10.")])]),
-    day("2026-12-24", "bike", "Erg Z2 + Farmers", "50–60 min",
-        "Locker, 24 h nach dem schweren Mittwoch. Keine Wall Balls und keine Sprünge: die Woche hat schon genug davon. "
-        "Ist das Studio zu: 60 min Bike locker.",
-        [block("Erg locker", [it("erg-z2", 3, "12 min · HF 130–145", ["hf"], 120, note="Im Wechsel Ski, Row, Bike.")]),
-         iso(3),
-         block("Ergänzung", [it("farmers", 4, "50 m", ["t"], 60, load="2 × 32 kg")])]),
     long_day("2026-12-25", "90–100", "Longrun Z2 · lang", why="Aerobe Basis. Liegt 48 h nach Mittwoch und 48 h vor Sonntag."),
     bike_day("2026-12-26", "45–60", "Locker zwischen Longrun und Sonntag."),
     day("2026-12-27", "run", "6×1000 + Wall Balls + Kraft B", "90 min",
@@ -432,6 +433,7 @@ plan = {
             "Wall Balls zweimal pro Woche, immer mit müden Beinen.",
             "Kraft schwer und langsam (3 s runter, 3 s hoch), 48 h Abstand zwischen zwei Krafteinheiten.",
             "ISO für die Patellasehne täglich, auch ohne Schmerz: im Studio an der Leg Extension, sonst Spanish Squat oder Wandsitz. An Tagen mit schwerer Beinarbeit 2 Sätze, sonst 3–4.",
+            "HFV-Status (Garmin) als Ampel: «niedrig» heisst lockeres Training oder Kraft ohne Intervalle. Harte Intervalle nur bei «ausgeglichen».",
         ],
     },
     "types": {
