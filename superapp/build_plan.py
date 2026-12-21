@@ -206,62 +206,55 @@ weeks.append({"id": "w10", "n": 10, "title": "Wall Balls aufbauen", "start": "20
 
 # ---------- W11 Ferien ----------
 weeks.append({"id": "w11", "n": 11, "title": "Ferien · Volumenwoche", "start": "2026-12-21", "days": [
-    day("2026-12-21", "hyrox", "PureGym: SkiErg + Oberkörper", "75 min",
-        "Zusätzliche Gym-Einheit, weil du diese Woche Zeit hast. Knieschonend: kein Squat, keine Sprünge, kein Lauf. "
-        "Sonntag war Kraft B, der nächste schwere Knietag ist Dienstag. SkiErg war in Mailand 4:33, Ziel 4:15.",
-        [warm("10 min SkiErg oder Bike locker"), iso(4),
-         block("SkiErg · Intervalle", [it("skierg", 5, "500 m · 2:03–2:08/500 m", ["t"], 90,
-               note="Zug aus der Hüfte, Arme lang. Zeit pro Intervall eintragen.")]),
-         block("Oberkörper und Hüfte", [
-             it("latpull", 4, "8 Wdh", ["w", "r"], 90),
-             it("row", 4, "8 Wdh", ["w", "r"], 90),
-             it("hip-thrust", 3, "10 Wdh", ["w", "r"], 90, note="Oben 2 s halten."),
-             it("farmers", 4, "50 m", ["t"], 60, load="2 × 32 kg"),
-         ], "Mittelschwer: 2 Wiederholungen Reserve."),
-         block("Ausfahren", [it("bike-z2", 1, "15 min locker", ["min"], note="Lockerer Tritt, keine Intervalle.")])]),
-    day("2026-12-22", "kraft", "Kraft A + HYROX-Qualität", "90 min",
-        "Kinderfreie Woche. Kraft zuerst, solange die Sehne frisch ist, danach HYROX mit Sled und Wall Balls. 48 h nach Sonntag.",
+    day("2026-12-21", "run", "Run + Wall Balls · 3 Runden", "75 min",
+        "Am 21.12. auf deinen Wunsch umgestellt: Lauf mit Wall Balls statt SkiErg und Oberkörper, damit sich nichts mit Sonntag überschneidet. "
+        "Wie im Rennen: Wall Balls direkt nach dem Laufen. Weil Sonntag schon 100 Wall Balls waren, heute 75. "
+        "Knie heute Morgen schlechter als 2/10: nur 60 min Bike locker.",
+        [iso(3), block("Einlaufen", [it("warmup", 1, "15 min einlaufen + 4 Steigerungsläufe")]),
+         block("Run + Wall Balls · 3 Runden", [
+             it("run-interval", 1, "2000 m @ 4:10–4:15/km", ["t", "hf"], label="Run 2000 m"),
+             it("wallball", 1, "25 Wdh @ 9 kg", ["t"], note="Direkt nach dem Lauf, ohne Pause. " + WBR),
+         ], "Der Reihe nach, danach 2:30 Pause im Gehen.", rounds=3, rest=150),
+         block("Auslaufen", [it("run-easy", 1, "10 min locker", ["min"])])]),
+    day("2026-12-22", "hyrox", "PureGym: Sled Pull + SkiErg 1000", "70 min",
+        "Knieschonend, weil Sonntag Kraft B und Montag Lauf war. Zwei Baustellen aus Mailand: Sled Pull 5:34 (Ziel 4:30), SkiErg 4:33 (Ziel 4:15). "
+        "SkiErg diesmal 1000 m im Renntempo statt 500 m.",
+        [warm("10 min RowErg oder Bike locker"), iso(4),
+         block("Sled Pull · Renngewicht", [it("sled-pull", 6, "12,5 m Hand über Hand", ["w", "t"], 90, load="153 kg gesamt",
+               note="Füsse fest, Oberkörper leicht zurück, kurze schnelle Züge. Zeit pro Bahn eintragen.")]),
+         block("SkiErg · 1000 m", [it("skierg", 3, "1000 m · 2:03–2:06/500 m", ["t"], 150,
+               note="Schneller als das Basel-Ziel von 4:15. Zug aus der Hüfte. Zeit pro Intervall eintragen.")]),
+         block("Ergänzung", [
+             it("farmers", 3, "50 m", ["t"], 60, load="2 × 32 kg"),
+             it("calf-raise", 2, "12 Wdh", ["w", "r"], 60, note="3 s absenken."),
+         ]),
+         block("Ausfahren", [it("bike-z2", 1, "10 min locker", ["min"], note="Lockerer Tritt, keine Intervalle.")])]),
+    day("2026-12-23", "kraft", "Kraft A + HYROX-Qualität", "90 min",
+        "Kraft zuerst, solange die Sehne frisch ist, danach HYROX mit Sled Push und Wall Balls. 48 h nach dem Lauf am Montag. "
+        "Sled Pull fehlt heute, weil er am Dienstag dran war.",
         [warm(), iso(3), kraft_a(4, 10, "bss"),
          block("HYROX-Teil · 3 Runden", [
              it("run-interval", 1, "1000 m @ 4:25/km", ["t"], label="Run 1000 m"),
              it("sled-push", 1, "12,5 m", ["t"], load="202 kg gesamt"),
-             it("sled-pull", 1, "12,5 m", ["t"], load="153 kg gesamt"),
              it("wallball", 1, "25 Wdh @ 9 kg", ["t"]),
          ], "Der Reihe nach, danach 2:00 Pause.", rounds=3, rest=120),
-         block("Lunges", [it("sandbag-lunge", 1, "50 m @ 30 kg", ["t"], note="Nur bei Knie höchstens 2/10.")]),
-         wb_emom(10)]),
-    day("2026-12-23", "hyrox", "PureGym: Sled Pull + RowErg", "70 min",
-        "Zweite zusätzliche Gym-Einheit. Sled Pull war in Mailand 5:34, Ziel 4:30. Knie mässig belastet, darum keine Kniebeuge. "
-        "Morgen ist Longrun: Knie am Abend schlechter als 3/10, dann Longrun durch 75 min Bike ersetzen.",
-        [warm("10 min RowErg locker"), iso(4),
-         block("Sled Pull · Renngewicht", [it("sled-pull", 6, "12,5 m Hand über Hand", ["w", "t"], 90, load="153 kg gesamt",
-               note="Füsse fest, Oberkörper leicht zurück, kurze schnelle Züge. Zeit pro Bahn eintragen.")]),
-         block("RowErg", [it("rowerg", 3, "1000 m · 2:05–2:10/500 m", ["t"], 120,
-               note="Beine, Rücken, Arme. Gleichmässig, kein Spurt.")]),
-         block("Ergänzung", [
-             it("farmers", 3, "50 m", ["t"], 60, load="2 × 32 kg"),
-             it("calf-raise", 3, "12 Wdh", ["w", "r"], 60, note="3 s absenken."),
-         ]),
-         block("Ausfahren", [it("bike-z2", 1, "10 min locker", ["min"], note="Lockerer Tritt, keine Intervalle.")])]),
-    long_day("2026-12-24", "90–100", "Longrun Z2 · lang", why="Aerobe Basis. Liegt 48 h nach Dienstag und 48 h vor Samstag."),
-    day("2026-12-25", "bike", "Erg Z2 + Stationstechnik", "60–75 min",
-        "Zusätzliches Volumen, aber kein dritter harter Reiz. RPE höchstens 6. Ist das Studio an Weihnachten zu: 60 min Bike locker.",
-        [block("Erg locker", [it("erg-z2", 3, "10 min · HF 130–145", ["hf"], 120, note="Im Wechsel Ski, Row, Bike.")]),
+         block("Lunges", [it("sandbag-lunge", 1, "50 m @ 30 kg", ["t"], note="Nur bei Knie höchstens 2/10.")])]),
+    day("2026-12-24", "bike", "Erg Z2 + Farmers", "50–60 min",
+        "Locker, 24 h nach dem schweren Mittwoch. Keine Wall Balls und keine Sprünge: die Woche hat schon genug davon. "
+        "Ist das Studio zu: 60 min Bike locker.",
+        [block("Erg locker", [it("erg-z2", 3, "12 min · HF 130–145", ["hf"], 120, note="Im Wechsel Ski, Row, Bike.")]),
          iso(3),
-         block("Technik", [
-             it("wallball", 5, "15 Wdh @ 9 kg", ["t"], 45),
-             it("farmers", 4, "50 m", ["t"], 60, load="2 × 32 kg"),
-             it("bbj", 2, "20 m locker", ["t"], 60),
-         ])]),
-    day("2026-12-26", "run", "6×1000 + Wall Balls + Kraft B", "90 min",
+         block("Ergänzung", [it("farmers", 4, "50 m", ["t"], 60, load="2 × 32 kg")])]),
+    long_day("2026-12-25", "90–100", "Longrun Z2 · lang", why="Aerobe Basis. Liegt 48 h nach Mittwoch und 48 h vor Sonntag."),
+    bike_day("2026-12-26", "45–60", "Locker zwischen Longrun und Sonntag."),
+    day("2026-12-27", "run", "6×1000 + Wall Balls + Kraft B", "90 min",
         "Lauf zuerst, dann Wall Balls, dann Kraft B. 48 h nach dem Longrun.",
         [iso(3), run_i(6, "1000 m", "4:00–4:05", 90), wb_sets(3, 25, 60), kraft_b(4, 10, "bss")]),
-    bike_day("2026-12-27", "45–60", "Lockerer Ausklang der Volumenwoche. Velo statt Easy Run, weil Samstag schwer war."),
 ]})
-
 # ---------- W12 Silvester ----------
 weeks.append({"id": "w12", "n": 12, "title": "Silvester · Entlastung", "start": "2026-12-28", "days": [
-    day("2026-12-28", "kraft", "Kraft A + HYROX kompakt", "65 min", "Entlastungswoche nach der grossen Ferienwoche: weniger Umfang, gleiche Intensität. Kraft mit 3 Sätzen.",
+    bike_day("2026-12-28", "30–40", "Optional. Sonntag war schwer, Entlastung nach der grossen Ferienwoche."),
+    day("2026-12-29", "kraft", "Kraft A + HYROX kompakt", "65 min", "Entlastungswoche nach der grossen Ferienwoche: weniger Umfang, gleiche Intensität. Kraft mit 3 Sätzen.",
         [warm("8 min locker"), iso(3), kraft_a(3, 10, "bss"),
          block("HYROX-Teil · 2 Runden", [
              it("run-interval", 1, "600 m @ 4:25/km", ["t"], label="Run 600 m"),
@@ -269,10 +262,9 @@ weeks.append({"id": "w12", "n": 12, "title": "Silvester · Entlastung", "start":
              it("wallball", 1, "20 Wdh @ 9 kg", ["t"]),
          ], "Der Reihe nach, danach 1:30 Pause.", rounds=2, rest=90),
          wb_emom(8)]),
-    bike_day("2026-12-29", "30–40", "Optional. Entlastung nach der grossen Ferienwoche."),
-    long_day("2026-12-30", "60–70", "Longrun Z2 · kurz"),
-    day("2027-01-01", "run", "6×600 m + Wall-Ball-Test 50 + Kraft B", "70 min",
-        "Neujahr: kurze Einheit. Der 50er-Test zeigt, ob der Satzplan trägt.",
+    long_day("2026-12-31", "60–70", "Longrun Z2 · kurz", why="Liegt 48 h nach Dienstag und 48 h vor Samstag."),
+    day("2027-01-02", "run", "6×600 m + Wall-Ball-Test 50 + Kraft B", "70 min",
+        "Kurze Einheit. Der 50er-Test zeigt, ob der Satzplan trägt.",
         [iso(3), run_i(6, "600 m", "3:55–4:00", 75),
          block("Wall-Ball-Test · 50 auf Zeit", [it("wallball", 1, "50 Wdh @ 9 kg · Satzplan 20-15-15", ["t"],
                                                   note=WBR, metric="wb50")]),
