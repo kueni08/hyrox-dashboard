@@ -47,7 +47,8 @@ def iso(sets=3, note="Bist du im Studio: stattdessen die Leg Extension halten, e
 # Übungen, die ein Studio voraussetzen: an diesen Tagen ISO an der Leg Extension statt Wandsitz.
 STUDIO = {"squat", "leg-press", "rdl", "deadlift", "step-up", "bss", "hip-thrust", "latpull", "row", "calf-raise",
           "wallball", "sled-push", "sled-pull", "sandbag-lunge", "farmers", "skierg", "rowerg", "bbj"}
-LEGEXT_NOTE = ("Ein Bein, Knie etwa 60° gebeugt, Gewicht ruhig halten. Startgewicht pro Bein etwa die Hälfte des beidbeinigen. Beine im Wechsel: das andere Bein ist die Pause. "
+LEGEXT_NOTE = ("Streng ein Bein, Knie etwa 60° gebeugt, Gewicht ruhig halten. Rechts zuerst, dann links: das andere Bein ist die Pause. "
+               "Eingetragen wird das Gewicht des rechten Beins. Start etwa 25–30 kg, dann steigern. "
                "Gewicht so, dass die letzten 10 s deutlich anstrengend sind, Schmerz höchstens 3/10. "
                "Gerät besetzt: Spanish Squat oder Wandsitz, 45 s.")
 
