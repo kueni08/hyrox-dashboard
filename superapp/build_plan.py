@@ -235,7 +235,7 @@ weeks.append({"id": "w11", "n": 11, "title": "Ferien · Volumenwoche", "start": 
          ], "Der Reihe nach, danach 2:00 Pause.", rounds=3, rest=120),
          block("Lunges", [it("sandbag-lunge", 1, "50 m @ 30 kg", ["t"], note="Nur bei Knie höchstens 2/10.")])]),
     # 24.12.: ausgefallen (Heiligabend). Am 24.12. umgestellt: Kraft + HYROX am 25. und 27., Longrun am 26.
-    day("2026-12-25", "kraft", "PureGym: Kraft B + Sled Pull + SkiErg", "95 min",
+    day("2026-12-25", "kraft", "PureGym: Kraft B + Sled Pull + SkiErg + WB", "100 min",
         "Am 24.12. umgestellt: Heiligabend ausgefallen, dafür heute Kraft und HYROX. 48 h nach Kraft A vom Mittwoch. "
         "Heute die Zugstationen (Sled Pull 5:34 in Mailand, Ziel 4:30; SkiErg 4:33, Ziel 4:15), am Sonntag die Druckstationen. "
         "So liegen Sled Push, Kniebeuge und Lunges nicht an zwei Tagen hintereinander. "
@@ -244,7 +244,9 @@ weeks.append({"id": "w11", "n": 11, "title": "Ferien · Volumenwoche", "start": 
          block("Sled Pull · Renngewicht", [it("sled-pull", 6, "12,5 m Hand über Hand", ["w", "t"], 90, load="153 kg gesamt",
                note="Füsse fest, Oberkörper leicht zurück, kurze schnelle Züge. Zeit pro Bahn eintragen.")]),
          block("SkiErg · 1000 m", [it("skierg", 3, "1000 m · 2:03–2:06/500 m", ["t"], 150,
-               note="Schneller als das Basel-Ziel von 4:15. Zug aus der Hüfte. Zeit pro Intervall eintragen.")])]),
+               note="Schneller als das Basel-Ziel von 4:15. Zug aus der Hüfte. Zeit pro Intervall eintragen.")]),
+         block("Wall Balls · Abschluss", [it("wallball", 2, "25 Wdh @ 9 kg", ["t"], 60,
+               note="Mit müden Armen und Beinen, wie am Rennende. Zeit ab dem ersten Wurf. Knie über 2/10: weglassen, am Sonntag kommen wieder 75. " + WBR)])]),
     long_day("2026-12-26", "90–100", "Longrun Z2 · lang",
              why="Am 24.12. vom Freitag hierher verschoben. Der Tag nach Kraft B ist für einen lockeren Lauf in Ordnung, die Hauptlast lag gestern auf Hüfte und Rücken. "
                  "Wirklich locker, HF höchstens 145: morgen kommt der nächste harte Tag."),
