@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Erzeugt superapp/plan.json: strukturierter Trainingsplan 13.12.2026 bis HYROX Basel."""
+"""Erzeugt superapp/plan.json: strukturierter Trainingsplan 13.12.2026 bis HYROX Basel und CRUX Winter Ultra (27.02.2027)."""
 import datetime as dt
 import json
 import os
@@ -163,6 +163,16 @@ def long_day(date, mins, title="Longrun Z2", why="Aerobe Basis. Liegt 48 h nach 
     return day(date, "run", f"{title} · {mins} min", f"{mins} min", why, [iso(3), longrun(mins)])
 
 
+def hill_day(date, dur, hm, title, why, note=""):
+    return day(date, "run", title, dur, why, [iso(3), block("Hügel-Longrun", [
+        it("run-easy", 1, f"{dur} · etwa {hm} Hm · HF ≤145", ["d", "min", "hf"], label="Hügel-Longrun",
+           note=note or HILL_NOTE)])])
+
+
+HILL_NOTE = ("Bergauf gehen, sobald es steil wird. Bergab kurze Schritte, kontrolliert, nicht laufen lassen. "
+             "Höhenmeter und Knie in der Notiz eintragen. Ab 60 min alle 20–30 min essen, etwa 60 g Kohlenhydrate pro Stunde. "
+             "Knie über 3/10 oder am Morgen danach schlechter: nächstes Mal kürzer und weniger Abstieg.")
+
 weeks = []
 
 # ---------- W9 (Rest) ----------
@@ -292,7 +302,8 @@ weeks.append({"id": "w13", "n": 13, "title": "Basel-Spezifik · Wall Balls", "st
              it("wallball", 1, "30 Wdh @ 9 kg", ["t"], note="Ziel am Stück, sonst 15-15."),
          ], "Der Reihe nach, danach 2:00 Pause. " + WBR, rounds=3, rest=120)]),
     bike_day("2027-01-05", "45–60", "Tag nach Kraft A + Station: lockere Durchblutung."),
-    long_day("2027-01-06", "85–95"),
+    hill_day("2027-01-06", "2 h", "500", "Hügel-Longrun · 2 h",
+             "CRUX-Aufbau 1/3: Der Longrun wird hügelig. Gleiche Dauer wie bisher, neu mit Abstieg, damit sich die Patellasehne an das Bremsen bergab gewöhnt."),
     bike_day("2027-01-07", "45–60"),
     day("2027-01-08", "run", "6×1000 + Wall Balls + Kraft B", "90 min",
         "Laufgeschwindigkeit halten. Sandbag-Lunges kommen als Einbein-Übung zurück.",
@@ -312,7 +323,8 @@ weeks.append({"id": "w14", "n": 14, "title": "Basel-Spezifik · Sled Pull", "sta
          ], "Der Reihe nach, danach 2:00 Pause.", rounds=3, rest=120),
          wb_sets(3, 20, 30, "Wall Balls")]),
     bike_day("2027-01-12", "45–60", "Tag nach Kraft A + Station B."),
-    long_day("2027-01-13", "90–100", "Longrun Z2 · längster Lauf"),
+    hill_day("2027-01-13", "2:30–3 h", "800", "Hügel-Longrun · 2:30–3 h",
+             "CRUX-Aufbau 2/3: länger und mehr Abstieg. 48 h vor dem Wall-Ball-100-Test am Freitag: nur Z2, kein Gas."),
     bike_day("2027-01-14", "45–60"),
     day("2027-01-15", "test", "Schwelle 2×3 km + ★ Wall-Ball-100-Test + Kraft B", "95 min",
         "Der wichtigste Zwischenstand vor Basel: 100 Wall Balls unter Laufermüdung. Mailand: 9:12, Ziel 6:30.",
@@ -353,7 +365,7 @@ weeks.append({"id": "w15", "n": 15, "title": "Benchmark 4 · Vollsimulation", "s
 ]})
 
 # ---------- W16 Peak ----------
-weeks.append({"id": "w16", "n": 16, "title": "Peak · dichteste Woche", "start": "2027-01-25", "days": [
+weeks.append({"id": "w16", "n": 16, "title": "Peak · CRUX-Test", "start": "2027-01-25", "days": [
     day("2027-01-25", "kraft", "Kraft A + Peak Compromised", "90 min",
         "Letzter grosser HYROX-Reiz. Kraft nur noch auf Erhalt (3×6).",
         [warm(), iso(3), kraft_a(3, 6, "step", "Erhalt: Gewicht halten, nicht steigern"),
@@ -365,10 +377,19 @@ weeks.append({"id": "w16", "n": 16, "title": "Peak · dichteste Woche", "start":
              it("wallball", 1, "30 Wdh @ 9 kg", ["t"], note="15-15 oder am Stück."),
          ], "Der Reihe nach, danach 2:00 Pause. Ziel: Run 3 höchstens 10 s/km langsamer als Run 1.", rounds=3, rest=120)]),
     bike_day("2027-01-26", "40–50", "Peak-Woche: Tag nach Kraft A + Compromised, nur locker."),
-    long_day("2027-01-27", "80–90"),
+    day("2027-01-27", "test", "★ CRUX-Test · 4–5 h Hügel", "4–5 h",
+        "Entscheidet über die Anmeldung für den CRUX Count (56 km, 2'300 Hm). Zum Beispiel Hörnli–Schnebelhorn: etwa 1000 Hm Abstieg, laufen und gehen gemischt, kein Zeitziel. "
+        "Bestanden: Knie unterwegs höchstens 3/10, am Morgen danach und nach 48 h (Freitag) nicht schlechter. Dann anmelden. "
+        "Nicht bestanden: Contessa (28 km) oder verzichten, Basel hat Vorrang. Material testen: Schuhe, Grödel, Stöcke falls erlaubt, Verpflegung.",
+        [iso(3), block("CRUX-Test", [
+            it("run-easy", 1, "4–5 h · etwa 1000 Hm · HF ≤145", ["d", "min", "hf"], label="Hügel-Longrun",
+               note=HILL_NOTE),
+            it("race-note", 1, "Knie unterwegs / am Morgen danach / nach 48 h", ["t"], label="Knie-Protokoll",
+               note="Zum Beispiel «2/1/1» eintragen."),
+        ])]),
     bike_day("2027-01-28", "45–60", "Letzte Volumen-Einheit vor dem Taper."),
     day("2027-01-29", "run", "6×800 m + Wall Balls + Kraft B", "80 min",
-        "Kurzer, scharfer Reiz vor dem Taper und die letzte schwere Krafteinheit.",
+        "Kurzer, scharfer Reiz vor dem Taper und die letzte schwere Krafteinheit. 48 h nach dem CRUX-Test: Knie heute schlechter als 2/10, dann nur Kraft B ohne Step-up und 2 × 20 Wall Balls.",
         [iso(3), run_i(6, "800 m", "3:45–3:50", 90), wb_sets(3, 30, 45), kraft_b(3, 6, "step", "Erhalt")]),
 ]})
 
@@ -416,6 +437,38 @@ weeks.append({"id": "w18", "n": 18, "title": "Basel · Rennwoche", "start": "202
         tag="Fr–So"),
 ]})
 
+# ---------- W19 nach Basel ----------
+weeks.append({"id": "w19", "n": 19, "title": "Erholung nach Basel · CRUX-Aufbau", "start": "2027-02-15", "days": [
+    bike_day("2027-02-15", "30", "Tag nach Basel (je nach Starttag): nur lockern, oder ganz frei."),
+    bike_day("2027-02-16", "45", "Erholung. Knie und Beine abfragen."),
+    day("2027-02-17", "kraft", "Kraft kurz · Erhalt", "40 min", "Kraft erhalten, nichts aufbauen. Gut für die Sehne vor dem Abstieg am CRUX.",
+        [warm(), iso(3), block("Kraft · Erhalt", [
+            it("squat", 2, "8 Wdh", ["w", "r"], 150, "2 Wdh Reserve", "Tempo 3 s runter, 3 s hoch"),
+            it("rdl", 2, "8 Wdh", ["w", "r"], 120),
+            it("calf-raise", 2, "12 Wdh", ["w", "r"], 60),
+        ], KNIE)]),
+    long_day("2027-02-18", "45–60", "Lauf locker", why="Erster Lauf nach Basel. Flach, locker."),
+    hill_day("2027-02-20", "3 h", "800", "Hügel-Longrun · 3 h · letzte lange Einheit",
+             "Letzte lange Einheit vor dem CRUX, eine Woche vorher. Komplettes Material und Verpflegung wie am Renntag."),
+]})
+
+# ---------- W20 CRUX ----------
+weeks.append({"id": "w20", "n": 20, "title": "CRUX · Rennwoche", "start": "2027-02-22", "days": [
+    day("2027-02-22", "kraft", "Kraft kurz + ISO", "30 min", "Letzte Kraft vor dem CRUX: kurz, mit viel Reserve.",
+        [iso(3), block("Kraft · Erhalt", [it("squat", 2, "6 Wdh", ["w", "r"], 150, "Gewicht der Vorwoche, 3 Wdh Reserve")], KNIE)]),
+    long_day("2027-02-24", "40–50", "Lauf locker", why="Mit ein paar kurzen Abstiegen, locker."),
+    bike_day("2027-02-25", "20–30", "Nur Beine lockern."),
+    day("2027-02-27", "race", "★ CRUX Winter Ultra · Count 56 km", "8–10 h",
+        "56 km, 2'300 Hm, von Kollbrunn nach Eschenbach SG. Kein Zeitziel: ankommen, ohne dass das Knie leidet. "
+        "Die letzten etwa 20 km gehen von 1'300 m auf 500 m hinunter: dort kontrolliert und langsam, bei Bedarf gehen.",
+        [block("Vor dem Start", [it("spanish-squat", 2, "45 s halten", note="Am Morgen, wie gewohnt.")]),
+         block("Rennen", [
+             it("run-easy", 1, "56 km · 2'300 Hm", ["d", "min", "hf"], label="CRUX Count",
+                note="Bergauf alles gehen. Bergab kurze Schritte. 60–90 g Kohlenhydrate pro Stunde, alle 20–30 min essen. Grödel fürs Eis. "
+                     "Knie über 4/10: an der nächsten Verpflegung aussteigen, falls das Reglement das zulässt."),
+         ])]),
+]})
+
 for w in weeks:
     for d in w["days"]:
         studio_iso(d)
@@ -426,7 +479,7 @@ for w in weeks:
 
 plan = {
     "meta": {
-        "updated": "2026-12-20",
+        "updated": "2026-12-25",
         "race": {"name": "HYROX Basel", "date": "2027-02-12", "note": "12.–14.02.2027 · PRO · AG 40–44"},
         "goal": "Ziel Basel: 76–79 min. Mailand war 1:23:08.",
         "rhythm": [
@@ -442,6 +495,7 @@ plan = {
             "Kraft schwer und langsam (3 s runter, 3 s hoch), 48 h Abstand zwischen zwei Krafteinheiten.",
             "ISO für die Patellasehne täglich, auch ohne Schmerz: im Studio an der Leg Extension, sonst Spanish Squat oder Wandsitz. An Tagen mit schwerer Beinarbeit 2 Sätze, sonst 3–4.",
             "HFV-Status (Garmin) als Ampel: «niedrig» heisst lockeres Training oder Kraft ohne Intervalle. Harte Intervalle nur bei «ausgeglichen».",
+            "CRUX Winter Ultra (27.02., Count 56 km, ohne Zeitziel): Longruns im Januar hügelig, der Test am 27.01. entscheidet über die Anmeldung. Basel hat Vorrang.",
         ],
     },
     "types": {
