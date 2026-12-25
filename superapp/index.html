@@ -1,0 +1,904 @@
+<title>Hyrox Trainingscoach</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Persönliche Trainings-App für die HYROX-Vorbereitung. Zeigt die Einheit von heute Schritt für Schritt, mit Sätzen, Gewichten, Zeiten und Pausen-Timer, und speichert jeden Eintrag. Dazu der Wochenplan bis zum Rennen, eine Übungsbibliothek mit Technik-Hinweisen und Video-Links und der Verlauf von Kraftwerten und Kennzahlen. Workout-Tracker, Gym-Log, Trainingsplan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Layout: eine Spalte wie eine Trainingskarte, Tabs unten am Daumen, Zahlen im Stil einer Zeitmess-Tafel. */
+:root{
+  --bg:#edf0f4; --surface:#ffffff; --surface2:#e2e7ee; --ink:#121923; --muted:#566273; --line:#cdd5df;
+  --accent:#1d4ed8; --accent-ink:#ffffff;
+  --c-kraft:#1d4ed8; --c-hyrox:#be1f5a; --c-run:#0b7772; --c-bike:#a85807; --c-test:#6d28d9; --c-race:#6d28d9; --c-rest:#566273;
+  --ok:#16793a; --warn:#a85807; --bad:#b93223;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e131a; --surface:#171f2a; --surface2:#212b39; --ink:#e7ecf2; --muted:#93a0b1; --line:#2c3848;
+    --accent:#7aa2ff; --accent-ink:#0b1220;
+    --c-kraft:#7aa2ff; --c-hyrox:#ff7fab; --c-run:#4fd1c5; --c-bike:#f0a94b; --c-test:#c4a1ff; --c-race:#c4a1ff; --c-rest:#93a0b1;
+    --ok:#5fd08a; --warn:#f0a94b; --bad:#ff8072; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e131a; --surface:#171f2a; --surface2:#212b39; --ink:#e7ecf2; --muted:#93a0b1; --line:#2c3848;
+  --accent:#7aa2ff; --accent-ink:#0b1220;
+  --c-kraft:#7aa2ff; --c-hyrox:#ff7fab; --c-run:#4fd1c5; --c-bike:#f0a94b; --c-test:#c4a1ff; --c-race:#c4a1ff; --c-rest:#93a0b1;
+  --ok:#5fd08a; --warn:#f0a94b; --bad:#ff8072; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:14px 8px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:var(--f-display);font-weight:700;font-size:1.35rem;letter-spacing:.04em;text-transform:uppercase}
+.brand span{color:var(--c-hyrox)}
+.pill{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:.82rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px;min-height:30px}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.pill[data-s="live"]::before{background:var(--ok)}
+.pill[data-s="busy"]::before{background:var(--warn)}
+.pill[data-s="bad"]::before{background:var(--bad)}
+main{padding-block:4px 0;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+body.resting main{padding-bottom:calc(168px + env(safe-area-inset-bottom,0px))}
+main > .wrap{display:flex;flex-direction:column;gap:14px}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:2rem;letter-spacing:.01em}
+h2{font-size:1.35rem;letter-spacing:.02em}
+h3{font-size:1.1rem;letter-spacing:.02em}
+p{margin:0}
+.eyebrow{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.hero{display:flex;flex-direction:column;gap:4px;padding-block:6px}
+.hero .big{font-family:var(--f-display);font-weight:700;font-size:2.6rem;line-height:1}
+.count{font-variant-numeric:tabular-nums}
+[data-type]{--tc:var(--c-rest)}
+[data-type="kraft"]{--tc:var(--c-kraft)}[data-type="hyrox"]{--tc:var(--c-hyrox)}[data-type="run"]{--tc:var(--c-run)}
+[data-type="bike"]{--tc:var(--c-bike)}[data-type="test"]{--tc:var(--c-test)}[data-type="race"]{--tc:var(--c-race)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tc)}
+.chip::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--tc)}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;width:100%}
+.row .dt{font-family:var(--f-display);font-weight:700;line-height:1.05;text-align:center}
+.row .dt b{display:block;font-size:1.25rem}
+.row .dt i{font-style:normal;font-size:.82rem;color:var(--muted);font-family:var(--f-body);font-weight:500}
+.row .ti{font-weight:600;overflow-wrap:anywhere}
+.row.today{border-color:var(--tc);box-shadow:inset 4px 0 0 var(--tc)}
+.st{font-size:.78rem;font-weight:600;border-radius:999px;padding:3px 10px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.st[data-st="done"]{color:var(--ok);border-color:var(--ok)}
+.st[data-st="part"]{color:var(--warn);border-color:var(--warn)}
+.st[data-st="open"]{color:var(--bad);border-color:var(--bad)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 14px;font-weight:600;min-height:44px}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--bad);border-color:var(--bad);background:transparent}
+.btn:disabled{opacity:.55;cursor:default}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.back{background:none;border:0;padding:8px 0;color:var(--accent);font-weight:600;min-height:44px;text-align:left}
+.block{display:flex;flex-direction:column;gap:10px}
+.block > header{display:flex;flex-direction:column;gap:2px;border-bottom:2px solid var(--tc,var(--line));padding-bottom:6px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.item .nm{background:none;border:0;padding:0;text-align:left;font-family:var(--f-display);font-weight:700;font-size:1.25rem;letter-spacing:.01em;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.item .tg{font-weight:600;font-variant-numeric:tabular-nums}
+.hint{font-size:.88rem;color:var(--muted)}
+.last{font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.sug{font-size:.88rem;color:var(--accent);font-weight:600}
+.sets{display:flex;flex-direction:column;gap:6px}
+.set{display:flex;align-items:center;gap:8px;min-width:0}
+.set .no{width:26px;flex:none;font-family:var(--f-display);font-weight:700;font-size:1.1rem;color:var(--muted);text-align:center}
+.set .lb{flex:1 1 120px;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.set .lb small{display:block;font-weight:400;color:var(--muted)}
+.fld{display:flex;flex-direction:column;gap:1px;flex:1 1 0;min-width:0;max-width:110px}
+.fld span{font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.fld input{width:100%;min-width:0;height:44px;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:0 8px;font-family:var(--f-display);font-weight:600;font-size:1.3rem;font-variant-numeric:tabular-nums;text-align:center}
+.fld input::placeholder{color:var(--muted);opacity:.6;font-weight:500}
+.chk{flex:none;width:48px;height:44px;border-radius:9px;border:2px solid var(--line);background:var(--surface);font-size:1.2rem;font-weight:700;color:transparent;margin-left:auto}
+.chk[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.round{font-family:var(--f-display);font-weight:700;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:var(--tc);margin-top:4px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.form label{display:flex;flex-direction:column;gap:3px;font-size:.82rem;color:var(--muted);min-width:0}
+.form select,.form input,.form textarea{border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:10px;min-height:44px;width:100%;min-width:0}
+.form .wide{grid-column:1/-1}
+.stbox{margin-top:10px}.stx{border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:10px;width:100%;min-width:0;font-size:.85rem;white-space:pre-wrap}
+ul.cues{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:5px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+video,.clip img{width:100%;max-height:min(62vh,520px);object-fit:contain;border-radius:10px;background:#000;display:block}
+.clip{display:flex;flex-direction:column;gap:6px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.up{color:var(--ok)}td.dn{color:var(--bad)}
+tr.sum td{font-weight:700;border-bottom:0}
+.scroll{overflow-x:auto}
+.kpi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.kpi:last-child{border-bottom:0}
+.kpi .v{font-family:var(--f-display);font-weight:700;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.kpi button{background:none;border:0;padding:0;text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+svg.spark{width:120px;height:34px;display:block;color:var(--accent)}
+svg.chart{width:100%;height:150px;display:block;color:var(--accent)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+details summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-weight:600}
+details summary .d{font-family:var(--f-display);font-weight:700;font-variant-numeric:tabular-nums}
+details .body{margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:.92rem;overflow-wrap:anywhere}
+.week{display:flex;flex-direction:column;gap:8px}
+.week > header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px}
+.rhythm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.rhythm div{border-top:4px solid var(--tc);background:var(--surface);border-radius:0 0 8px 8px;padding:6px;font-size:.78rem;line-height:1.25;overflow-wrap:anywhere}
+.rhythm b{display:block;font-family:var(--f-display);font-size:1rem}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:20;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-block:6px}
+nav.tabs button{background:none;border:0;border-radius:10px;min-height:48px;font-family:var(--f-display);font-weight:600;font-size:1.05rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+nav.tabs button[aria-current="page"]{color:var(--accent-ink);background:var(--accent)}
+#rest{position:fixed;left:0;right:0;bottom:calc(61px + env(safe-area-inset-bottom,0px));z-index:19;background:var(--ink);color:var(--bg)}
+#rest .wrap{display:flex;align-items:center;gap:12px;padding-block:8px}
+#rest .t{font-family:var(--f-display);font-weight:700;font-size:2rem;font-variant-numeric:tabular-nums;min-width:86px}
+#rest .l{flex:1;min-width:0;font-size:.88rem}
+#rest button{border:1px solid currentColor;background:transparent;color:inherit;border-radius:9px;min-height:40px;padding:0 12px;font-weight:600}
+#rest.go{background:var(--ok)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;z-index:30;font-weight:600;max-width:calc(100% - 32px);text-align:center}
+.note{border-left:3px solid var(--warn);padding:2px 0 2px 10px;font-size:.9rem}
+figure.demo{margin:0;display:flex;flex-direction:column;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;color:var(--ink)}
+figure.demo svg{width:100%;max-width:440px;height:auto;aspect-ratio:200/164;display:block;margin:0 auto}
+figure.demo figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.82rem;color:var(--muted)}
+figure.demo button{border:1px solid var(--line);background:var(--surface);border-radius:8px;min-height:36px;padding:0 12px;font-weight:600;color:var(--ink)}
+.demo .gnd{stroke:var(--line);stroke-width:2}
+.demo .tick{stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.demo .body{stroke:currentColor;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.demo .back{stroke:var(--muted);stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.demo .head{fill:currentColor}
+.demo .prop{stroke:var(--tc,var(--accent));stroke-width:3;stroke-linecap:round;fill:none}
+.demo .pfill{fill:var(--tc,var(--accent));stroke:none}
+.demo .pbox{fill:var(--surface2);stroke:var(--muted);stroke-width:1.5}
+.linkbtn{background:none;border:0;padding:6px 0;color:var(--accent);font-weight:600;text-align:left;min-height:36px;align-self:flex-start}
+@media (min-width:700px){h1{font-size:2.3rem}.fld{max-width:130px}}
+@media (prefers-reduced-motion:no-preference){.chk{transition:background .12s,border-color .12s}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="brand">Hyrox <span>Coach</span></div>
+  <button class="pill" id="status" type="button" data-s="busy">Lädt …</button>
+</div></header>
+<main><div class="wrap" id="view"><p class="muted">Plan wird geladen …</p></div></main>
+<div id="rest" hidden><div class="wrap">
+  <div class="t" id="rest-t">0:00</div><div class="l" id="rest-l">Pause</div>
+  <button type="button" id="rest-plus">+30 s</button><button type="button" id="rest-skip">Weiter</button>
+</div></div>
+<div id="toast" hidden role="status"></div>
+<nav class="tabs" aria-label="Bereiche"><div class="wrap">
+  <button type="button" data-tab="heute">Heute</button>
+  <button type="button" data-tab="plan">Plan</button>
+  <button type="button" data-tab="uebungen">Übungen</button>
+  <button type="button" data-tab="verlauf">Verlauf</button>
+</div></nav>
+
+<script>
+/* Animierte Bewegungs-Skizzen: Strichfigur aus Hüfte, Schulter, Füssen und Händen; Knie und Ellbogen werden berechnet. */
+window.HXDemo = (() => {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg', G = 135, L = { th: 34, sh: 34, to: 42, ua: 23, fa: 22 };
+  const mk = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const lerp = (a, b, u) => a + (b - a) * u, lp = (A, B, u) => [lerp(A[0], B[0], u), lerp(A[1], B[1], u)];
+  const P = a => a[0].toFixed(1) + ' ' + a[1].toFixed(1);
+  function ik(A, C, l1, l2, rule) {
+    const dx = C[0] - A[0], dy = C[1] - A[1], d = Math.hypot(dx, dy) || 0.01;
+    const dc = Math.min(Math.max(d, Math.abs(l1 - l2) + 0.01), l1 + l2 - 0.01);
+    const a = Math.acos((l1 * l1 + dc * dc - l2 * l2) / (2 * l1 * dc)), b = Math.atan2(dy, dx);
+    const k1 = [A[0] + l1 * Math.cos(b + a), A[1] + l1 * Math.sin(b + a)], k2 = [A[0] + l1 * Math.cos(b - a), A[1] + l1 * Math.sin(b - a)];
+    const ax = rule[0] === 'x' ? 0 : 1, s = rule[1] === '+' ? 1 : -1;
+    return (k1[ax] - k2[ax]) * s >= 0 ? k1 : k2;
+  }
+  function abs(fr) {
+    const h = fr.h, r = (fr.t || 0) * Math.PI / 180;
+    const s = fr.sh || [h[0] + L.to * Math.sin(r), h[1] - L.to * Math.cos(r)];
+    const hand = (a, ar) => a ? a : ar ? [s[0] + ar[0], s[1] + ar[1]] : null;
+    const a = hand(fr.a, fr.ar) || [s[0] + 2, s[1] + 44];
+    return { h, s, f: fr.f, f2: fr.f2 || fr.f, a, a2: hand(fr.a2, fr.ar2) || a, p: fr.p || {}, fix: !!fr.sh };
+  }
+  function at(def, t) {
+    const fr = def.fr, tot = fr.reduce((x, f) => x + (f.w || 1), 0);
+    let x = ((t % 1) + 1) % 1 * tot, i = 0;
+    while (i < fr.length - 1 && x > (fr[i].w || 1)) { x -= fr[i].w || 1; i++; }
+    let u = Math.min(1, x / (fr[i].w || 1)); if (!def.lin) u = u * u * (3 - 2 * u);
+    const A = abs(fr[i]), B = abs(fr[(i + 1) % fr.length]);
+    const o = { h: lp(A.h, B.h, u), s: lp(A.s, B.s, u), f: lp(A.f, B.f, u), f2: lp(A.f2, B.f2, u), a: lp(A.a, B.a, u), a2: lp(A.a2, B.a2, u), p: {} };
+    if (!A.fix) { const dx = o.s[0] - o.h[0], dy = o.s[1] - o.h[1], d = Math.hypot(dx, dy) || 1; o.s = [o.h[0] + dx / d * L.to, o.h[1] + dy / d * L.to]; }
+    for (const k in A.p) o.p[k] = B.p[k] ? lp(A.p[k], B.p[k], u) : A.p[k];
+    return o;
+  }
+  function build(def) {
+    const svg = mk('svg', { viewBox: '0 -24 200 166', role: 'img', 'aria-label': 'Animierte Skizze der Bewegung' });
+    svg.append(mk('line', { x1: 0, y1: G + 2, x2: 200, y2: G + 2, class: 'gnd' }));
+    const ticks = []; if (def.scroll) for (let i = 0; i < 6; i++) { const t = mk('line', { y1: G + 7, y2: G + 7, class: 'tick' }); ticks.push(t); svg.append(t); }
+    const dyn = [];
+    for (const p of def.props || []) {
+      if (p.k === 'rect') svg.append(mk('rect', { x: p.r[0], y: p.r[1], width: p.r[2], height: p.r[3], rx: 2, class: 'pbox' }));
+      else if (p.k === 'sline') svg.append(mk('line', { x1: p.p[0], y1: p.p[1], x2: p.p[2], y2: p.p[3], class: 'prop' }));
+      else if (p.k === 'circ') svg.append(mk('circle', { cx: p.c[0], cy: p.c[1], r: p.r, class: 'prop' }));
+    }
+    const part = cls => { const e = mk('path', { class: cls }); svg.append(e); return e; };
+    const leg2 = part('back'), arm2 = part('back');
+    for (const p of def.props || []) if (p.k === 'line' || p.k === 'rope') { const e = mk('line', Object.assign({ class: 'prop' }, p.k === 'rope' ? { 'stroke-dasharray': '6 5' } : {})); svg.append(e); dyn.push([p, e]); }
+    const torso = part('body'), head = mk('circle', { r: 8.5, class: 'head' }); svg.append(head);
+    const leg1 = part('body');
+    for (const p of def.props || []) {
+      let e = null;
+      if (p.k === 'disc' || p.k === 'ball') e = mk('circle', { r: p.r, class: 'pfill' });
+      else if (p.k === 'box') e = mk('rect', { width: p.s, height: p.s, rx: 2, class: 'pfill' });
+      else if (p.k === 'bag') e = mk('ellipse', { rx: 15, ry: 7, class: 'pfill' });
+      else if (p.k === 'plate') e = mk('line', { class: 'prop', 'stroke-width': 5 });
+      if (e) { svg.append(e); dyn.push([p, e]); }
+    }
+    const arm1 = part('body');
+    function draw(t) {
+      const o = at(def, t), kb = def.kb || 'x+', eb = def.eb || 'y+';
+      const k1 = ik(o.h, o.f, L.th, L.sh, kb), k2 = ik(o.h, o.f2, L.th, L.sh, kb), e1 = ik(o.s, o.a, L.ua, L.fa, eb), e2 = ik(o.s, o.a2, L.ua, L.fa, eb);
+      const toe = f => def.nt ? '' : ' L' + (f[0] + 9).toFixed(1) + ' ' + Math.min(G, f[1] + (f[1] < G - 1 ? 5 : 0)).toFixed(1);
+      leg1.setAttribute('d', 'M' + P(o.h) + ' L' + P(k1) + ' L' + P(o.f) + toe(o.f));
+      leg2.setAttribute('d', 'M' + P(o.h) + ' L' + P(k2) + ' L' + P(o.f2) + toe(o.f2));
+      arm1.setAttribute('d', 'M' + P(o.s) + ' L' + P(e1) + ' L' + P(o.a));
+      arm2.setAttribute('d', 'M' + P(o.s) + ' L' + P(e2) + ' L' + P(o.a2));
+      torso.setAttribute('d', 'M' + P(o.h) + ' L' + P(o.s));
+      const dx = o.s[0] - o.h[0], dy = o.s[1] - o.h[1], d = Math.hypot(dx, dy) || 1;
+      head.setAttribute('cx', (o.s[0] + dx / d * 13).toFixed(1)); head.setAttribute('cy', (o.s[1] + dy / d * 13).toFixed(1));
+      const anchor = n => Array.isArray(n) ? n : n === 'a' ? o.a : n === 'a2' ? o.a2 : n === 's' ? o.s : n === 'h' ? o.h : n === 'f' ? o.f : n === 'k' ? k1 : o.a;
+      for (const [p, e] of dyn) {
+        const off = p.o || [0, 0];
+        if (p.k === 'line' || p.k === 'rope') { const A = anchor(p.from), B = anchor(p.to); e.setAttribute('x1', A[0].toFixed(1)); e.setAttribute('y1', A[1].toFixed(1)); e.setAttribute('x2', B[0].toFixed(1)); e.setAttribute('y2', B[1].toFixed(1)); if (p.k === 'rope') e.setAttribute('stroke-dashoffset', (-t * 44).toFixed(1)); }
+        else if (p.k === 'disc') { const A = anchor(p.at); e.setAttribute('cx', (A[0] + off[0]).toFixed(1)); e.setAttribute('cy', (A[1] + off[1]).toFixed(1)); }
+        else if (p.k === 'ball') { const A = o.p[p.key] || o.a; e.setAttribute('cx', A[0].toFixed(1)); e.setAttribute('cy', A[1].toFixed(1)); }
+        else if (p.k === 'box') { const A = anchor(p.at); e.setAttribute('x', (A[0] + off[0] - p.s / 2).toFixed(1)); e.setAttribute('y', (A[1] + off[1]).toFixed(1)); }
+        else if (p.k === 'bag') { e.setAttribute('cx', (o.s[0] - 2).toFixed(1)); e.setAttribute('cy', (o.s[1] - 4).toFixed(1)); }
+        else if (p.k === 'plate') { const A = o.f; e.setAttribute('x1', (A[0] - 4).toFixed(1)); e.setAttribute('y1', (A[1] - 13).toFixed(1)); e.setAttribute('x2', (A[0] + 12).toFixed(1)); e.setAttribute('y2', (A[1] + 9).toFixed(1)); }
+      }
+      ticks.forEach((tk, i) => { const x = (((i * 40 - t * def.scroll) % 240) + 240) % 240 - 20; tk.setAttribute('x1', x.toFixed(1)); tk.setAttribute('x2', (x + 12).toFixed(1)); });
+    }
+    return { svg, draw };
+  }
+  const live = new Set(); let raf = 0;
+  function loop(ts) {
+    raf = 0;
+    for (const d of [...live]) { if (!d.svg.isConnected) { live.delete(d); continue; } d.draw((ts - d.t0) / 1000 / d.def.dur); }
+    if (live.size) raf = requestAnimationFrame(loop);
+  }
+  const api = { data: null };
+  api.def = id => { const D = api.data; if (!D) return null; return D.d[(D.alias && D.alias[id]) || id] || null; };
+  api.frame = (id, t) => { const def = api.def(id); if (!def) return null; const d = build(def); d.draw(t); return d.svg; };
+  api.figure = id => {
+    const def = api.def(id); if (!def) return null;
+    const d = build(def); d.def = def; d.t0 = 0; d.draw(0);
+    const btn = document.createElement('button'); btn.type = 'button';
+    const cap = document.createElement('figcaption'); const lab = document.createElement('span'); lab.textContent = 'Animierte Skizze · Ablauf der Bewegung'; cap.append(lab, btn);
+    const fig = document.createElement('figure'); fig.className = 'demo'; fig.append(d.svg, cap);
+    let paused = 0;
+    const play = () => { d.t0 = performance.now() - paused; live.add(d); btn.textContent = 'Pause'; if (!raf) raf = requestAnimationFrame(loop); };
+    const stop = () => { paused = performance.now() - d.t0; live.delete(d); btn.textContent = 'Abspielen'; };
+    btn.addEventListener('click', () => live.has(d) ? stop() : play());
+    let reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce) { btn.textContent = 'Abspielen'; d.draw(0.25); } else requestAnimationFrame(play);
+    return fig;
+  };
+  return api;
+})();
+</script>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const SVGNS = 'http://www.w3.org/2000/svg';
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k === 'value') e.value = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const k of kids.flat(Infinity)) {
+    if (k == null || k === false) continue;
+    e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  }
+  return e;
+}
+const clone = o => JSON.parse(JSON.stringify(o));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+};
+const TABS = ['heute', 'plan', 'uebungen', 'verlauf'];
+const S = {
+  plan: null, exMap: {}, exList: [], groups: [], days: [], dayMap: {},
+  logs: new Map(), media: new Map(), pending: new Set(), saving: new Set(),
+  db: null, assets: null, mode: 'connect', synced: false, saveErr: false,
+  tab: 'heute', dayId: null, exId: null, exFrom: null, journalN: 20, install: null, busyUpload: false,
+};
+const timers = {};
+
+/* ---------- Zeit und Format ---------- */
+const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+function todayISO() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function pd(iso) { const [y, m, d] = String(iso).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); }
+function dShort(iso) { if (!iso) return ''; const d = pd(iso); return d.getDate() + '.' + (d.getMonth() + 1) + '.'; }
+function dLong(iso) { const d = pd(iso); return WD[d.getDay()] + ' ' + dShort(iso); }
+function dayDiff(a, b) { return Math.round((pd(a) - pd(b)) / 864e5); }
+function parseT(v) { if (v == null) return null; const p = String(v).trim().replace(',', '.').split(':').map(Number); if (!p.length || p.some(n => !isFinite(n))) return null; return p.reduce((a, n) => a * 60 + n, 0); }
+function fmtT(s) { if (s == null || !isFinite(s)) return '–'; s = Math.round(s); const hh = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = String(s % 60).padStart(2, '0'); return hh ? hh + ':' + String(m).padStart(2, '0') + ':' + ss : m + ':' + ss; }
+function fmtRest(s) { return s >= 60 ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + ' min' : s + ' s'; }
+function num(v) { if (v === '' || v == null) return null; const n = Number(String(v).replace(',', '.')); return isFinite(n) ? n : null; }
+function nf(n) { return n == null ? '' : String(Math.round(n * 100) / 100).replace('.', ','); }
+const e1rm = (w, r) => w * (1 + r / 30);
+
+/* ---------- Daten ---------- */
+function logOf(id) { return S.logs.get(id); }
+function dayStatus(day) {
+  const l = logOf(day.id);
+  if (l && l.done) return 'done';
+  if (l && l.items && Object.keys(l.items).length) return 'part';
+  return day.date < todayISO() ? 'open' : 'none';
+}
+const ST_TXT = { done: 'Erledigt', part: 'Begonnen', open: 'Offen', none: '' };
+function setHas(s) { return s && (s.w != null || s.r != null || s.t || s.d != null || s.min != null || s.p != null || s.hf != null); }
+function history(exId, skipId) {
+  const out = [];
+  for (const [id, l] of S.logs) {
+    if (id === skipId || !l || !l.items) continue;
+    const sets = [];
+    for (const k in l.items) { const itm = l.items[k]; if (itm && itm.ex === exId && Array.isArray(itm.sets)) for (const s of itm.sets) if (setHas(s)) sets.push(s); }
+    if (sets.length) out.push({ id, date: String(l.date || ''), sets });
+  }
+  return out.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+}
+function setTxt(s) {
+  const p = [];
+  if (s.w != null && s.r != null) p.push(nf(s.w) + '×' + nf(s.r)); else if (s.w != null) p.push(nf(s.w) + ' kg'); else if (s.r != null) p.push(nf(s.r) + ' Wdh');
+  if (s.t) p.push(String(s.t)); if (s.d != null) p.push(nf(s.d) + ' km'); if (s.min != null) p.push(nf(s.min) + ' min');
+  if (s.p != null) p.push(nf(s.p) + ' W'); if (s.hf != null) p.push('HF ' + nf(s.hf));
+  return p.join(' ');
+}
+function suggest(exId, target, skipId) {
+  const reps = parseInt(target, 10); if (!reps) return null;
+  const hist = history(exId, skipId).filter(x => dayDiff(todayISO(), x.date) <= 45);
+  let best = 0;
+  for (const x of hist) for (const s of x.sets) if (s.w > 0 && s.r > 0) best = Math.max(best, e1rm(s.w, s.r));
+  if (!best) return null;
+  return Math.round(best / (1 + (reps + 2) / 30) / 2.5) * 2.5;
+}
+function metricSeries(k) {
+  const out = [];
+  for (const [, l] of S.logs) {
+    if (!l) continue;
+    let v = l.metrics && l.metrics[k] != null ? parseT(l.metrics[k]) : null;
+    const day = l.day && S.dayMap[l.day];
+    if (v == null && day && l.items) day.blocks.forEach((b, bi) => b.items.forEach((it, ii) => {
+      if (it.metric !== k) return; const itm = l.items[bi + '.' + ii]; const s = itm && itm.sets && itm.sets[0]; if (s && s.t) v = parseT(s.t);
+    }));
+    if (v != null) out.push({ date: String(l.date || ''), v });
+  }
+  return out.sort((a, b) => a.date < b.date ? -1 : 1);
+}
+
+/* ---------- Speichern ---------- */
+function persistLocal() {
+  clearTimeout(timers.cache);
+  timers.cache = setTimeout(() => {
+    const all = {}; for (const [id, l] of S.logs) all[id] = l;
+    store.set('hx:cache', all); store.set('hx:pending', [...S.pending]);
+  }, 400);
+}
+function editLog(id, base, fn) {
+  const l = clone(logOf(id) || base);
+  fn(l); l.updatedAt = Date.now();
+  S.logs.set(id, l); S.pending.add(id); persistLocal(); scheduleSave(id); renderStatus();
+  return l;
+}
+function scheduleSave(id) { clearTimeout(timers['s' + id]); timers['s' + id] = setTimeout(() => saveNow(id), 900); }
+async function saveNow(id) {
+  if (!S.db || S.saving.has(id)) return;
+  const local = logOf(id); if (!local) { S.pending.delete(id); return; }
+  S.saving.add(id);
+  try {
+    const ref = S.db.doc('logs/' + id);
+    let doc = local;
+    if (!S.synced) {
+      const snap = await ref.get();
+      if (snap.exists) { const r = snap.data() || {}; doc = Object.assign({}, r, local, { items: Object.assign({}, r.items || {}, local.items || {}) }); }
+    }
+    const sent = JSON.stringify(doc);
+    await ref.set(JSON.parse(sent));
+    S.saveErr = false;
+    if (JSON.stringify(logOf(id)) === JSON.stringify(local)) { S.logs.set(id, JSON.parse(sent)); S.pending.delete(id); persistLocal(); }
+    else scheduleSave(id);
+  } catch (e) { S.saveErr = true; }
+  finally { S.saving.delete(id); renderStatus(); }
+}
+function flushPending() { for (const id of S.pending) saveNow(id); }
+async function removeLog(id) {
+  S.logs.delete(id); S.pending.delete(id); persistLocal();
+  if (S.db) { try { await S.db.doc('logs/' + id).delete(); } catch (e) { S.saveErr = true; } }
+  renderStatus();
+}
+function renderStatus() {
+  const el = $('#status'); let s = 'busy', t = 'Verbindet …';
+  if (S.saveErr) { s = 'bad'; t = 'Nicht gespeichert · erneut versuchen'; }
+  else if (S.mode === 'local') { s = 'bad'; t = 'Nur auf diesem Gerät gespeichert'; }
+  else if (S.mode === 'error') { s = 'bad'; t = 'Datenbank nicht erreichbar'; }
+  else if (S.pending.size && S.db) { s = 'busy'; t = 'Speichert …'; }
+  else if (S.mode === 'slow') { s = 'busy'; t = 'Daten noch nicht erreichbar'; }
+  else if (S.mode === 'live') { s = 'live'; t = 'Gespeichert'; }
+  el.dataset.s = s; el.textContent = t;
+}
+
+/* ---------- Pausen-Timer ---------- */
+let audio = null;
+function beep() {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.25, 0.5].forEach(d => { const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = 880; o.connect(g); g.connect(audio.destination); g.gain.setValueAtTime(0.2, audio.currentTime + d); g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + d + 0.18); o.start(audio.currentTime + d); o.stop(audio.currentTime + d + 0.2); });
+  } catch (e) {}
+  try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
+}
+const rest = { end: 0, label: '' };
+function startRest(sec, label) {
+  if (!sec) return;
+  try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume && audio.resume(); } catch (e) {}
+  rest.end = Date.now() + sec * 1000; rest.label = label || 'Pause';
+  $('#rest').hidden = false; $('#rest').classList.remove('go'); document.body.classList.add('resting');
+  clearInterval(timers.rest); timers.rest = setInterval(tickRest, 250); tickRest();
+}
+function stopRest() { clearInterval(timers.rest); clearTimeout(timers.restHide); rest.end = 0; $('#rest').hidden = true; document.body.classList.remove('resting'); }
+function tickRest() {
+  const left = Math.ceil((rest.end - Date.now()) / 1000);
+  if (left <= 0) {
+    clearInterval(timers.rest); $('#rest-t').textContent = '0:00'; $('#rest-l').textContent = 'Pause vorbei: weiter'; $('#rest').classList.add('go'); beep();
+    timers.restHide = setTimeout(stopRest, 6000); return;
+  }
+  $('#rest-t').textContent = fmtT(left); $('#rest-l').textContent = rest.label;
+}
+$('#rest-plus').addEventListener('click', () => { if (rest.end) { rest.end = Math.max(rest.end, Date.now()) + 30000; clearTimeout(timers.restHide); $('#rest').classList.remove('go'); clearInterval(timers.rest); timers.rest = setInterval(tickRest, 250); tickRest(); } });
+$('#rest-skip').addEventListener('click', stopRest);
+
+let wake = null;
+function wakeAllowed() {
+  try { const p = document.permissionsPolicy || document.featurePolicy; return !!navigator.wakeLock && (!p || p.allowsFeature('screen-wake-lock')); } catch (e) { return !!navigator.wakeLock; }
+}
+async function keepAwake(on) {
+  try {
+    if (on && !wake && wakeAllowed()) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); }
+    else if (!on && wake) { await wake.release(); wake = null; }
+  } catch (e) { wake = null; }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (S.dayId && S.tab === 'heute') keepAwake(true); flushPending(); } });
+function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(timers.toast); timers.toast = setTimeout(() => { el.hidden = true; }, 2600); }
+
+/* ---------- Navigation ---------- */
+function go(tab, opts) {
+  S.tab = tab; S.exId = null; if (opts && 'dayId' in opts) S.dayId = opts.dayId;
+  try { if (location.hash !== '#' + tab) location.hash = tab; } catch (e) {}
+  render(true);
+}
+function openEx(id) { S.exFrom = { tab: S.tab, y: window.scrollY }; S.exId = id; render(true); }
+function closeEx() { const f = S.exFrom; S.exId = null; S.exFrom = null; render(); if (f) window.scrollTo(0, f.y); }
+window.addEventListener('hashchange', () => { const t = location.hash.slice(1); if (TABS.includes(t) && (t !== S.tab || S.exId)) { S.tab = t; S.exId = null; render(true); } });
+document.querySelectorAll('nav.tabs button').forEach(b => b.addEventListener('click', () => go(b.dataset.tab, b.dataset.tab === 'heute' && S.tab === 'heute' && !S.exId ? { dayId: null } : undefined)));
+$('#status').addEventListener('click', () => { if (S.saveErr) { S.saveErr = false; renderStatus(); flushPending(); } });
+
+function render(top) {
+  if (!S.plan) return;
+  const v = $('#view'); v.textContent = '';
+  document.querySelectorAll('nav.tabs button').forEach(b => { if (b.dataset.tab === S.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  let nodes;
+  if (S.exId) nodes = viewExercise(S.exMap[S.exId]);
+  else if (S.tab === 'heute') { const d = S.dayId && S.dayMap[S.dayId]; nodes = d ? viewSession(d) : viewHome(); }
+  else if (S.tab === 'plan') nodes = viewPlan();
+  else if (S.tab === 'uebungen') nodes = viewExercises();
+  else nodes = viewProgress();
+  v.append(...nodes.filter(Boolean));
+  keepAwake(S.tab === 'heute' && !!S.dayId && !S.exId);
+  if (top) window.scrollTo(0, 0);
+  try { sessionStorage.setItem('hx:view', JSON.stringify({ tab: S.tab, dayId: S.dayId })); } catch (e) {}
+}
+function softRender() {
+  const a = document.activeElement;
+  if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && $('#view').contains(a)) return;
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+}
+
+/* ---------- Bausteine ---------- */
+function chip(type) { return h('span', { class: 'chip', 'data-type': type, text: S.plan.types[type] || type }); }
+function dayRow(day, today) {
+  const st = dayStatus(day), d = pd(day.date);
+  return h('button', { class: 'row' + (today ? ' today' : ''), type: 'button', 'data-type': day.type, onclick: () => go('heute', { dayId: day.id }) },
+    h('span', { class: 'dt' }, h('b', { text: d.getDate() + '.' + (d.getMonth() + 1) + '.' }), h('i', { text: day.tag })),
+    h('span', null, h('span', { class: 'ti', text: day.title }), h('br'), chip(day.type), h('span', { class: 'muted small', text: '  ' + day.dur })),
+    st !== 'none' ? h('span', { class: 'st', 'data-st': st, text: ST_TXT[st] }) : h('span'));
+}
+
+/* ---------- Heute ---------- */
+function viewHome() {
+  const t = todayISO(), race = S.plan.meta.race, left = dayDiff(race.date, t);
+  const todays = S.days.filter(d => d.date === t);
+  const open = S.days.filter(d => d.date < t && dayDiff(t, d.date) <= 10 && dayStatus(d) !== 'done');
+  const next = S.days.filter(d => d.date > t).slice(0, 4);
+  const out = [h('section', { class: 'hero' },
+    h('p', { class: 'eyebrow', text: dLong(t) }),
+    h('p', { class: 'big count', text: left > 0 ? 'Noch ' + left + ' Tage' : left === 0 ? 'Renntag' : 'Rennen vorbei' }),
+    h('p', { class: 'muted', text: race.name + ' · ' + race.note }),
+    h('p', { class: 'small', text: S.plan.meta.goal }))];
+  if (todays.length) out.push(h('section', { class: 'list' }, h('h2', { text: 'Heute' }), todays.map(d => h('div', { class: 'card', 'data-type': d.type },
+    chip(d.type), h('h1', { text: d.title }), h('p', { class: 'muted', text: d.dur }), h('p', { text: d.why }),
+    h('div', { class: 'btnrow' }, h('button', { class: 'btn pri', type: 'button', text: dayStatus(d) === 'done' ? 'Einheit ansehen' : dayStatus(d) === 'part' ? 'Weitermachen' : 'Einheit starten', onclick: () => go('heute', { dayId: d.id }) }))))));
+  else {
+    const id = 'iso-' + t, done = !!(logOf(id) && logOf(id).done);
+    out.push(h('section', { class: 'card', 'data-type': 'rest' }, chip('rest'), h('h1', { text: 'Kein Training geplant' }),
+      h('p', { text: 'Nur die Sehnenübung, 5 × 45 s mit 2 min Pause: im Studio an der Leg Extension (ein Bein), sonst Spanish Squat oder Wandsitz.' }),
+      h('div', { class: 'btnrow' },
+        h('button', { class: 'btn' + (done ? '' : ' pri'), type: 'button', text: done ? 'ISO erledigt ✓ (zurücknehmen)' : 'ISO erledigt', onclick: () => { if (done) removeLog(id).then(softRender); else { editLog(id, { date: t, type: 'rest', title: 'ISO Patellasehne', src: 'app' }, l => { l.done = true; l.doneAt = Date.now(); }); } render(); } }),
+        h('button', { class: 'btn ghost', type: 'button', text: 'Übung ansehen', onclick: () => openEx('spanish-squat') }))));
+  }
+  if (open.length) out.push(h('section', { class: 'list' }, h('h2', { text: 'Noch offen' }), h('p', { class: 'muted small', text: 'Geplante Einheiten der letzten 10 Tage ohne Abschluss. Nachholen oder auslassen.' }), open.map(d => dayRow(d))));
+  if (next.length) out.push(h('section', { class: 'list' }, h('h2', { text: 'Als Nächstes' }), next.map(d => dayRow(d))));
+  return out;
+}
+
+/* ---------- Einheit ---------- */
+function viewSession(day) {
+  const base = { date: todayISO(), day: day.id, title: day.title, type: day.type, src: 'app', items: {} };
+  const log = () => logOf(day.id) || base;
+  const F = S.plan.fields;
+  function setVal(key, ex, si, f, raw) {
+    editLog(day.id, base, l => {
+      l.items = l.items || {}; const itm = l.items[key] = l.items[key] || { ex, sets: [] };
+      itm.ex = ex; while (itm.sets.length <= si) itm.sets.push({});
+      const v = f === 't' ? String(raw).trim().slice(0, 12) : num(raw);
+      if (v == null || v === '') delete itm.sets[si][f]; else itm.sets[si][f] = v;
+    });
+  }
+  function setRow(key, it, si, label, restSec, restLabel, lastSets) {
+    const cur = ((log().items || {})[key] || { sets: [] }).sets[si] || {};
+    const ph = lastSets && (lastSets[si] || lastSets[lastSets.length - 1]) || {};
+    const inputs = {};
+    const row = h('div', { class: 'set' }, label);
+    for (const f of it.fields) {
+      const inp = h('input', { id: 'f-' + day.id + '-' + key + '-' + si + '-' + f, type: 'text', inputmode: F[f].mode, autocomplete: 'off', placeholder: ph[f] != null ? (f === 't' ? ph[f] : nf(ph[f])) : F[f].n, value: cur[f] != null ? (f === 't' ? cur[f] : nf(cur[f])) : '', 'aria-label': F[f].n,
+        oninput: e => setVal(key, it.ex, si, f, e.target.value) });
+      inputs[f] = inp; row.append(h('label', { class: 'fld' }, h('span', { text: F[f].n }), inp));
+    }
+    const chk = h('button', { class: 'chk', type: 'button', 'aria-pressed': cur.ok ? 'true' : 'false', 'aria-label': 'Satz erledigt', text: '✓',
+      onclick: () => {
+        const on = chk.getAttribute('aria-pressed') !== 'true';
+        if (on) for (const f of it.fields) if (inputs[f].value === '' && ph[f] != null && f !== 't' && f !== 'hf') { inputs[f].value = nf(ph[f]); }
+        editLog(day.id, base, l => {
+          l.items = l.items || {}; const itm = l.items[key] = l.items[key] || { ex: it.ex, sets: [] };
+          while (itm.sets.length <= si) itm.sets.push({});
+          for (const f of it.fields) { const v = f === 't' ? inputs[f].value.trim() : num(inputs[f].value); if (v != null && v !== '') itm.sets[si][f] = v; }
+          if (on) itm.sets[si].ok = true; else delete itm.sets[si].ok;
+        });
+        chk.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (on && restSec) startRest(restSec, restLabel);
+      } });
+    row.append(chk); return row;
+  }
+  const out = [
+    h('button', { class: 'back', type: 'button', text: '← Übersicht', onclick: () => go('heute', { dayId: null }) }),
+    h('section', { class: 'hero', 'data-type': day.type }, chip(day.type), h('h1', { text: day.title }),
+      h('p', { class: 'muted', text: dLong(day.date) + ' · ' + day.dur }), h('p', { text: day.why }),
+      wakeAllowed() ? null : h('p', { class: 'hint', text: 'Tipp: Stell die Bildschirmsperre am Gerät auf eine längere Zeit. Die App kann das Display hier nicht selbst wach halten.' })),
+  ];
+  day.blocks.forEach((b, bi) => {
+    const sec = h('section', { class: 'block', 'data-type': day.type }, h('header', null, h('h2', { text: b.title }), b.note ? h('p', { class: 'hint', text: b.note }) : null));
+    if (b.rounds) {
+      const intro = h('div', { class: 'item' });
+      b.items.forEach(it => { const ex = S.exMap[it.ex], nm = it.label || ex.n; if (it.note) intro.append(h('div', { class: 'hint', text: nm + ': ' + it.note })); intro.append(...demoToggle(it.ex, ex.n, 'Bewegung zeigen: ' + nm)); });
+      if (intro.childNodes.length) sec.append(intro);
+      for (let r = 0; r < b.rounds; r++) {
+        const card = h('div', { class: 'item' }, h('div', { class: 'round', text: 'Runde ' + (r + 1) + ' von ' + b.rounds }));
+        b.items.forEach((it, ii) => {
+          const ex = S.exMap[it.ex], lastItem = ii === b.items.length - 1;
+          const lb = h('button', { class: 'lb nm', type: 'button', style: 'font-size:1.05rem', onclick: () => openEx(it.ex) }, it.label || ex.n, h('small', { text: [it.target, it.load].filter(Boolean).join(' · ') }));
+          card.append(setRow(bi + '.' + ii, it, r, lb, lastItem && r < b.rounds - 1 ? b.rest : 0, 'Rundenpause'));
+        });
+        sec.append(card);
+      }
+    } else b.items.forEach((it, ii) => {
+      const ex = S.exMap[it.ex], key = bi + '.' + ii, hist = history(it.ex, day.id), last = hist[hist.length - 1];
+      const card = h('div', { class: 'item' },
+        h('button', { class: 'nm', type: 'button', text: it.label || ex.n, onclick: () => openEx(it.ex) }),
+        h('div', { class: 'tg', text: (it.sets > 1 ? it.sets + ' × ' : '') + it.target + (it.rest ? ' · Pause ' + fmtRest(it.rest) : '') }),
+        it.note ? h('div', { class: 'hint', text: it.note }) : null,
+        it.load ? h('div', { class: 'hint', text: it.load }) : null);
+      card.append(...demoToggle(it.ex, ex.n, 'Bewegung zeigen'));
+      if (it.fields.includes('w')) {
+        const sg = suggest(it.ex, it.target, day.id);
+        if (sg) card.append(h('div', { class: 'sug', text: 'Richtwert heute: etwa ' + nf(sg) + ' kg (aus den letzten Einheiten gerechnet)' }));
+      }
+      if (last && it.fields.length) card.append(h('div', { class: 'last', text: 'Letztes Mal (' + dShort(last.date) + '): ' + last.sets.slice(0, 6).map(setTxt).join(' · ') }));
+      const sets = h('div', { class: 'sets' });
+      for (let si = 0; si < it.sets; si++) sets.append(setRow(key, it, si, h('span', { class: 'no', text: it.sets > 1 ? si + 1 : '' }), it.rest, (it.label || ex.n) + ' · Pause', last && dayDiff(todayISO(), last.date) <= 60 ? last.sets : null));
+      card.append(sets); sec.append(card);
+    });
+    out.push(sec);
+  });
+  const l = log(), done = !!l.done;
+  const sel = (id, label, max, val, key) => h('label', null, label, h('select', { id, onchange: e => editLog(day.id, base, x => { const v = num(e.target.value); if (v == null) delete x[key]; else x[key] = v; }) },
+    h('option', { value: '', text: '–' }), Array.from({ length: max + 1 }, (_, i) => h('option', Object.assign({ value: String(i), text: String(i) }, val === i ? { selected: true } : {})))));
+  let armed = false;
+  out.push(h('section', { class: 'card' }, h('h2', { text: 'Abschluss' }),
+    h('div', { class: 'form' },
+      h('label', null, 'Trainiert am', h('input', { id: 'fin-date', type: 'date', value: l.date || todayISO(), onchange: e => { if (e.target.value) editLog(day.id, base, x => { x.date = e.target.value; }); } })),
+      sel('fin-rpe', 'Anstrengung (RPE 0–10)', 10, l.rpe, 'rpe'),
+      sel('fin-knee', 'Knie-Schmerz (0–10)', 10, l.knee, 'knee'),
+      h('label', { class: 'wide' }, 'Notiz', h('textarea', { id: 'fin-note', rows: '3', placeholder: 'Wie lief es? Was fiel auf?', oninput: e => editLog(day.id, base, x => { x.note = e.target.value.slice(0, 2000); }) }, l.note || ''))),
+    h('div', { class: 'btnrow' },
+      h('button', { class: 'btn pri', type: 'button', text: done ? 'Wieder öffnen' : 'Einheit abschliessen', onclick: () => { editLog(day.id, base, x => { if (done) { delete x.done; delete x.doneAt; } else { x.done = true; x.doneAt = Date.now(); } }); stopRest(); if (!done) { toast('Einheit gespeichert'); go('heute', { dayId: null }); } else render(); } }),
+      logOf(day.id) ? h('button', { class: 'btn danger', type: 'button', text: 'Einträge löschen', onclick: e => { if (!armed) { armed = true; e.target.textContent = 'Wirklich löschen? Nochmals tippen'; return; } removeLog(day.id).then(() => { toast('Einträge gelöscht'); render(true); }); } }) : null)));
+  const [stBtn, stBox] = stravaBox(() => logOf(day.id));
+  out[out.length - 1].querySelector('.btnrow').append(stBtn); out[out.length - 1].append(stBox);
+  return out;
+}
+
+/* ---------- Text für Strava ---------- */
+function stravaText(l) {
+  const day = l.day && S.dayMap[l.day], lines = [String(l.title || (day && day.title) || 'Einheit')];
+  if (l.items) for (const k of Object.keys(l.items).sort((a, b) => parseFloat(a) - parseFloat(b) || (a < b ? -1 : 1))) {
+    const itm = l.items[k]; if (!itm || !Array.isArray(itm.sets)) continue; const sets = itm.sets.filter(setHas); if (!sets.length) continue;
+    let nm = itm.name || (S.exMap[itm.ex] || {}).n || itm.ex;
+    if (day) { const [bi, ii] = k.split('.').map(Number); const pi = day.blocks[bi] && day.blocks[bi].items[ii]; if (pi && pi.label) nm = pi.label; }
+    lines.push(String(nm) + ': ' + sets.map(setTxt).join(' / '));
+  }
+  const meta = [l.rpe != null ? 'RPE ' + l.rpe : null, l.knee != null ? 'Knie ' + l.knee + '/10' : null].filter(Boolean).join(' · ');
+  if (meta) lines.push(meta);
+  if (l.note) lines.push(String(l.note));
+  return lines.join('\n');
+}
+function stravaBox(getLog) {
+  const ta = h('textarea', { class: 'stx', rows: '8', readonly: true, 'aria-label': 'Text für die Strava-Beschreibung' });
+  const box = h('div', { class: 'stbox', hidden: true }, h('p', { class: 'hint', text: 'In Strava die Aktivität öffnen, «Bearbeiten», Text in die Beschreibung einfügen.' }), ta);
+  const btn = h('button', { class: 'btn', type: 'button', text: 'Für Strava kopieren', onclick: async () => {
+    const l = getLog(); if (!l) { toast('Noch nichts eingetragen'); return; }
+    ta.value = stravaText(l); box.hidden = false;
+    try { await navigator.clipboard.writeText(ta.value); toast('Kopiert. In Strava in die Beschreibung einfügen.'); }
+    catch (e) { ta.focus(); ta.select(); toast('Text markiert: lange drücken und «Kopieren» wählen.'); }
+  } });
+  return [btn, box];
+}
+
+/* ---------- Plan ---------- */
+function viewPlan() {
+  const t = todayISO(), m = S.plan.meta;
+  const out = [h('section', { class: 'hero' }, h('p', { class: 'eyebrow', text: 'Plan bis ' + m.race.name }), h('h1', { text: 'Wochenrhythmus' })),
+    h('div', { class: 'rhythm' }, m.rhythm.map(r => h('div', { 'data-type': r.type }, h('b', { text: r.d }), r.t))),
+    h('section', { class: 'card' }, h('ul', { class: 'cues' }, m.principles.map(p => h('li', { text: p }))))];
+  for (const w of S.plan.weeks) {
+    const end = w.days[w.days.length - 1].date, past = end < t;
+    const doneN = w.days.filter(d => dayStatus(d) === 'done').length;
+    const sec = h('section', { class: 'week' }, h('header', null, h('h2', { text: 'Woche ' + w.n + ' · ' + w.title }), h('span', { class: 'muted small count', text: w.range + ' · ' + doneN + '/' + w.days.length + ' erledigt' })));
+    if (past && doneN === w.days.length) { sec.append(h('p', { class: 'muted small', text: 'Alle Einheiten abgeschlossen.' })); }
+    sec.append(h('div', { class: 'list' }, w.days.map(d => dayRow(d, d.date === t))));
+    out.push(sec);
+  }
+  return out;
+}
+
+/* ---------- Übungen ---------- */
+function viewExercises() {
+  const out = [h('section', { class: 'hero' }, h('p', { class: 'eyebrow', text: 'Bibliothek' }), h('h1', { text: 'Übungen' }), h('p', { class: 'muted', text: 'Technik, typische Fehler, Video-Link und dein Verlauf pro Übung.' }))];
+  for (const g of S.groups) {
+    out.push(h('section', { class: 'list' }, h('h2', { text: g.n }), S.exList.filter(e => e.g === g.id).map(e => {
+      const hist = history(e.id), last = hist[hist.length - 1];
+      return h('button', { class: 'row', type: 'button', style: 'grid-template-columns:minmax(0,1fr) auto', onclick: () => openEx(e.id) },
+        h('span', { class: 'ti', text: e.n }), h('span', { class: 'muted small count', text: last ? dShort(last.date) + ' · ' + setTxt(last.sets[last.sets.length - 1]) : '' }));
+    })));
+  }
+  return out;
+}
+function sparkSvg(vals, cls, w, hgt) {
+  const svg = document.createElementNS(SVGNS, 'svg'); svg.setAttribute('class', cls); svg.setAttribute('viewBox', '0 0 ' + w + ' ' + hgt); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
+  if (vals.length < 2) return svg;
+  const mn = Math.min(...vals), mx = Math.max(...vals), sp = mx - mn || 1, pad = 5;
+  const pts = vals.map((v, i) => [pad + i * (w - 2 * pad) / (vals.length - 1), hgt - pad - (v - mn) * (hgt - 2 * pad) / sp]);
+  const pl = document.createElementNS(SVGNS, 'polyline'); pl.setAttribute('points', pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')); pl.setAttribute('fill', 'none'); pl.setAttribute('stroke', 'currentColor'); pl.setAttribute('stroke-width', '2'); pl.setAttribute('vector-effect', 'non-scaling-stroke'); svg.append(pl);
+  const c = document.createElementNS(SVGNS, 'circle'); const lp = pts[pts.length - 1]; c.setAttribute('cx', lp[0]); c.setAttribute('cy', lp[1]); c.setAttribute('r', '3'); c.setAttribute('fill', 'currentColor'); svg.append(c);
+  return svg;
+}
+/* Ein gespeichertes Video oder Bild, bei fremden Clips mit Quellenangabe. Werte aus der Datenbank nur als Text. */
+/* Knopf, der Video (falls vorhanden) und Animation einer Übung direkt in der Einheit ein- und ausblendet. */
+function demoToggle(exId, name, label) {
+  if (!window.HXDemo.def(exId)) return [];
+  const slot = h('div'); let shown = false;
+  return [h('button', { class: 'linkbtn', type: 'button', text: label, onclick: e => { shown = !shown; slot.textContent = ''; if (shown) { const cl = ((S.media.get(exId) || {}).items || [])[0]; if (cl) slot.append(clipEl(cl, name)); slot.append(window.HXDemo.figure(exId)); } e.target.textContent = shown ? label.replace('zeigen', 'ausblenden') : label; } }), slot];
+}
+function clipEl(m, name) {
+  const src = '/_blob/' + encodeURIComponent(String(m.id));
+  const media = /^video\//.test(String(m.type)) ? h('video', { src: src + '#t=0.1', controls: true, playsinline: true, muted: true, loop: true, preload: 'metadata' }) : h('img', { src, alt: 'Bild zu ' + name, loading: 'lazy' });
+  if (media.tagName === 'VIDEO') media.muted = true;
+  const c = m.credit;
+  if (!c || typeof c !== 'object') return media;
+  const url = typeof c.url === 'string' && c.url.startsWith('https://') ? c.url : null;
+  return h('div', { class: 'clip' }, media,
+    c.note ? h('p', { class: 'hint', text: String(c.note) }) : null,
+    h('p', { class: 'hint' }, (media.tagName === 'VIDEO' ? 'Video: ' : 'Bild: ') + String(c.title || '') + ' · ' + String(c.author || '') + ' · ' + String(c.license || '') + ' · ',
+      url ? h('a', { href: url, target: '_blank', rel: 'noopener', text: 'Quelle ↗' }) : null));
+}
+function viewExercise(ex) {
+  const hist = history(ex.id), media = (S.media.get(ex.id) || {}).items || [];
+  const out = [h('button', { class: 'back', type: 'button', text: '← Zurück', onclick: closeEx }),
+    h('section', { class: 'hero' }, h('p', { class: 'eyebrow', text: (S.groups.find(g => g.id === ex.g) || {}).n || '' }), h('h1', { text: ex.n }), h('p', { text: ex.why }))];
+  if (media.length) out.push(h('section', { class: 'card' }, h('h2', { text: 'Video' }), media.map(m => {
+    let armed = false;
+    return h('div', { class: 'clip' }, clipEl(m, ex.n),
+      S.assets ? h('button', { class: 'btn danger', type: 'button', text: 'Video entfernen', onclick: async e => { if (!armed) { armed = true; e.target.textContent = 'Wirklich entfernen? Nochmals tippen'; return; } await removeClip(ex.id, m.id); } }) : null);
+  })));
+  const fig = window.HXDemo.figure(ex.id);
+  if (fig) out.push(h('section', { class: 'card', 'data-type': ex.g === 'hyrox' ? 'hyrox' : ex.g === 'ausdauer' ? 'run' : 'kraft' }, h('h2', { text: 'Bewegung' }), fig));
+  out.push(h('section', { class: 'card' }, h('h2', { text: 'So geht es' }), h('ul', { class: 'cues' }, ex.cues.map(c => h('li', { text: c }))),
+    h('h3', { text: 'Häufige Fehler' }), h('ul', { class: 'cues' }, ex.err.map(c => h('li', { text: c }))),
+    ex.alt ? h('p', { class: 'hint', text: 'Alternative: ' + ex.alt }) : null,
+    h('div', { class: 'links' },
+      h('a', { class: 'btn', href: 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ex.yt), target: '_blank', rel: 'noopener', text: 'Videos auf YouTube ↗' }),
+      ex.link ? h('a', { class: 'btn', href: ex.link, target: '_blank', rel: 'noopener', text: 'Technik-Anleitung ↗' }) : null),
+    h('p', { class: 'hint', text: 'YouTube öffnet in einem neuen Tab. Direkt in der App laufen gespeicherte Videos: frei lizenzierte Clips und eigene Aufnahmen von dir oder vom Coach.' }),
+    S.assets ? h('label', { class: 'btn', style: 'display:inline-flex;align-items:center;align-self:flex-start' }, S.busyUpload ? 'Lädt hoch …' : 'Eigenes Video hinzufügen',
+      h('input', { id: 'clip-file', type: 'file', accept: 'video/mp4,video/webm,image/jpeg,image/png,image/webp', hidden: true, onchange: e => { const f = e.target.files && e.target.files[0]; if (f) addClip(ex.id, f); } })) : null));
+  if (hist.length) {
+    const strength = hist.some(x => x.sets.some(s => s.w > 0 && s.r > 0));
+    const series = strength ? hist.map(x => Math.max(0, ...x.sets.filter(s => s.w > 0 && s.r > 0).map(s => e1rm(s.w, s.r)))).filter(v => v > 0)
+      : hist.map(x => Math.min(...x.sets.map(s => parseT(s.t)).filter(v => v != null))).filter(v => isFinite(v));
+    const sec = h('section', { class: 'card' }, h('h2', { text: 'Dein Verlauf' }));
+    if (series.length > 1) sec.append(h('p', { class: 'muted small', text: strength ? 'Geschätzte Maximalkraft (1RM nach Epley) über ' + series.length + ' Einheiten: ' + nf(Math.round(series[0])) + ' → ' + nf(Math.round(series[series.length - 1])) + ' kg' : 'Beste Zeit pro Einheit: ' + fmtT(series[0]) + ' → ' + fmtT(series[series.length - 1]) }), sparkSvg(series, 'chart', 300, 100));
+    sec.append(h('div', { class: 'scroll' }, h('table', null, h('thead', null, h('tr', null, h('th', { text: 'Datum' }), h('th', { text: 'Sätze' }))),
+      h('tbody', null, hist.slice(-8).reverse().map(x => h('tr', null, h('td', { text: dShort(x.date) + (x.date ? ' ' + x.date.slice(0, 4) : '') }), h('td', { style: 'white-space:normal', text: x.sets.map(setTxt).join(' · ') })))))));
+    out.push(sec);
+  }
+  return out;
+}
+const UP_ERR = { too_large: 'Die Datei ist grösser als 32 MB. Bitte kürzer aufnehmen oder kleiner exportieren.', unsupported_type: 'Dieses Format geht nicht. Nimm MP4, WebM, JPG, PNG oder WebP.', quota_or_state: 'Der Speicher dieser App ist voll. Entferne zuerst einen alten Clip.', rate_limited: 'Zu viele Uploads kurz nacheinander. Warte einen Moment.' };
+async function addClip(exId, file) {
+  if (!S.assets || !S.db || S.busyUpload) return;
+  S.busyUpload = true; render();
+  try {
+    const r = await S.assets.upload(file, file.type ? undefined : { type: 'video/mp4' });
+    const cur = clone(S.media.get(exId) || { items: [] }); cur.items = (cur.items || []).concat([{ id: r.id, type: r.contentType, at: Date.now() }]);
+    await S.db.doc('media/' + exId).set(cur); S.media.set(exId, cur); toast('Clip gespeichert');
+  } catch (e) { toast(UP_ERR[e && e.code] || 'Upload hat nicht geklappt. Versuch es später nochmals.'); }
+  S.busyUpload = false; render();
+}
+async function removeClip(exId, assetId) {
+  try {
+    const cur = clone(S.media.get(exId) || { items: [] }); cur.items = (cur.items || []).filter(m => m.id !== assetId);
+    await S.db.doc('media/' + exId).set(cur); S.media.set(exId, cur);
+    let shared = false; for (const v of S.media.values()) if ((v.items || []).some(m => m.id === assetId)) shared = true;
+    if (!shared) await S.assets.delete(assetId);
+    toast('Clip entfernt');
+  } catch (e) { toast('Entfernen hat nicht geklappt.'); }
+  render();
+}
+
+/* ---------- Verlauf ---------- */
+function viewProgress() {
+  const m = S.plan.meta, t = todayISO();
+  const out = [h('section', { class: 'hero' }, h('p', { class: 'eyebrow', text: 'Verlauf' }), h('h1', { text: 'Wo du stehst' }), h('p', { class: 'muted', text: m.goal }))];
+  out.push(h('section', { class: 'card' }, h('h2', { text: 'Stationen: Genf → Mailand → Ziel Basel' }), h('div', { class: 'scroll' }, h('table', null,
+    h('thead', null, h('tr', null, h('th', { text: 'Station' }), h('th', { text: 'Genf' }), h('th', { text: 'Mailand' }), h('th', { text: 'Ziel' }))),
+    h('tbody', null, S.plan.stations.map(s => { const a = parseT(s.genf), b = parseT(s.mailand); return h('tr', { class: s.n === 'Gesamt' ? 'sum' : null }, h('td', { text: s.n }), h('td', { text: s.genf }), h('td', { class: b < a ? 'up' : b > a ? 'dn' : null, text: s.mailand }), h('td', { text: s.ziel })); })))),
+    h('p', { class: 'hint', text: 'Grün: in Mailand schneller als in Genf. Rot: langsamer.' })));
+  const kp = h('section', { class: 'card' }, h('h2', { text: 'Kennzahlen' }));
+  let any = false;
+  for (const def of S.plan.metrics) {
+    const ser = metricSeries(def.k); if (!ser.length) continue; any = true;
+    const lastP = ser[ser.length - 1], best = Math.min(...ser.map(x => x.v));
+    kp.append(h('div', { class: 'kpi' }, h('div', null, h('div', { style: 'font-weight:600', text: def.n }), h('div', { class: 'muted small count', text: 'Zuletzt ' + dShort(lastP.date) + ' · Bestwert ' + fmtT(best) + ' · Ziel ' + def.goal })),
+      h('div', { style: 'display:flex;align-items:center;gap:10px' }, sparkSvg(ser.map(x => x.v), 'spark', 120, 34), h('span', { class: 'v', text: fmtT(lastP.v) }))));
+  }
+  if (!any) kp.append(h('p', { class: 'muted', text: 'Noch keine Werte. Sie erscheinen, sobald du einen Test oder ein Rennen einträgst.' }));
+  out.push(kp);
+  const kr = h('section', { class: 'card' }, h('h2', { text: 'Kraft' }), h('p', { class: 'hint', text: 'Geschätzte Maximalkraft (1RM nach Epley) aus dem besten Satz pro Einheit.' }));
+  let anyK = false;
+  for (const ex of S.exList) {
+    const ser = history(ex.id).map(x => ({ date: x.date, v: Math.max(0, ...x.sets.filter(s => s.w > 0 && s.r > 0).map(s => e1rm(s.w, s.r))) })).filter(x => x.v > 0);
+    if (!ser.length) continue; anyK = true; const lp = ser[ser.length - 1];
+    kr.append(h('div', { class: 'kpi' }, h('div', null, h('button', { type: 'button', text: ex.n, onclick: () => openEx(ex.id) }), h('div', { class: 'muted small count', text: 'Zuletzt ' + dShort(lp.date) + ' ' + lp.date.slice(0, 4) + ' · Bestwert ' + nf(Math.round(Math.max(...ser.map(x => x.v)))) + ' kg' })),
+      h('div', { style: 'display:flex;align-items:center;gap:10px' }, sparkSvg(ser.map(x => x.v), 'spark', 120, 34), h('span', { class: 'v', text: nf(Math.round(lp.v)) + ' kg' }))));
+  }
+  if (!anyK) kr.append(h('p', { class: 'muted', text: 'Noch keine Kraftwerte. Sie erscheinen nach der ersten Krafteinheit.' }));
+  out.push(kr);
+  const all = [...S.logs].map(([id, l]) => ({ id, l })).filter(x => x.l && x.l.type !== 'rest').sort((a, b) => String(b.l.date || '') < String(a.l.date || '') ? -1 : 1);
+  const jr = h('section', { class: 'list' }, h('h2', { text: 'Tagebuch' }));
+  if (!all.length) jr.append(h('p', { class: 'muted', text: S.synced || S.mode === 'local' ? 'Noch keine Einträge. Jede abgeschlossene Einheit landet hier.' : 'Einträge werden geladen …' }));
+  for (const { id, l } of all.slice(0, S.journalN)) {
+    const body = h('div', { class: 'body' });
+    if (l.body) body.append(h('p', { text: String(l.body) }));
+    const day = l.day && S.dayMap[l.day];
+    if (l.items) for (const k of Object.keys(l.items).sort((a, b) => parseFloat(a) - parseFloat(b) || (a < b ? -1 : 1))) {
+      const itm = l.items[k]; if (!itm || !Array.isArray(itm.sets)) continue; const sets = itm.sets.filter(setHas); if (!sets.length) continue;
+      let nm = itm.name || (S.exMap[itm.ex] || {}).n || itm.ex;
+      if (day) { const [bi, ii] = k.split('.').map(Number); const pi = day.blocks[bi] && day.blocks[bi].items[ii]; if (pi && pi.label) nm = pi.label; }
+      body.append(h('p', null, h('b', { text: String(nm) + ': ' }), sets.map(setTxt).join(' · ')));
+    }
+    const meta = [l.rpe != null ? 'RPE ' + l.rpe : null, l.knee != null ? 'Knie ' + l.knee + '/10' : null].filter(Boolean).join(' · ');
+    if (meta) body.append(h('p', { class: 'muted', text: meta }));
+    if (l.note) body.append(h('p', { text: String(l.note) }));
+    const [jsBtn, jsBox] = stravaBox(() => l);
+    body.append(h('div', { class: 'btnrow' }, day ? h('button', { class: 'btn', type: 'button', text: 'Einheit öffnen', onclick: () => go('heute', { dayId: day.id }) }) : null, jsBtn), jsBox);
+    jr.append(h('details', { 'data-type': l.type || 'rest' }, h('summary', null, h('span', { class: 'd', text: dShort(l.date) + String(l.date || '').slice(0, 4) }), h('span', { text: String(l.title || 'Einheit') }), chip(l.type || 'rest'), l.done === false || (l.src === 'app' && !l.done) ? h('span', { class: 'st', 'data-st': 'part', text: 'Begonnen' }) : null), body));
+  }
+  if (all.length > S.journalN) jr.append(h('button', { class: 'btn', type: 'button', text: 'Ältere Einträge zeigen', onclick: () => { S.journalN += 30; softRender(); } }));
+  out.push(jr);
+  if (S.install !== 'available' && S.install !== 'installed') out.push(h('section', { class: 'card' }, h('h2', { text: 'Als App nutzen' }),
+    h('ul', { class: 'cues' },
+      h('li', { text: 'Handy: Öffne den Link in der Claude-App. Ein eigenes App-Symbol gibt es auf dem Handy nicht.' }),
+      h('li', { text: 'Computer: Ein eigenes Fenster mit Symbol gibt es nur über die Claude-Desktop-App (Mac oder Windows). Öffne diese Seite dort und wähle im Menü des Artifacts «Als App installieren» (englisch «Install as app»). Im Browser gibt es das nicht; dort nutzt du einfach den Link.' }))));
+  if (S.install === 'available' || S.install === 'installed') out.push(h('section', { class: 'card' }, h('h2', { text: 'Als App auf dem Computer' }), h('p', { class: 'hint', text: 'Eigenes Fenster und eigenes Symbol, direkt aus der Claude-Desktop-App.' }),
+    h('div', { class: 'btnrow' }, h('button', { class: 'btn', type: 'button', text: S.install === 'installed' ? 'App öffnen' : 'Als App installieren', onclick: () => installApp() }))));
+  return out;
+}
+let desktopNs = null;
+async function installApp() {
+  try { const i = desktopNs && desktopNs.install; if (!i) return; const r = S.install === 'installed' && i.open ? await i.open() : await i.request(); if (r === 'installed' || r === 'available') { S.install = r; softRender(); } } catch (e) { toast('Installation hat nicht geklappt.'); }
+}
+function drawIcon() {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+  x.fillStyle = '#121923'; x.fillRect(0, 0, 256, 256); x.fillStyle = '#be1f5a'; x.fillRect(0, 196, 256, 60);
+  x.fillStyle = '#ffffff'; x.font = '700 150px "Arial Narrow", Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('HX', 128, 104);
+  return c.toDataURL('image/png');
+}
+
+/* ---------- Start ---------- */
+function applyLogs(snap) {
+  const seen = new Set();
+  for (const d of snap.docs) { seen.add(d.id); if (!S.pending.has(d.id)) { const data = d.data(); if (data) S.logs.set(d.id, clone(data)); } }
+  if (!snap.metadata.fromCache) for (const id of [...S.logs.keys()]) if (!seen.has(id) && !S.pending.has(id)) S.logs.delete(id);
+  persistLocal();
+}
+async function connect() {
+  const c = window.claude;
+  if (!c || typeof c.use !== 'function') { S.mode = 'local'; renderStatus(); return; }
+  c.use('desktop').then(async d => {
+    desktopNs = d; if (!d) return;
+    try { if (d.app && d.app.dock) d.app.dock.setIcon(drawIcon()).catch(() => {}); S.install = d.fs || d.window ? null : await d.install.state(); if (S.tab === 'verlauf') softRender(); } catch (e) {}
+  }).catch(() => {});
+  let db = null;
+  try { db = await c.use('db'); } catch (e) {}
+  if (!db) { S.mode = 'local'; renderStatus(); return; }
+  S.db = db;
+  c.use('assets').then(a => { S.assets = a || null; if (S.exId) softRender(); }).catch(() => {});
+  const slow = setTimeout(() => { if (!S.synced) { S.mode = 'slow'; renderStatus(); } }, 10000);
+  db.collection('logs').limit(1000).onSnapshot(snap => {
+    applyLogs(snap);
+    if (!snap.metadata.fromCache) { clearTimeout(slow); S.synced = true; S.mode = 'live'; flushPending(); }
+    renderStatus(); softRender();
+  }, () => { clearTimeout(slow); S.mode = 'error'; renderStatus(); });
+  db.collection('media').onSnapshot(snap => { for (const d of snap.docs) { const x = d.data(); if (x) S.media.set(d.id, clone(x)); } if (S.exId) softRender(); }, () => {});
+}
+async function start(hot) {
+  const cache = store.get('hx:cache', {}); for (const id in cache) S.logs.set(id, cache[id]);
+  for (const id of store.get('hx:pending', [])) if (S.logs.has(id)) S.pending.add(id);
+  let saved = hot && hot.tab ? hot : null;
+  if (!saved) { try { saved = JSON.parse(sessionStorage.getItem('hx:view') || 'null'); } catch (e) {} }
+  const hash = location.hash.slice(1);
+  if (TABS.includes(hash)) S.tab = hash; else if (saved && TABS.includes(saved.tab)) S.tab = saved.tab;
+  try {
+    const [plan, ex] = await Promise.all(['plan.json', 'exercises.json'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.json(); })));
+    S.plan = plan; S.exList = ex.list; S.groups = ex.groups; for (const e of ex.list) S.exMap[e.id] = e;
+    for (const w of plan.weeks) for (const d of w.days) { d.week = w.id; S.days.push(d); S.dayMap[d.id] = d; }
+    fetch('demos.json').then(r => r.ok ? r.json() : null).then(d => { if (d) { window.HXDemo.data = d; if (S.exId || S.dayId) softRender(); } }).catch(() => {});
+  } catch (e) {
+    const v = $('#view'); v.textContent = '';
+    v.append(h('section', { class: 'card' }, h('h2', { text: 'Plan konnte nicht geladen werden' }), h('p', { text: 'Prüfe die Verbindung und lade die Seite neu.' }), h('button', { class: 'btn pri', type: 'button', text: 'Nochmals versuchen', onclick: () => { v.textContent = 'Plan wird geladen …'; start(hot); } })));
+    return;
+  }
+  if (saved && saved.dayId && S.dayMap[saved.dayId] && S.tab === 'heute') S.dayId = saved.dayId;
+  render(); renderStatus(); connect();
+}
+try { window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(() => ({ tab: S.tab, dayId: S.dayId })); } catch (e) {}
+const hot = window.claude && window.claude.hot;
+if (hot && typeof hot.ready === 'function') hot.ready(start); else start((hot && hot.data) || {});
+})();
+</script>
